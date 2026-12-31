@@ -1,0 +1,1504 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17342B">
+<title>Restorant Demo - Tavolina 7</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Porosit nga tavolina, thirr kamarierin ose kërko llogarinë.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2317342B'/%3E%3Cpath d='M7 26a13 13 0 0 1 26 0z' fill='%23E8C98A'/%3E%3Ccircle cx='20' cy='11' r='2.4' fill='%23E8C98A'/%3E%3Cpath d='M6 29.5h28' stroke='%23F6EFE0' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Prata&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0B1512;--deep:#060D0B;--card:#13231E;--card-2:#1E352D;--line:#2B453B;
+  --ivory:#F6EFE0;--soft:#B4C6BC;--saf:#E8C98A;--saf-ink:#231805;--tom:#E8603F;--leaf:#8CCB7A;
+  --disp:Prata,Georgia,serif;--body:Manrope,system-ui,sans-serif}
+html{background:var(--deep);-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:520px;min-height:100vh;background:var(--bg);color:var(--ivory);font:500 1rem/1.5 var(--body);
+  padding-bottom:110px;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+h1,h2,h3,h4,p{margin:0}h1,h2,h3{font-family:var(--disp);font-weight:400;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+img{display:block;background:var(--card)}small{font-size:.8em;font-weight:500}
+.num{font-variant-numeric:tabular-nums}
+
+.hdr{position:sticky;top:0;z-index:30;background:rgba(11,21,18,.94);backdrop-filter:blur(10px);padding:10px 16px}
+.hrow{display:flex;align-items:center;gap:10px}
+.brand{font-family:var(--disp);font-size:1.12rem;line-height:1.15;flex:1;min-width:0}
+.brand em{display:block;font:700 .78rem/1.3 var(--body);color:var(--saf)}
+.tel{width:44px;height:44px;border-radius:50%;background:var(--card-2);color:var(--saf);display:grid;place-items:center}
+.lang{display:flex;background:var(--card);border-radius:12px;padding:3px}
+.lang button{min-width:38px;height:36px;border-radius:9px;font-size:.8rem;font-weight:700;color:var(--soft)}
+.lang button.on{background:var(--ivory);color:var(--bg)}
+
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,38,31,.35) 0%,rgba(11,21,18,.72) 55%,var(--bg) 100%)}
+.hero .in{padding:78px 18px 14px}
+.hero p{font-weight:700;color:var(--saf)}
+.hero h1{font-size:clamp(2.5rem,12vw,3.5rem);line-height:1.08;margin-top:2px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.92rem;font-weight:600}
+.state i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tom);margin-right:8px}
+.state.live i{background:var(--leaf)}
+.qrhint{font-size:.86rem;color:var(--soft);margin-top:8px}
+
+.notice,.shut{margin:12px 16px 0;padding:13px 15px;border-radius:14px;background:var(--card-2);font-size:.92rem;display:flex;gap:10px}
+.shut{display:block;background:#4A2219}.shut b{display:block;font:400 1.15rem var(--disp)}
+.track{margin:12px 16px 0;background:var(--saf);color:var(--saf-ink);border-radius:16px;padding:13px 15px;display:flex;align-items:center;gap:13px}
+.track .code{font:400 1.35rem var(--disp)}.track .txt{flex:1;font-size:.9rem;font-weight:700;line-height:1.35}
+.track .txt small{display:block}.track .more{font-weight:800;text-decoration:underline;min-height:44px}
+
+.tools{padding:14px 16px 2px}.search{position:relative}
+.search input{width:100%;height:50px;padding:0 14px 0 44px;border:0;border-radius:15px;background:var(--card);color:var(--ivory);font:600 1rem var(--body)}
+.search input::placeholder{color:var(--soft)}.search svg{position:absolute;left:15px;top:17px;color:var(--soft)}
+.chips{display:flex;gap:8px;margin-top:10px}
+.chip{height:40px;padding:0 16px;border-radius:12px;background:var(--card);font-size:.88rem;font-weight:700;color:var(--soft)}
+.chip.on{background:var(--ivory);color:var(--bg)}
+
+.picks{padding:22px 0 8px}.picks h2,.grp h2{font-size:1.65rem;line-height:1.2;padding:0 16px}
+.scr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 16px 8px;scroll-padding:16px;scrollbar-width:none}
+.scr::-webkit-scrollbar,.rail::-webkit-scrollbar{display:none}
+.pick{position:relative;flex:0 0 74%;aspect-ratio:15/17;border-radius:24px;overflow:hidden;scroll-snap-align:start;isolation:isolate}
+.pick>img{width:100%;height:100%;object-fit:cover}
+.pick::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(15,38,31,.93))}
+.cap{position:absolute;left:18px;right:78px;bottom:16px;z-index:2;pointer-events:none}.cap h3{font-size:1.5rem;line-height:1.15}
+.pr{color:var(--saf);font-weight:700;font-size:.95rem}.pr b{font-size:1.14rem;font-weight:800}
+.tap{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.plus{position:relative;z-index:3;width:46px;height:46px;border-radius:50%;background:var(--saf);color:var(--saf-ink);font:700 1.6rem/1 var(--body);
+  display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.4);transition:transform .15s}
+.plus:active{transform:scale(.88)}.plus.has{background:var(--ivory);color:var(--bg);font-size:1.15rem;font-weight:800}
+.pick .plus{position:absolute;right:16px;bottom:18px;width:54px;height:54px}
+
+.rail{position:sticky;top:var(--hdr-h,62px);z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:rgba(11,21,18,.95);backdrop-filter:blur(10px);scrollbar-width:none}
+.rail button{flex:none;display:flex;align-items:center;gap:9px;height:46px;padding:0 16px 0 6px;border-radius:23px;background:var(--card);font-size:.92rem;font-weight:700}
+.rail img{border-radius:50%}.rail button.on{background:var(--saf);color:var(--saf-ink)}
+
+.grp{padding:22px 0 4px}.grp h2{scroll-margin-top:140px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;padding:14px 16px 0}
+.tile{position:relative;border-radius:20px;min-width:0}
+.ph{position:relative}.ph img{width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;border-radius:20px}
+.drinks .ph img{aspect-ratio:1}
+.ph .plus{position:absolute;right:8px;bottom:-12px}
+.tile h4{font:700 1rem/1.3 var(--body);margin:12px 0 1px;padding-right:4px;overflow-wrap:anywhere}
+.leaf{width:13px;height:13px;margin-left:6px;vertical-align:-1px}.leaf path{fill:var(--leaf)}
+.out>img,.out .ph img{filter:grayscale(1) brightness(.6)}
+.oflag{display:inline-block;background:var(--ivory);color:var(--bg);border-radius:9px;padding:4px 11px;font-size:.82rem;font-weight:800}
+.ph .oflag{position:absolute;left:10px;top:10px}
+
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:calc(100% - 24px);max-width:496px;z-index:35;display:flex;align-items:center;
+  background:var(--ivory);color:var(--bg);border-radius:20px;padding:8px 8px 8px 20px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.bar div{flex:1;line-height:1.25}.bar b{font-size:1.2rem;font-weight:800;display:block}.bar small{font-weight:600}
+.go{height:50px;padding:0 26px;border-radius:14px;background:var(--saf);color:var(--saf-ink);font-weight:800}
+.dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:36;background:var(--deep);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.dkrow{display:flex;gap:10px}
+.dk{flex:1;min-width:0;min-height:54px;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:16px;padding:6px 10px;font-weight:800;font-size:.95rem;line-height:1.2;text-align:left;background:var(--card-2)}
+.dk svg{flex:none;width:21px;height:21px}.dk.bell{background:var(--tom);color:#260902}.dk.sending{opacity:.6}
+.dk.open{background:var(--saf);color:var(--saf-ink)}.dk.coming{background:var(--leaf);color:#0B2408}
+.dockerr{font-size:.88rem;font-weight:700;padding:0 4px 9px;color:#FFB9A6}
+.has-dock{padding-bottom:190px}.has-dock .bar{bottom:calc(84px + env(safe-area-inset-bottom))}
+
+.scrim{position:fixed;inset:0;background:rgba(4,12,9,.74);z-index:40}
+.sheet{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;max-height:93dvh;overflow-y:auto;overscroll-behavior:contain;z-index:50;
+  background:var(--card);border-radius:28px 28px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom))}
+.handle{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sheet h2{font-size:1.9rem;line-height:1.15}.where{color:var(--saf);font-weight:700}
+.dish{padding:0}.dish .lead{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.db{padding:20px 18px calc(20px + env(safe-area-inset-bottom))}.db p{color:var(--soft);margin-top:6px;font-size:1.04rem}
+.shut-x{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;background:rgba(15,38,31,.78);display:grid;place-items:center;z-index:2}
+.lab{font-weight:800;margin:20px 0 9px}
+.sizes{display:flex;gap:9px}.sizes button{flex:1;min-width:0;min-height:62px;border-radius:16px;background:var(--card-2);line-height:1.35;font-size:.92rem;border:2px solid transparent}
+.sizes b{display:block;font-size:1.05rem;font-weight:800}.sizes .on{background:var(--ivory);color:var(--bg);border-color:var(--saf)}.sizes button:disabled{opacity:.45}
+.send{width:100%;min-height:58px;border-radius:18px;background:var(--saf);color:var(--saf-ink);font-weight:800;font-size:1.1rem;margin-top:20px}
+.send:disabled{opacity:.4}.have{display:flex;gap:14px;align-items:center;margin-top:20px}.have .send{margin:0}
+.stp{display:flex;align-items:center;gap:4px;background:var(--bg);border-radius:24px;padding:4px;flex:none}
+.stp button{width:40px;height:40px;box-shadow:none;font-size:1.4rem}.minus{border-radius:50%;background:var(--card-2);font-weight:700}
+.qty{min-width:26px;text-align:center;font-weight:800}
+.cl{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cl img{border-radius:13px;flex:none}.cl .n{flex:1;min-width:0;font-weight:700;line-height:1.3;font-size:.96rem}.cl .n small{display:block;color:var(--soft)}
+.cl .ls{display:none}
+.sum{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 0;font-weight:700}.sum b{font:400 1.8rem var(--disp);color:var(--saf)}
+.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.pair button{background:var(--card-2);border-radius:15px;overflow:hidden;text-align:left;padding-bottom:10px;display:flex;flex-direction:column}
+.pair img{width:100%;height:auto;aspect-ratio:11/8;object-fit:cover}.pair b{font-size:.84rem;line-height:1.25;padding:8px 9px 3px;flex:1;font-weight:700}
+.pair span{padding:0 9px;color:var(--saf);font-weight:800;font-size:.88rem}
+.modes{display:flex;gap:9px;margin-top:16px}.mo{flex:1;background:var(--card-2);border-radius:15px;padding:12px;text-align:left}.mo b,.mo small{display:block}
+.mo.on{background:var(--ivory);color:var(--bg)}
+.etaline{color:var(--soft);font-weight:600}.dest{margin-top:14px;padding:13px 15px;background:var(--card-2);border-radius:15px}.dest b,.dest small{display:block}.dest a{color:var(--saf)}
+.fld{margin-top:14px}.fld label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.fld input{width:100%;height:52px;border-radius:15px;border:2px solid transparent;background:var(--bg);color:var(--ivory);padding:0 15px;font:600 1rem var(--body)}
+.fld input::placeholder{color:#8FA59A}.fld input.bad{border-color:var(--tom)}.warn{margin-top:12px;color:#FFB9A6;font-weight:700}
+.repeat,.again{display:block;margin:20px auto 0;min-height:48px;padding:0 24px;border-radius:15px;background:var(--card-2);font-weight:800}
+
+.ok{padding:34px 18px;text-align:center}.tick{width:62px;height:62px;border-radius:50%;background:var(--leaf);color:#0B2408;display:grid;place-items:center;margin:0 auto 14px}
+.ok h2{font-size:1.7rem}.ono{font:400 4rem/1.1 var(--disp);color:var(--saf);margin-top:8px}.olab{color:var(--soft);font-weight:600}
+.steps{list-style:none;margin:26px 0 0;padding:0;text-align:left}.steps li{display:flex;gap:14px;min-height:60px;color:var(--soft)}
+.mark{width:34px;height:34px;border-radius:50%;background:var(--card-2);display:grid;place-items:center;font-weight:800;flex:none}
+.st{font-weight:800;font-size:1.06rem;line-height:34px}.steps .at{color:var(--ivory)}.steps .at .mark{background:var(--saf);color:var(--saf-ink)}.steps .done .mark{background:var(--leaf);color:#0B2408}
+.rcp{background:var(--card);border-radius:18px;padding:14px 16px;margin-top:22px;text-align:left}.rl{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.tt{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-weight:800;font-size:1.1rem}.foot-note{color:var(--soft);margin-top:18px}
+.msg{padding:60px 26px;text-align:center;color:var(--soft)}.msg b{display:block;font:400 1.5rem/1.25 var(--disp);color:var(--ivory);margin-bottom:8px}
+.sk{background:var(--card);border-radius:14px}.skhero{height:230px;border-radius:0}.skrow{display:flex;gap:12px;margin-top:16px}
+.fly{position:fixed;z-index:60;object-fit:cover;pointer-events:none}
+
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 36%,#1F4A3D,var(--deep) 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;overflow:hidden;
+  -webkit-mask:radial-gradient(circle at 50% 40%,transparent var(--hole),#000 calc(var(--hole) + 1px));mask:radial-gradient(circle at 50% 40%,transparent var(--hole),#000 calc(var(--hole) + 1px))}
+@property --hole{syntax:"<length>";inherits:false;initial-value:-2px}
+.stage{position:relative;width:min(76vw,330px);aspect-ratio:1;margin-bottom:34px}
+.plate{position:absolute;inset:0;border-radius:50%;background:#EFE8DA;box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 0 0 10px #fff3,inset 0 0 22px #0003}
+.plate img{position:absolute;inset:8%;width:84%;height:84%;border-radius:50%;object-fit:cover;transform:rotate(-50deg) scale(.9)}
+.lid{position:absolute;inset:-3%;border-radius:50%;box-shadow:0 18px 40px rgba(0,0,0,.5);
+  background:radial-gradient(circle,transparent 0 61%,#0002 62%,transparent 64% 66%,#fff6 67%,transparent 69%),
+    conic-gradient(from 20deg,#8d9592,#f8faf9 9%,#a3aba8 18%,#e6eae8 27%,#7f8784 38%,#f4f6f5 50%,#98a09d 60%,#dfe4e2 70%,#868e8b 82%,#eef1f0 92%,#8d9592)}
+.lid span{position:absolute;inset:39%;border-radius:50%;background:conic-gradient(from 200deg,#c98f1f,#ffe9a8,#c98f1f,#fbd980,#b67d12,#c98f1f);box-shadow:0 8px 18px #0008}
+.steam b{position:absolute;left:50%;top:34%;width:44px;height:130px;margin-left:-22px;border-radius:50%;background:#fff;filter:blur(18px);opacity:0}
+#intro p{font-weight:700;font-size:1.1rem;color:var(--saf);opacity:0}
+#intro h1{font-size:clamp(2.7rem,13vw,4rem);line-height:1.1}
+#intro h1 i{display:inline-block;font-style:normal;opacity:0;transform:translateY(60%)}
+#intro small{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));color:var(--soft)}
+#intro.play .lid{animation:lift 1.15s .35s cubic-bezier(.55,-.2,.35,1) forwards}
+#intro.play .plate img{animation:serve 1.7s .45s cubic-bezier(.2,.8,.2,1) forwards}
+#intro.play .steam b{animation:steam 2.3s .95s ease-out forwards}
+#intro.play .steam b:nth-child(2){left:36%;animation-delay:1.15s}#intro.play .steam b:nth-child(3){left:64%;animation-delay:1.3s}
+#intro.play p{animation:in .5s 1.15s forwards}
+#intro.play h1 i{animation:in .55s calc(1.25s + var(--i)*.04s) cubic-bezier(.2,.9,.3,1.2) forwards}
+#intro.open{animation:hole .9s cubic-bezier(.6,0,.3,1) forwards;pointer-events:none}
+@keyframes lift{30%{transform:scale(1.03) rotate(-6deg)}100%{transform:translateY(-95vh) scale(1.45) rotate(38deg)}}
+@keyframes serve{to{transform:none}}
+@keyframes steam{25%{opacity:.36}100%{opacity:0;transform:translateY(-150px) scaleX(1.7)}}
+@keyframes in{to{opacity:1;transform:none}}
+@keyframes hole{to{--hole:125vmax}}
+@keyframes up{from{transform:translate(-50%,100%)}}
+@keyframes swing{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
+@media (prefers-reduced-motion:no-preference){.sheet.enter{animation:up .34s cubic-bezier(.2,.85,.25,1)}.dk.open svg{animation:swing 1.2s ease-in-out infinite;transform-origin:50% 10%}html{scroll-behavior:smooth}}
+@media (max-width:350px){.lang button{min-width:32px}.pick{flex-basis:82%}.dk{font-size:.86rem}}
+
+/* --- the luxury layer --- */
+.hdr{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:linear-gradient(rgba(15,38,31,.8),transparent);backdrop-filter:none;transition:background .3s}
+.past .hdr,.plain .hdr{background:var(--bg)}
+.lang{background:rgba(15,38,31,.45)}.lang button.on{background:var(--saf);color:var(--saf-ink)}
+#app>.ok,#app>.msg,#app>.sk{margin-top:62px}
+.hero{height:min(92svh,860px);display:flex;align-items:flex-end}
+.film{position:absolute;inset:0;z-index:-2;overflow:hidden}.film img{width:100%;height:100%;object-fit:cover}
+.hero::before{background:linear-gradient(180deg,rgba(15,38,31,.1) 30%,rgba(15,38,31,.62) 68%,var(--bg) 100%)}
+.hero .in{padding:0 22px 118px;width:100%}
+.hero p{font:400 1.45rem/1.2 var(--disp);color:var(--saf)}
+.hero h1{font-size:clamp(3.2rem,16vw,4.6rem);line-height:1}
+.hero h1.tb .no{display:block;font-size:2.55em;line-height:.96;color:transparent;-webkit-text-stroke:1.5px var(--saf);margin-left:-.04em}
+.facts{margin-top:20px}
+.down{position:absolute;right:22px;bottom:118px;width:60px;height:60px;border-radius:50%;border:1.5px solid var(--saf);color:var(--saf);display:grid;place-items:center}
+.picks{padding-top:34px}.picks h2,.grp h2{font-size:clamp(2.5rem,12vw,3.3rem);line-height:1.05;padding:0 22px}
+.scr{padding:22px 22px 10px;gap:14px;scroll-padding:22px}
+.pick{flex-basis:80%;aspect-ratio:33/46;border-radius:4px}
+.cap{left:22px;bottom:24px}.cap h3{font-size:2rem;margin-bottom:6px}
+.pr b{font:400 1.3rem var(--disp)}
+.plus{background:rgba(15,38,31,.62);color:var(--saf);border:1.5px solid var(--saf);box-shadow:none;font-weight:500;backdrop-filter:blur(6px)}
+.plus.has,.stp .plus{background:var(--saf);color:var(--saf-ink)}
+.ph .plus{right:10px;bottom:10px}.pick .plus{right:20px;bottom:24px}
+.tools{padding:34px 22px 10px}.search input,.chip{background:transparent;border-radius:0}
+.search input{border-bottom:1.5px solid var(--line);padding-left:34px;height:54px;font-size:1.08rem}.search input:focus{outline:0;border-color:var(--saf)}.search svg{left:2px;top:19px}
+.chips{gap:22px;overflow-x:auto;scrollbar-width:none}.chip{padding:0;white-space:nowrap;font-size:.95rem}.chip.on{background:none;color:var(--saf);text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1.5px}
+.rail{gap:26px;padding:0 22px;background:var(--bg);backdrop-filter:none;border-bottom:1px solid var(--line)}
+.rail button{height:56px;padding:0;border-radius:0;background:none;font-size:1rem;color:var(--soft);border-bottom:2px solid transparent}
+.rail button.on{background:none;color:var(--saf);border-color:var(--saf)}
+.grp{padding:54px 0 0}.grp{scroll-margin-top:84px}
+.grid{padding:22px 22px 0;gap:30px 14px}
+.tile,.ph img{border-radius:4px}.ph{overflow:hidden;border-radius:4px}.ph img{aspect-ratio:13/16}.drinks .ph img{aspect-ratio:21/29}.lead-t .ph img{aspect-ratio:13/14}
+.tile h4{font:400 1.24rem/1.2 var(--disp);margin:13px 0 4px}.tile p{color:var(--soft);margin-bottom:5px}
+.lead-t{grid-column:1/-1;margin:0 -22px}.lead-t .ph{border-radius:0}.lead-t h4,.lead-t p,.lead-t .pr{margin-left:22px;margin-right:22px}.lead-t h4{font-size:2rem;margin-top:18px}.lead-t .plus{right:22px;bottom:20px;width:58px;height:58px}
+.grid:not([data-keep]) .tile:nth-child(odd):not(:first-child){margin-top:44px}
+.drinks .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:22px;gap:14px;scrollbar-width:none;padding-bottom:6px}
+.drinks .grid::-webkit-scrollbar{display:none}.drinks .tile{flex:0 0 54%;scroll-snap-align:start}
+.bar{border-radius:4px;background:var(--saf);color:var(--saf-ink)}.bar b{font:400 1.45rem/1.15 var(--disp)}.go{background:var(--bg);color:var(--saf);border-radius:3px}
+.dock{background:var(--bg);border-top:1px solid var(--line)}.dk{border-radius:4px;background:transparent;border:1.5px solid var(--saf);color:var(--saf)}.dk.bell{background:var(--saf);color:var(--saf-ink)}
+.dk.open{background:var(--card-2);color:var(--ivory);border-color:var(--card-2)}.dk.coming{background:var(--leaf);color:#0B2408;border-color:var(--leaf)}
+.sheet{border-radius:0;background:var(--bg);padding-left:22px;padding-right:22px}.sheet h2{font-size:2.5rem}
+.dish{height:100dvh;max-height:100dvh;padding:0;display:flex;flex-direction:column}.dish .lead{flex:1 1 0;min-height:240px;aspect-ratio:auto}
+.db{padding:24px 22px calc(22px + env(safe-area-inset-bottom));margin-top:-70px;background:linear-gradient(transparent,var(--bg) 70px);position:relative}.db h2{padding-top:18px}
+.sizes button,.send,.shut-x,.pair button,.fld input,.mo,.dest,.again,.repeat,.rcp{border-radius:4px}.sizes button{background:transparent;border:1.5px solid var(--line)}.sizes .on{background:var(--saf);color:var(--saf-ink);border-color:var(--saf)}
+.sizes b{font:400 1.25rem var(--disp)}.shut-x{border-radius:50%}
+.cl img{border-radius:3px}.fld input{background:var(--card)}.stp{background:var(--card)}.stp .plus{width:40px;height:40px;border:0}
+#intro{background:radial-gradient(circle at 50% 36%,#1C3A31,var(--deep) 70%)}
+#intro p{font:400 1.45rem var(--disp)}
+::view-transition-group(dish){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
+::view-transition-old(dish),::view-transition-new(dish){height:100%;width:100%;object-fit:cover}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media (prefers-reduced-motion:no-preference){
+  .film img{animation:drift 26s ease-in-out infinite alternate}.down svg{animation:nod 2.2s ease-in-out infinite}
+  @supports (animation-timeline:view()){
+    .ph img,.pick>img{scale:1.16;animation:par linear both;animation-timeline:view(block)}
+    .grp h2,.picks h2{animation:rise linear both;animation-timeline:view(block);animation-range:entry 0% entry 160%}
+    .hero .in{animation:leave linear both;animation-timeline:scroll(root);animation-range:0 70vh}
+  }
+}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.18) translateY(-2%)}}
+@keyframes nod{50%{transform:translateY(5px)}}
+@keyframes par{from{translate:0 -6%}to{translate:0 6%}}
+@keyframes rise{from{opacity:.1;translate:0 46px}}
+@keyframes leave{to{opacity:0;translate:0 70px}}
+footer{margin:70px 22px 0;padding:34px 0 30px;border-top:1px solid var(--saf);scroll-margin-top:70px}
+footer h2{font-size:1.5rem;color:var(--saf);margin-bottom:12px}footer p{color:var(--soft);font-weight:600}footer .big{font:400 2.6rem/1.15 var(--disp);color:var(--ivory)}footer .mail{font-size:1.2rem;color:var(--ivory);margin:4px 0 14px}footer a{color:inherit}
+.tel{background:rgba(15,38,31,.45);flex:none;width:42px;height:42px}
+.hrow{gap:8px}.brand{font-size:1rem;white-space:nowrap}.brand em{font-size:.76rem}.lang button{min-width:33px}
+.soc{display:flex;gap:12px;margin-top:24px}.soc a{flex:1;display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 16px;border:1.5px solid var(--saf);border-radius:4px;color:var(--saf);font-weight:700;text-decoration:none}
+@media (max-width:370px){.hdr .hrow>svg{display:none}}
+
+/* --- daylight: ivory pages, green bars, gold only where it sits on green or on a photo --- */
+:root{--bg:#FBF6EC;--deep:#17342B;--card:#F2E9D8;--card-2:#E9DEC8;--line:#D6C8AA;--ivory:#17342B;--soft:#52655C;--saf:#8A5F1C;--saf-ink:#FFF9EC;--tom:#B93F22;--leaf:#8CCB7A}
+.hdr,.hero,.pick,.dock,.bar,footer,#intro,.shut-x,.plus,.scrim,.track,.shut{--bg:#17342B;--card:#23493D;--card-2:#2C594B;--line:#467363;--ivory:#F8F1E2;--soft:#D3E0D8;--saf:#EBCB8B;--saf-ink:#231805;--tom:#F07A59;color:var(--ivory)}
+html{background:var(--bg)}
+.hero::before{background:linear-gradient(180deg,rgba(15,38,31,.12) 30%,rgba(15,38,31,.5) 66%,rgba(15,38,31,.86) 100%)}
+.pick::after{background:linear-gradient(180deg,transparent 50%,rgba(15,38,31,.86))}
+.hdr{color:var(--ivory)}.plus{color:var(--saf)}.plus.has,.stp .plus{color:var(--saf-ink)}
+.dock{background:var(--bg);border:0}.dockerr{color:#FFCBBB}.warn{color:#A3331A}
+.bar{background:var(--bg);color:var(--ivory);box-shadow:0 10px 26px rgba(23,52,43,.28)}.bar .go{background:var(--saf);color:var(--saf-ink)}
+.track{background:var(--bg);color:var(--ivory)}
+.send,.sizes .on{background:#17342B;color:#F3D79C;border-color:#17342B}
+.db{margin-top:0;background:var(--bg)}.db h2{padding-top:0}
+footer{margin:70px 0 0;padding:44px 22px 40px;border:0;background:var(--bg)}
+.fld input::placeholder{color:#6B7C73}
+#intro{background:radial-gradient(circle at 50% 36%,#3A7462,#17342B 72%)}
+.plain .hdr{background:var(--bg)}
+.plate img{clip-path:circle(42.5% at 58% 47%);transform-origin:58% 47%;translate:-8% 3%;scale:1.12;background:none;border-radius:0}
+.hero::before{background:linear-gradient(180deg,rgba(15,38,31,.06) 25%,rgba(15,38,31,.42) 52%,rgba(15,38,31,.82) 100%)}
+.hero h1,.hero p{text-shadow:0 2px 18px rgba(10,26,21,.55)}
+body:not(:has(.hero)) .hdr{background:var(--bg)}
+.hero h1.tb .no{color:var(--saf);-webkit-text-stroke:0}.hero p{color:var(--ivory)}.down{background:rgba(15,38,31,.45)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
+<script type="module">
+const PHOTO = (slug) => "photos/" + slug + ".jpg";
+/* PREVIEW: answers come from this file, nothing reaches a kitchen. */
+const MENU = {"location": {"slug": "tavolina-7", "name": "Tavolina 7", "street": null, "kind": "table", "number": 7}, "items": [{"id": 192, "name_sq": "Omëletë me djathë", "name_mk": "Омлет со сирење", "name_en": "Cheese omelette", "desc_sq": "Vezë të freskëta, djathë, domate qershi dhe ullinj.", "desc_mk": "Свежи јајца, сирење, чери домати и маслинки.", "desc_en": "Fresh eggs, cheese, cherry tomatoes and olives.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 1, "category": "breakfast", "price": 190, "photo": "px-1437268", "is_special": false, "is_veg": true, "available": true}, {"id": 193, "name_sq": "Tost me avokado", "name_mk": "Тост со авокадо", "name_en": "Avocado toast", "desc_sq": "Bukë integrale, avokado, vezë të ziera dhe domate.", "desc_mk": "Интегрален леб, авокадо, варени јајца и домат.", "desc_en": "Wholegrain bread, avocado, boiled eggs and tomato.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 2, "category": "breakfast", "price": 260, "photo": "px-7936680", "is_special": false, "is_veg": true, "available": true}, {"id": 194, "name_sq": "Petulla me fruta mali", "name_mk": "Палачинки со шумско овошје", "name_en": "Berry pancakes", "desc_sq": "Petulla të buta me luleshtrydhe, boronica dhe mjaltë.", "desc_mk": "Меки палачинки со јагоди, боровинки и мед.", "desc_en": "Fluffy pancakes with strawberries, blueberries and honey.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 3, "category": "breakfast", "price": 240, "photo": "px-15128148", "is_special": false, "is_veg": true, "available": true}, {"id": 195, "name_sq": "Brusketa", "name_mk": "Брускети", "name_en": "Bruschetta", "desc_sq": "Bukë e thekur, domate, borzilok dhe vaj ulliri.", "desc_mk": "Тостиран леб, домати, босилек и маслиново масло.", "desc_en": "Toasted bread, tomato, basil and olive oil.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 4, "category": "starter", "price": 190, "photo": "px-11789787", "is_special": false, "is_veg": true, "available": true}, {"id": 196, "name_sq": "Humus me pitë", "name_mk": "Хумус со пита", "name_en": "Hummus with pita", "desc_sq": "Humus i butë, pitë e ngrohtë dhe perime të freskëta.", "desc_mk": "Кремаст хумус, топла пита и свеж зеленчук.", "desc_en": "Creamy hummus, warm pita and fresh vegetables.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 5, "category": "starter", "price": 220, "photo": "px-221057", "is_special": false, "is_veg": true, "available": true}, {"id": 197, "name_sq": "Patate të skuqura", "name_mk": "Помфрит", "name_en": "French fries", "desc_sq": "Krokante, me ketchup të shtëpisë.", "desc_mk": "Крцкави, со домашен кечап.", "desc_en": "Crispy, with house ketchup.", "size_sq": "S", "size_mk": "S", "size_en": "S", "grp": 6, "category": "starter", "price": 110, "photo": "px-29150162", "is_special": false, "is_veg": true, "available": true}, {"id": 198, "name_sq": "Patate të skuqura", "name_mk": "Помфрит", "name_en": "French fries", "desc_sq": "Krokante, me ketchup të shtëpisë.", "desc_mk": "Крцкави, со домашен кечап.", "desc_en": "Crispy, with house ketchup.", "size_sq": "L", "size_mk": "L", "size_en": "L", "grp": 6, "category": "starter", "price": 170, "photo": "px-29150162", "is_special": false, "is_veg": true, "available": true}, {"id": 199, "name_sq": "Krahë pule", "name_mk": "Пилешки крилца", "name_en": "Chicken wings", "desc_sq": "Të marinuara dhe të pjekura në furrë.", "desc_mk": "Маринирани и печени во фурна.", "desc_en": "Marinated and oven roasted.", "size_sq": "6 copë", "size_mk": "6 парч.", "size_en": "6 pcs", "grp": 7, "category": "starter", "price": 240, "photo": "px-9650084", "is_special": false, "is_veg": false, "available": true}, {"id": 200, "name_sq": "Krahë pule", "name_mk": "Пилешки крилца", "name_en": "Chicken wings", "desc_sq": "Të marinuara dhe të pjekura në furrë.", "desc_mk": "Маринирани и печени во фурна.", "desc_en": "Marinated and oven roasted.", "size_sq": "12 copë", "size_mk": "12 парч.", "size_en": "12 pcs", "grp": 7, "category": "starter", "price": 420, "photo": "px-9650084", "is_special": false, "is_veg": false, "available": true}, {"id": 201, "name_sq": "Supë domatesh", "name_mk": "Супа од домати", "name_en": "Tomato soup", "desc_sq": "Domate të pjekura, borzilok dhe krem.", "desc_mk": "Печени домати, босилек и павлака.", "desc_en": "Roasted tomatoes, basil and cream.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 8, "category": "soup", "price": 150, "photo": "px-539451", "is_special": false, "is_veg": true, "available": true}, {"id": 202, "name_sq": "Supë pule", "name_mk": "Пилешка супа", "name_en": "Chicken soup", "desc_sq": "Pulë, makarona dhe perime, zier ngadalë.", "desc_mk": "Пилешко, тестенини и зеленчук, варена полека.", "desc_en": "Chicken, noodles and vegetables, slowly simmered.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 9, "category": "soup", "price": 160, "photo": "px-10172749", "is_special": false, "is_veg": false, "available": true}, {"id": 203, "name_sq": "Sallatë greke", "name_mk": "Грчка салата", "name_en": "Greek salad", "desc_sq": "Djathë feta, ullinj, kastravec dhe domate.", "desc_mk": "Фета сирење, маслинки, краставица и домати.", "desc_en": "Feta, olives, cucumber and tomato.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 10, "category": "salad", "price": 230, "photo": "px-14774469", "is_special": false, "is_veg": true, "available": true}, {"id": 204, "name_sq": "Sallatë Cezar me pulë", "name_mk": "Цезар салата со пилешко", "name_en": "Chicken Caesar salad", "desc_sq": "Pulë në skarë, sallatë jeshile, parmixhan dhe krutona.", "desc_mk": "Пилешко на скара, зелена салата, пармезан и крутони.", "desc_en": "Grilled chicken, lettuce, parmesan and croutons.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 11, "category": "salad", "price": 310, "photo": "px-5639372", "is_special": false, "is_veg": false, "available": true}, {"id": 205, "name_sq": "Kapreze", "name_mk": "Капрезе", "name_en": "Caprese", "desc_sq": "Mocarela, domate dhe borzilok i freskët.", "desc_mk": "Моцарела, домати и свеж босилек.", "desc_en": "Mozzarella, tomato and fresh basil.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 12, "category": "salad", "price": 260, "photo": "px-5639959", "is_special": false, "is_veg": true, "available": true}, {"id": 206, "name_sq": "Pica Margarita", "name_mk": "Пица Маргарита", "name_en": "Pizza Margherita", "desc_sq": "Salcë domatesh, mocarela dhe borzilok.", "desc_mk": "Доматен сос, моцарела и босилек.", "desc_en": "Tomato sauce, mozzarella and basil.", "size_sq": "24 cm", "size_mk": "24 cm", "size_en": "24 cm", "grp": 13, "category": "pizza", "price": 250, "photo": "px-35760008", "is_special": false, "is_veg": true, "available": true}, {"id": 207, "name_sq": "Pica Margarita", "name_mk": "Пица Маргарита", "name_en": "Pizza Margherita", "desc_sq": "Salcë domatesh, mocarela dhe borzilok.", "desc_mk": "Доматен сос, моцарела и босилек.", "desc_en": "Tomato sauce, mozzarella and basil.", "size_sq": "32 cm", "size_mk": "32 cm", "size_en": "32 cm", "grp": 13, "category": "pizza", "price": 360, "photo": "px-35760008", "is_special": false, "is_veg": true, "available": true}, {"id": 208, "name_sq": "Pica Margarita", "name_mk": "Пица Маргарита", "name_en": "Pizza Margherita", "desc_sq": "Salcë domatesh, mocarela dhe borzilok.", "desc_mk": "Доматен сос, моцарела и босилек.", "desc_en": "Tomato sauce, mozzarella and basil.", "size_sq": "42 cm", "size_mk": "42 cm", "size_en": "42 cm", "grp": 13, "category": "pizza", "price": 590, "photo": "px-35760008", "is_special": false, "is_veg": true, "available": true}, {"id": 209, "name_sq": "Pica Peperoni", "name_mk": "Пица Пеперони", "name_en": "Pizza Pepperoni", "desc_sq": "Peperoni viçi, mocarela dhe speca djegës jalapenjo.", "desc_mk": "Говедски пеперони, моцарела и лути халапењо пиперки.", "desc_en": "Beef pepperoni, mozzarella and hot jalapeños.", "size_sq": "24 cm", "size_mk": "24 cm", "size_en": "24 cm", "grp": 14, "category": "pizza", "price": 290, "photo": "px-6488931", "is_special": true, "is_veg": false, "available": true}, {"id": 210, "name_sq": "Pica Peperoni", "name_mk": "Пица Пеперони", "name_en": "Pizza Pepperoni", "desc_sq": "Peperoni viçi, mocarela dhe speca djegës jalapenjo.", "desc_mk": "Говедски пеперони, моцарела и лути халапењо пиперки.", "desc_en": "Beef pepperoni, mozzarella and hot jalapeños.", "size_sq": "32 cm", "size_mk": "32 cm", "size_en": "32 cm", "grp": 14, "category": "pizza", "price": 420, "photo": "px-6488931", "is_special": true, "is_veg": false, "available": true}, {"id": 211, "name_sq": "Pica Peperoni", "name_mk": "Пица Пеперони", "name_en": "Pizza Pepperoni", "desc_sq": "Peperoni viçi, mocarela dhe speca djegës jalapenjo.", "desc_mk": "Говедски пеперони, моцарела и лути халапењо пиперки.", "desc_en": "Beef pepperoni, mozzarella and hot jalapeños.", "size_sq": "42 cm", "size_mk": "42 cm", "size_en": "42 cm", "grp": 14, "category": "pizza", "price": 680, "photo": "px-6488931", "is_special": true, "is_veg": false, "available": true}, {"id": 212, "name_sq": "Pica me katër djathëra", "name_mk": "Пица четири сирења", "name_en": "Four cheese pizza", "desc_sq": "Mocarela, gorgonzola, parmixhan dhe djathë i tymosur.", "desc_mk": "Моцарела, горгонзола, пармезан и чадено сирење.", "desc_en": "Mozzarella, gorgonzola, parmesan and smoked cheese.", "size_sq": "24 cm", "size_mk": "24 cm", "size_en": "24 cm", "grp": 15, "category": "pizza", "price": 300, "photo": "px-33592983", "is_special": false, "is_veg": true, "available": true}, {"id": 213, "name_sq": "Pica me katër djathëra", "name_mk": "Пица четири сирења", "name_en": "Four cheese pizza", "desc_sq": "Mocarela, gorgonzola, parmixhan dhe djathë i tymosur.", "desc_mk": "Моцарела, горгонзола, пармезан и чадено сирење.", "desc_en": "Mozzarella, gorgonzola, parmesan and smoked cheese.", "size_sq": "32 cm", "size_mk": "32 cm", "size_en": "32 cm", "grp": 15, "category": "pizza", "price": 430, "photo": "px-33592983", "is_special": false, "is_veg": true, "available": true}, {"id": 214, "name_sq": "Pica me katër djathëra", "name_mk": "Пица четири сирења", "name_en": "Four cheese pizza", "desc_sq": "Mocarela, gorgonzola, parmixhan dhe djathë i tymosur.", "desc_mk": "Моцарела, горгонзола, пармезан и чадено сирење.", "desc_en": "Mozzarella, gorgonzola, parmesan and smoked cheese.", "size_sq": "42 cm", "size_mk": "42 cm", "size_en": "42 cm", "grp": 15, "category": "pizza", "price": 690, "photo": "px-33592983", "is_special": false, "is_veg": true, "available": true}, {"id": 215, "name_sq": "Pica me perime", "name_mk": "Вегетаријанска пица", "name_en": "Vegetable pizza", "desc_sq": "Kërpudha, speca, ullinj dhe mocarela.", "desc_mk": "Печурки, пиперки, маслинки и моцарела.", "desc_en": "Mushrooms, peppers, olives and mozzarella.", "size_sq": "24 cm", "size_mk": "24 cm", "size_en": "24 cm", "grp": 16, "category": "pizza", "price": 280, "photo": "px-33593000", "is_special": false, "is_veg": true, "available": true}, {"id": 216, "name_sq": "Pica me perime", "name_mk": "Вегетаријанска пица", "name_en": "Vegetable pizza", "desc_sq": "Kërpudha, speca, ullinj dhe mocarela.", "desc_mk": "Печурки, пиперки, маслинки и моцарела.", "desc_en": "Mushrooms, peppers, olives and mozzarella.", "size_sq": "32 cm", "size_mk": "32 cm", "size_en": "32 cm", "grp": 16, "category": "pizza", "price": 400, "photo": "px-33593000", "is_special": false, "is_veg": true, "available": true}, {"id": 217, "name_sq": "Pica me perime", "name_mk": "Вегетаријанска пица", "name_en": "Vegetable pizza", "desc_sq": "Kërpudha, speca, ullinj dhe mocarela.", "desc_mk": "Печурки, пиперки, маслинки и моцарела.", "desc_en": "Mushrooms, peppers, olives and mozzarella.", "size_sq": "42 cm", "size_mk": "42 cm", "size_en": "42 cm", "grp": 16, "category": "pizza", "price": 650, "photo": "px-33593000", "is_special": false, "is_veg": true, "available": true}, {"id": 218, "name_sq": "Karbonara", "name_mk": "Карбонара", "name_en": "Carbonara", "desc_sq": "Vezë, parmixhan, piper i zi dhe proshutë viçi.", "desc_mk": "Јајце, пармезан, црн пипер и говедска пршута.", "desc_en": "Egg, parmesan, black pepper and beef prosciutto.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 17, "category": "pasta", "price": 340, "photo": "px-31779533", "is_special": false, "is_veg": false, "available": true}, {"id": 219, "name_sq": "Spageti bolonjeze", "name_mk": "Шпагети болоњезе", "name_en": "Spaghetti Bolognese", "desc_sq": "Ragu viçi i zier ngadalë, me parmixhan.", "desc_mk": "Говедско рагу варено полека, со пармезан.", "desc_en": "Slow-cooked beef ragù with parmesan.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 18, "category": "pasta", "price": 330, "photo": "px-4349774", "is_special": false, "is_veg": false, "available": true}, {"id": 220, "name_sq": "Pene arabiata", "name_mk": "Пене арабијата", "name_en": "Penne arrabbiata", "desc_sq": "Domate, hudhër dhe pak djegës.", "desc_mk": "Домати, лук и малку лутина.", "desc_en": "Tomato, garlic and a little chilli.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 19, "category": "pasta", "price": 290, "photo": "px-11161427", "is_special": false, "is_veg": true, "available": true}, {"id": 221, "name_sq": "Lazanja", "name_mk": "Лазањи", "name_en": "Lasagna", "desc_sq": "Shtresa makaronash, ragu viçi dhe beshamel.", "desc_mk": "Слоеви тестенина, говедско рагу и бешамел.", "desc_en": "Layers of pasta, beef ragù and béchamel.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 20, "category": "pasta", "price": 360, "photo": "px-31119071", "is_special": false, "is_veg": false, "available": true}, {"id": 222, "name_sq": "Burger klasik", "name_mk": "Класик бургер", "name_en": "Classic burger", "desc_sq": "Mish viçi 180 g, çedër, sallatë, domate dhe qepë.", "desc_mk": "Говедско 180 г, чедар, салата, домат и кромид.", "desc_en": "180 g beef, cheddar, lettuce, tomato and onion.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 21, "category": "burger", "price": 320, "photo": "px-19247575", "is_special": true, "is_veg": false, "available": true}, {"id": 223, "name_sq": "Burger dopio", "name_mk": "Дупли бургер", "name_en": "Double burger", "desc_sq": "Dy mishra viçi 180 g, çedër i dyfishtë, proshutë viçi krokante dhe salcë.", "desc_mk": "Две говедски плескавици 180 г, дупло чедар, крцкава говедска сланина и сос.", "desc_en": "Two 180 g beef patties, double cheddar, crispy beef bacon and sauce.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 22, "category": "burger", "price": 430, "photo": "px-15010309", "is_special": false, "is_veg": false, "available": true}, {"id": 224, "name_sq": "Burger krokant pule", "name_mk": "Крцкав пилешки бургер", "name_en": "Crispy chicken burger", "desc_sq": "Pulë krokante, sallatë dhe majonezë.", "desc_mk": "Крцкаво пилешко, салата и мајонез.", "desc_en": "Crispy chicken, lettuce and mayo.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 23, "category": "burger", "price": 310, "photo": "px-5474836", "is_special": false, "is_veg": false, "available": true}, {"id": 225, "name_sq": "Biftek me patate", "name_mk": "Стек со помфрит", "name_en": "Steak and fries", "desc_sq": "Biftek viçi në skarë, i prerë, me patate.", "desc_mk": "Говедски стек на скара, сечен, со помфрит.", "desc_en": "Grilled sliced beef steak with fries.", "size_sq": "250 g", "size_mk": "250 g", "size_en": "250 g", "grp": 24, "category": "main", "price": 790, "photo": "px-30350296", "is_special": true, "is_veg": false, "available": true}, {"id": 226, "name_sq": "Biftek me patate", "name_mk": "Стек со помфрит", "name_en": "Steak and fries", "desc_sq": "Biftek viçi në skarë, i prerë, me patate.", "desc_mk": "Говедски стек на скара, сечен, со помфрит.", "desc_en": "Grilled sliced beef steak with fries.", "size_sq": "350 g", "size_mk": "350 g", "size_en": "350 g", "grp": 24, "category": "main", "price": 1050, "photo": "px-30350296", "is_special": true, "is_veg": false, "available": true}, {"id": 227, "name_sq": "Pjatë e përzier skare", "name_mk": "Мешано месо на скара", "name_en": "Mixed grill", "desc_sq": "Qebap, shish dhe perime të freskëta.", "desc_mk": "Кебап, ражничи и свеж зеленчук.", "desc_en": "Kebab, skewers and fresh vegetables.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 25, "category": "main", "price": 620, "photo": "px-4899822", "is_special": false, "is_veg": false, "available": true}, {"id": 228, "name_sq": "Brinjë BBQ", "name_mk": "BBQ ребра", "name_en": "BBQ ribs", "desc_sq": "Brinjë viçi të pjekura ngadalë, me salcë BBQ.", "desc_mk": "Говедски ребра печени полека, со BBQ сос.", "desc_en": "Slow-roasted beef ribs with BBQ sauce.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 26, "category": "main", "price": 690, "photo": "px-28996259", "is_special": false, "is_veg": false, "available": true}, {"id": 229, "name_sq": "Fileto pule në skarë", "name_mk": "Пилешко филе на скара", "name_en": "Grilled chicken", "desc_sq": "Me oriz, sallatë dhe patate.", "desc_mk": "Со ориз, салата и компири.", "desc_en": "With rice, salad and potatoes.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 27, "category": "main", "price": 420, "photo": "px-34487536", "is_special": false, "is_veg": false, "available": true}, {"id": 230, "name_sq": "Salmon në skarë", "name_mk": "Лосос на скара", "name_en": "Grilled salmon", "desc_sq": "Fileto salmoni mbi spinaq të freskët.", "desc_mk": "Филе лосос врз свеж спанаќ.", "desc_en": "Salmon fillet on fresh spinach.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 28, "category": "main", "price": 720, "photo": "px-4663250", "is_special": false, "is_veg": false, "available": true}, {"id": 231, "name_sq": "Tiramisu", "name_mk": "Тирамису", "name_en": "Tiramisu", "desc_sq": "Maskarpone, kafe dhe kakao.", "desc_mk": "Маскарпоне, кафе и какао.", "desc_en": "Mascarpone, coffee and cocoa.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 29, "category": "dessert", "price": 190, "photo": "px-37934621", "is_special": false, "is_veg": true, "available": true}, {"id": 232, "name_sq": "Çizkejk me luleshtrydhe", "name_mk": "Чизкејк со јагоди", "name_en": "Strawberry cheesecake", "desc_sq": "Krem djathi dhe luleshtrydhe të freskëta.", "desc_mk": "Крем сирење и свежи јагоди.", "desc_en": "Cream cheese and fresh strawberries.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 30, "category": "dessert", "price": 210, "photo": "px-37229112", "is_special": false, "is_veg": true, "available": true}, {"id": 233, "name_sq": "Sufle çokollate", "name_mk": "Чоколадно суфле", "name_en": "Chocolate lava cake", "desc_sq": "I ngrohtë, me zemër të shkrirë dhe akullore vanilje.", "desc_mk": "Топло, со течно срце и сладолед од ванила.", "desc_en": "Warm, with a molten heart and vanilla ice cream.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 31, "category": "dessert", "price": 230, "photo": "px-33674412", "is_special": true, "is_veg": true, "available": true}, {"id": 234, "name_sq": "Bakllavë me fëstëkë", "name_mk": "Баклава со ф'стаци", "name_en": "Pistachio baklava", "desc_sq": "Petë të holla, fëstëkë dhe sherbet.", "desc_mk": "Тенки кори, ф'стаци и шербет.", "desc_en": "Thin layers, pistachio and syrup.", "size_sq": "", "size_mk": "", "size_en": "", "grp": 32, "category": "dessert", "price": 170, "photo": "px-5323489", "is_special": false, "is_veg": true, "available": true}, {"id": 235, "name_sq": "Akullore", "name_mk": "Сладолед", "name_en": "Ice cream", "desc_sq": "Çokollatë dhe vanilje.", "desc_mk": "Чоколадо и ванила.", "desc_en": "Chocolate and vanilla.", "size_sq": "2 topa", "size_mk": "2 топки", "size_en": "2 scoops", "grp": 33, "category": "dessert", "price": 130, "photo": "px-38371324", "is_special": false, "is_veg": true, "available": true}, {"id": 236, "name_sq": "Akullore", "name_mk": "Сладолед", "name_en": "Ice cream", "desc_sq": "Çokollatë dhe vanilje.", "desc_mk": "Чоколадо и ванила.", "desc_en": "Chocolate and vanilla.", "size_sq": "3 topa", "size_mk": "3 топки", "size_en": "3 scoops", "grp": 33, "category": "dessert", "price": 180, "photo": "px-38371324", "is_special": false, "is_veg": true, "available": true}, {"id": 237, "name_sq": "Espreso", "name_mk": "Еспресо", "name_en": "Espresso", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "", "size_mk": "", "size_en": "", "grp": 34, "category": "coffee", "price": 70, "photo": "px-12039010", "is_special": false, "is_veg": true, "available": true}, {"id": 238, "name_sq": "Makiato", "name_mk": "Макијато", "name_en": "Macchiato", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "S", "size_mk": "S", "size_en": "S", "grp": 35, "category": "coffee", "price": 80, "photo": "px-36071494", "is_special": false, "is_veg": true, "available": true}, {"id": 239, "name_sq": "Makiato", "name_mk": "Макијато", "name_en": "Macchiato", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "L", "size_mk": "L", "size_en": "L", "grp": 35, "category": "coffee", "price": 100, "photo": "px-36071494", "is_special": false, "is_veg": true, "available": true}, {"id": 240, "name_sq": "Kapuçino", "name_mk": "Капучино", "name_en": "Cappuccino", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "", "size_mk": "", "size_en": "", "grp": 36, "category": "coffee", "price": 110, "photo": "px-19252265", "is_special": false, "is_veg": true, "available": true}, {"id": 241, "name_sq": "Late e ftohtë", "name_mk": "Ладно лате", "name_en": "Iced latte", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "", "size_mk": "", "size_en": "", "grp": 37, "category": "coffee", "price": 120, "photo": "px-15023134", "is_special": false, "is_veg": true, "available": true}, {"id": 242, "name_sq": "Kafe e ftohtë", "name_mk": "Ладно кафе", "name_en": "Iced coffee", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "", "size_mk": "", "size_en": "", "grp": 38, "category": "coffee", "price": 140, "photo": "px-8980388", "is_special": false, "is_veg": true, "available": true}, {"id": 243, "name_sq": "Çokollatë e nxehtë", "name_mk": "Топло чоколадо", "name_en": "Hot chocolate", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "", "size_mk": "", "size_en": "", "grp": 39, "category": "coffee", "price": 130, "photo": "px-5429267", "is_special": false, "is_veg": true, "available": true}, {"id": 244, "name_sq": "Çaj", "name_mk": "Чај", "name_en": "Tea", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "", "size_mk": "", "size_en": "", "grp": 40, "category": "coffee", "price": 60, "photo": "px-1493080", "is_special": false, "is_veg": true, "available": true}, {"id": 245, "name_sq": "Lëng portokalli i shtrydhur", "name_mk": "Цеден сок од портокал", "name_en": "Fresh orange juice", "desc_sq": "I shtrydhur në moment.", "desc_mk": "Цеден на лице место.", "desc_en": "Squeezed to order.", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "grp": 41, "category": "juice", "price": 140, "photo": "px-6412584", "is_special": false, "is_veg": true, "available": true}, {"id": 246, "name_sq": "Lëng portokalli i shtrydhur", "name_mk": "Цеден сок од портокал", "name_en": "Fresh orange juice", "desc_sq": "I shtrydhur në moment.", "desc_mk": "Цеден на лице место.", "desc_en": "Squeezed to order.", "size_sq": "0.40 L", "size_mk": "0.40 L", "size_en": "0.40 L", "grp": 41, "category": "juice", "price": 200, "photo": "px-6412584", "is_special": false, "is_veg": true, "available": true}, {"id": 247, "name_sq": "Limonadë e shtëpisë", "name_mk": "Домашна лимонада", "name_en": "House lemonade", "desc_sq": "Limon i shtrydhur i freskët.", "desc_mk": "Свежо цеден лимон.", "desc_en": "Freshly squeezed lemon.", "size_sq": "0.30 L", "size_mk": "0.30 L", "size_en": "0.30 L", "grp": 42, "category": "juice", "price": 110, "photo": "px-18187120", "is_special": false, "is_veg": true, "available": true}, {"id": 248, "name_sq": "Limonadë e shtëpisë", "name_mk": "Домашна лимонада", "name_en": "House lemonade", "desc_sq": "Limon i shtrydhur i freskët.", "desc_mk": "Свежо цеден лимон.", "desc_en": "Freshly squeezed lemon.", "size_sq": "1 L", "size_mk": "1 L", "size_en": "1 L", "grp": 42, "category": "juice", "price": 290, "photo": "px-18187120", "is_special": false, "is_veg": true, "available": true}, {"id": 249, "name_sq": "Limonadë me luleshtrydhe", "name_mk": "Лимонада со јагоди", "name_en": "Strawberry lemonade", "desc_sq": "Luleshtrydhe të freskëta dhe limon.", "desc_mk": "Свежи јагоди и лимон.", "desc_en": "Fresh strawberries and lemon.", "size_sq": "0.30 L", "size_mk": "0.30 L", "size_en": "0.30 L", "grp": 43, "category": "juice", "price": 140, "photo": "px-5609524", "is_special": true, "is_veg": true, "available": true}, {"id": 250, "name_sq": "Limonadë me luleshtrydhe", "name_mk": "Лимонада со јагоди", "name_en": "Strawberry lemonade", "desc_sq": "Luleshtrydhe të freskëta dhe limon.", "desc_mk": "Свежи јагоди и лимон.", "desc_en": "Fresh strawberries and lemon.", "size_sq": "1 L", "size_mk": "1 L", "size_en": "1 L", "grp": 43, "category": "juice", "price": 360, "photo": "px-5609524", "is_special": true, "is_veg": true, "available": true}, {"id": 251, "name_sq": "Lëng karrote", "name_mk": "Сок од морков", "name_en": "Carrot juice", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "grp": 44, "category": "juice", "price": 150, "photo": "px-18142602", "is_special": false, "is_veg": true, "available": true}, {"id": 252, "name_sq": "Lëng karrote", "name_mk": "Сок од морков", "name_en": "Carrot juice", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "0.40 L", "size_mk": "0.40 L", "size_en": "0.40 L", "grp": 44, "category": "juice", "price": 210, "photo": "px-18142602", "is_special": false, "is_veg": true, "available": true}, {"id": 253, "name_sq": "Lëng shege", "name_mk": "Сок од калинка", "name_en": "Pomegranate juice", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "grp": 45, "category": "juice", "price": 190, "photo": "px-34713799", "is_special": false, "is_veg": true, "available": true}, {"id": 254, "name_sq": "Smuthi me luleshtrydhe", "name_mk": "Смути со јагоди", "name_en": "Strawberry smoothie", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "0.40 L", "size_mk": "0.40 L", "size_en": "0.40 L", "grp": 46, "category": "juice", "price": 220, "photo": "px-28117065", "is_special": false, "is_veg": true, "available": true}, {"id": 255, "name_sq": "Coca-Cola", "name_mk": "Coca-Cola", "name_en": "Coca-Cola", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "grp": 47, "category": "soda", "price": 90, "photo": "px-7001005", "is_special": false, "is_veg": true, "available": true}, {"id": 256, "name_sq": "Coca-Cola", "name_mk": "Coca-Cola", "name_en": "Coca-Cola", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "0.50 L", "size_mk": "0.50 L", "size_en": "0.50 L", "grp": 47, "category": "soda", "price": 130, "photo": "px-7001005", "is_special": false, "is_veg": true, "available": true}, {"id": 257, "name_sq": "Pije me portokall", "name_mk": "Газиран портокал", "name_en": "Orange soda", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "grp": 48, "category": "soda", "price": 90, "photo": "px-12987271", "is_special": false, "is_veg": true, "available": true}, {"id": 258, "name_sq": "Pije me portokall", "name_mk": "Газиран портокал", "name_en": "Orange soda", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "0.50 L", "size_mk": "0.50 L", "size_en": "0.50 L", "grp": 48, "category": "soda", "price": 130, "photo": "px-12987271", "is_special": false, "is_veg": true, "available": true}, {"id": 259, "name_sq": "Pije me limon", "name_mk": "Газиран лимон", "name_en": "Lemon soda", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "grp": 49, "category": "soda", "price": 90, "photo": "px-9996446", "is_special": false, "is_veg": true, "available": true}, {"id": 260, "name_sq": "Pije me limon", "name_mk": "Газиран лимон", "name_en": "Lemon soda", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "0.50 L", "size_mk": "0.50 L", "size_en": "0.50 L", "grp": 49, "category": "soda", "price": 130, "photo": "px-9996446", "is_special": false, "is_veg": true, "available": true}, {"id": 261, "name_sq": "Çaj i ftohtë me limon", "name_mk": "Леден чај со лимон", "name_en": "Lemon iced tea", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "0.33 L", "size_mk": "0.33 L", "size_en": "0.33 L", "grp": 50, "category": "soda", "price": 110, "photo": "px-11009225", "is_special": false, "is_veg": true, "available": true}, {"id": 262, "name_sq": "Ujë natyral", "name_mk": "Негазирана вода", "name_en": "Still water", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "0.33 L", "size_mk": "0.33 L", "size_en": "0.33 L", "grp": 51, "category": "water", "price": 50, "photo": "px-416528", "is_special": false, "is_veg": true, "available": true}, {"id": 263, "name_sq": "Ujë natyral", "name_mk": "Негазирана вода", "name_en": "Still water", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "0.75 L", "size_mk": "0.75 L", "size_en": "0.75 L", "grp": 51, "category": "water", "price": 100, "photo": "px-416528", "is_special": false, "is_veg": true, "available": true}, {"id": 264, "name_sq": "Ujë i gazuar", "name_mk": "Газирана вода", "name_en": "Sparkling water", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "0.33 L", "size_mk": "0.33 L", "size_en": "0.33 L", "grp": 52, "category": "water", "price": 60, "photo": "px-1660191", "is_special": false, "is_veg": true, "available": true}, {"id": 265, "name_sq": "Ujë i gazuar", "name_mk": "Газирана вода", "name_en": "Sparkling water", "desc_sq": "", "desc_mk": "", "desc_en": "", "size_sq": "0.75 L", "size_mk": "0.75 L", "size_en": "0.75 L", "grp": 52, "category": "water", "price": 120, "photo": "px-1660191", "is_special": false, "is_veg": true, "available": true}], "service": {"open": true, "paused": false, "closed_today": false, "from": "00:00", "to": "23:59", "now": "21:01", "minutes_left": 178, "next_open": null, "prep_minutes": 20, "closed_weekdays": []}, "notice": {"sq": "", "mk": ""}, "open": true};
+const fake = { calls: { bell: 0, bill: 0 }, order: null };
+const fetch = async (u, o) => {
+  const J = (x) => ({ ok: true, json: async () => JSON.parse(JSON.stringify(x)) }), now = Date.now();
+  const at = (t) => new Date(t).toTimeString().slice(0, 5);
+  if (u.startsWith("/api/menu")) { MENU.service.open = true; return J(MENU); }
+  if (u.startsWith("/api/call")) {
+    if (o) { const k = JSON.parse(o.body).kind; fake.calls[k] = fake.calls[k] || now; }
+    for (const k in fake.calls) if (fake.calls[k] && now - fake.calls[k] > 6000) fake.calls[k] = 0;
+    return J({ bell: !!fake.calls.bell, bill: !!fake.calls.bill });
+  }
+  if (o) {
+    const b = JSON.parse(o.body), items = b.items.map((l) => { const i = MENU.items.find((x) => x.id === +l.id);
+      const n = (k) => i["name_" + k] + (i["size_" + k] ? " · " + i["size_" + k] : ""); return { name_sq: n("sq"), name_mk: n("mk"), qty: l.qty, unit_price: i.price, sum: l.qty * i.price }; });
+    fake.order = { t: now, code: "T" + (100 + Math.floor(Math.random() * 900)), items, total: items.reduce((a, i) => a + i.sum, 0), fulfilment: "table", eta: at(now + 12e5), token: "x" };
+  }
+  if (!fake.order) return { ok: false, json: async () => ({}) };
+  return J({ ...fake.order, status: now - fake.order.t > 25000 ? "done" : now - fake.order.t > 7000 ? "prep" : "new" });
+};
+/* QR ordering — the ordering screen. Three ways in, not all the same:
+
+   ?k=<slug>  a company's QR code on the wall. The slug names the company, the
+              food goes to that company's kitchen, and the page greets it.
+              A table's QR code works the same way, except that the slug names a
+              table: no name to type, and two buttons stay pinned at the bottom —
+              the bell for the waiter, and the bill.
+   no ?k=     the plain link, open to anyone. Nobody's company is named — the
+              customer types the address the food should come to, or chooses to
+              collect it at the restaurant.
+
+   Everything is re-rendered from `s` on change: no framework, and the whole
+   thing has to stay usable one-handed on a phone in a workshop. */
+
+const T = {
+  sq: {
+    brand: "Restorant Demo",
+    sub: "Porosi nga tavolina",
+    openNow: "Hapur — mbyllet në",
+    closesIn: "edhe",
+    closedNow: "Mbyllur tani",
+    opensToday: "hapet sot në",
+    opensTomorrow: "hapet nesër në",
+    opensOn: "hapet",
+    at: "në",
+    hoursTitle: "Orari i porosive",
+    deliveryTitle: "Dorëzimi",
+    deliveryIn: "~{n} min pas porosisë, në vendin tuaj të punës",
+    payCash: "Paguhet me dorëzim",
+    pausedTitle: "Kuzhina e ndali marrjen e porosive",
+    pausedBody: "Ka shumë punë për momentin. Provo përsëri pas pak.",
+    closedTitle: "Kuzhina është mbyllur",
+    closedBody: "Porositë merren nga {from} deri në {to}. Menyja mund të shihet edhe tani.",
+    closedDayBody: "Sot nuk punojmë. {next}.",
+    search: "Kërko gatim…",
+    fAll: "Të gjitha", fToday: "Më të dashurat", fVeg: "Pa mish",
+    noHits: "Asgjë nuk përputhet me «{q}».",
+    noHitsHint: "Provo një fjalë tjetër, ose shiko të gjithë menynë.",
+    today: "Sot në kuzhinë",
+    special: "Gatimi i ditës",
+    soldOut: "Mbaroi",
+    basket: "Shporta", total: "Gjithsej", empty: "Shporta është bosh.",
+    yourName: "Emri yt", namePh: "p.sh. Arben",
+    noteLabel: "Shënim për kuzhinën", notePh: "kati 2, zyra 4, pa qepë…",
+    send: "Dërgo porosinë", sending: "Po dërgohet…",
+    needName: "Shkruaj emrin që kuzhina të dijë për kë është.",
+    sent: "Porosia u dërgua", orderNo: "Numri i porosisë",
+    etaAt: "Pritet rreth {t}",
+    stNew: "Pranuar", stPrep: "Në gatim", stDone: "Dorëzuar",
+    sdNew: "Kuzhina e ka porosinë tuaj.",
+    sdPrep: "Gatimi ka nisur.",
+    sdDone: "Ushqimi arriti. Ju bëftë mirë!",
+    inKitchen: "Porosia {code} është në kuzhinë",
+    onTable: "Porosia {code} u dorëzua",
+    seeOrder: "Shiko",
+    payNote: "Paguhet me dorëzim, në dorë. Numri i porosisë thuhet kur ta sjellin.",
+    newOrder: "Bëj një porosi tjetër",
+    repeat: "Përsërit porosinë e fundit",
+    den: "den", min: "min", h: "h",
+    cats:{ breakfast: "Mëngjes", starter: "Paragjella", soup: "Supa", salad: "Sallata", pizza: "Pica", pasta: "Pasta", burger: "Burgerë", main: "Nga skara", dessert: "Ëmbëlsira", coffee: "Kafe dhe çaj", juice: "Lëngje të freskëta", soda: "Pije freskuese", water: "Ujë" },
+    welcome: "Mirë se erdhët", picks: "Më të dashurat", from: "nga", size: "Zgjidh madhësinë", add: "Shto", pair: "Shkon shumë mirë me këtë", contact: "Na kontaktoni", skip: "Prek për të vazhduar", close: "Mbyll",
+    noPlace: "Ky kod nuk njihet",
+    noPlaceBody: "Skano përsëri kodin QR në vendin e punës, ose telefono restorantin.",
+    directTitle: "Porosit drekën",
+    directLead: "Zgjidh gatimet, shkruaj adresën — ose merri vetë te restoranti.",
+    directWhere: "Porosi direkte",
+    qrHint: "Punon në një firmë që ka kod QR në mur? Skanoje dhe adresa vjen vetë.",
+    deliveryAny: "~{n} min pas porosisë — dorëzim ose marrje vetë",
+    modeTitle: "Si e doni porosinë?",
+    modeDelivery: "Me dorëzim",
+    modeDeliverySub: "Vjen te adresa juaj",
+    modePickup: "Merr vetë",
+    modePickupSub: "Vini te restoranti",
+    phoneLabel: "Telefoni yt",
+    phonePh: "07x xxx xxx",
+    addrLabel: "Adresa e dorëzimit",
+    addrPh: "rruga, numri, kati, zyra…",
+    needPhone: "Shkruaj numrin e telefonit — telefonojmë para se të vijmë.",
+    needAddr: "Shkruaj adresën ku duhet të vijë porosia.",
+    pickupAt: "Merri te restoranti",
+    pickupNote: "Porosia pritet te banaku, e gatshme brenda ~{n} min.",
+    deliveryTo: "Dorëzohet në",
+    deliveryInAddr: "~{n} min pas porosisë, te adresa juaj",
+    payNotePickup: "Paguhet kur e merrni. Numri i porosisë thuhet te banaku.",
+    callUs: "Telefono",
+    failed: "Porosia nuk u dërgua. Provo përsëri.",
+    gone: "Diçka mbaroi ndërkohë. Rifresko faqen.",
+    item: "artikull", items: "artikuj",
+    dropped: "Dy artikuj nga shporta mbaruan dhe u hoqën.",
+    tableN: "Tavolina {n}",
+    bellBtn: "Thirr kamarierin", bellOn: "Kamarieri u njoftua", bellOk: "Kamarieri po vjen",
+    billBtn: "Kërko llogarinë", billOn: "Llogaria u kërkua", billOk: "Llogaria po vjen",
+    callFail: "Nuk u dërgua. Provo përsëri, ose thirre kamarierin me dorë.",
+    tableIn: "~{n} min, në tavolinën tuaj", tablePay: "Paguhet te kamarieri",
+    tableNotePh: "pa qepë, pa kripë…",
+    stServed: "Në tavolinë", sdServed: "Ju bëftë mirë!",
+    onTableT: "Porosia {code} është në tavolinë",
+    payNoteTable: "Kur të mbaroni, shtypni «Kërko llogarinë» më poshtë.",
+    days: ["e diel", "e hënë", "e martë", "e mërkurë", "e enjte", "e premte", "e shtunë"],
+  },
+  mk: {
+    brand: "Ресторан Демо",
+    sub: "Нарачки од маса",
+    openNow: "Отворено — се затвора во",
+    closesIn: "уште",
+    closedNow: "Затворено",
+    opensToday: "отвора денес во",
+    opensTomorrow: "отвора утре во",
+    opensOn: "отвора",
+    at: "во",
+    hoursTitle: "Работно време",
+    deliveryTitle: "Достава",
+    deliveryIn: "~{n} мин по порачката, на вашето работно место",
+    payCash: "Плаќање при достава",
+    pausedTitle: "Кујната запре со примање порачки",
+    pausedBody: "Моментално има многу работа. Обиди се повторно подоцна.",
+    closedTitle: "Кујната е затворена",
+    closedBody: "Порачки се примаат од {from} до {to}. Менито може да се гледа и сега.",
+    closedDayBody: "Денес не работиме. {next}.",
+    search: "Барај јадење…",
+    fAll: "Сите", fToday: "Најомилени", fVeg: "Без месо",
+    noHits: "Ништо не одговара на «{q}».",
+    noHitsHint: "Пробај друг збор, или разгледај го целото мени.",
+    today: "Денес во кујна",
+    special: "Јадење на денот",
+    soldOut: "Снема",
+    basket: "Кошничка", total: "Вкупно", empty: "Кошничката е празна.",
+    yourName: "Твоето име", namePh: "на пр. Марко",
+    noteLabel: "Белешка за кујната", notePh: "кат 2, канцеларија 4, без кромид…",
+    send: "Испрати порачка", sending: "Се испраќа…",
+    needName: "Напиши го името за да знае кујната за кого е.",
+    sent: "Порачката е испратена", orderNo: "Број на порачка",
+    etaAt: "Се очекува околу {t}",
+    stNew: "Примена", stPrep: "Се готви", stDone: "Доставена",
+    sdNew: "Кујната ја има вашата порачка.",
+    sdPrep: "Готвењето започна.",
+    sdDone: "Храната пристигна. Со здравје!",
+    inKitchen: "Порачката {code} е во кујна",
+    onTable: "Порачката {code} е доставена",
+    seeOrder: "Погледни",
+    payNote: "Се плаќа при достава, во рака. Кажи го бројот на порачката кога доаѓа доставата.",
+    newOrder: "Направи нова порачка",
+    repeat: "Повтори ја последната порачка",
+    den: "ден", min: "мин", h: "ч",
+    cats:{ breakfast: "Појадок", starter: "Предјадења", soup: "Супи", salad: "Салати", pizza: "Пици", pasta: "Паста", burger: "Бургери", main: "Од скара", dessert: "Десерти", coffee: "Кафе и чај", juice: "Свежи сокови", soda: "Освежителни пијалоци", water: "Вода" },
+    welcome: "Добредојдовте", picks: "Најомилени", from: "од", size: "Избери големина", add: "Додај", pair: "Одлично оди со ова", contact: "Контакт", skip: "Допри за да продолжиш", close: "Затвори",
+    noPlace: "Овој код не е познат",
+    noPlaceBody: "Скенирај го QR кодот повторно, или јави се во ресторанот.",
+    directTitle: "Порачај ручек",
+    directLead: "Избери јадења, напиши адреса — или дојди сам по порачката.",
+    directWhere: "Директна порачка",
+    qrHint: "Работиш во фирма со QR код на ѕидот? Скенирај го и адресата доаѓа сама.",
+    deliveryAny: "~{n} мин по порачката — достава или земање",
+    modeTitle: "Како ја сакате порачката?",
+    modeDelivery: "Со достава",
+    modeDeliverySub: "Доаѓа на вашата адреса",
+    modePickup: "Земи сам",
+    modePickupSub: "Дојдете во ресторанот",
+    phoneLabel: "Твојот телефон",
+    phonePh: "07x xxx xxx",
+    addrLabel: "Адреса за достава",
+    addrPh: "улица, број, кат, стан…",
+    needPhone: "Напиши телефонски број — се јавуваме пред да дојдеме.",
+    needAddr: "Напиши адреса каде треба да дојде порачката.",
+    pickupAt: "Земи во ресторанот",
+    pickupNote: "Порачката чека на тезгата, готова за ~{n} мин.",
+    deliveryTo: "Се доставува на",
+    deliveryInAddr: "~{n} мин по порачката, на вашата адреса",
+    payNotePickup: "Се плаќа при земање. Кажи го бројот на порачката на тезгата.",
+    callUs: "Јави се",
+    failed: "Порачката не е испратена. Обиди се повторно.",
+    gone: "Нешто снема во меѓувреме. Освежи ја страницата.",
+    item: "производ", items: "производи",
+    dropped: "Некои производи снема и се отстранени од кошничката.",
+    tableN: "Маса {n}",
+    bellBtn: "Повикај келнер", bellOn: "Келнерот е известен", bellOk: "Келнерот доаѓа",
+    billBtn: "Побарај сметка", billOn: "Сметката е побарана", billOk: "Сметката доаѓа",
+    callFail: "Не е испратено. Обиди се повторно, или повикај го келнерот.",
+    tableIn: "~{n} мин, на вашата маса", tablePay: "Се плаќа кај келнерот",
+    tableNotePh: "без кромид, без сол…",
+    stServed: "На маса", sdServed: "Со здравје!",
+    onTableT: "Порачката {code} е на маса",
+    payNoteTable: "Кога ќе завршите, притиснете «Побарај сметка» подолу.",
+    days: ["недела", "понеделник", "вторник", "среда", "четврток", "петок", "сабота"],
+  },
+  en: {
+    brand: "Restorant Demo", sub: "Order from your table",
+    openNow: "Open — until", closesIn: "", closedNow: "Closed now",
+    opensToday: "opens today at", opensTomorrow: "opens tomorrow at", opensOn: "opens", at: "at",
+    hoursTitle: "Ordering hours", deliveryTitle: "Delivery", deliveryIn: "~{n} min, to your workplace", payCash: "Pay on delivery",
+    pausedTitle: "The kitchen has paused orders", pausedBody: "It is very busy right now. Please try again shortly.",
+    closedTitle: "The kitchen is closed", closedBody: "Orders are taken from {from} to {to}. You can still browse the menu.", closedDayBody: "We are closed today. {next}.",
+    search: "Search the menu…", fAll: "All", fToday: "Favourites", fVeg: "Meat-free",
+    noHits: "Nothing matches “{q}”.", noHitsHint: "Try another word, or browse the whole menu.",
+    today: "Favourites", special: "Favourite", soldOut: "Sold out",
+    basket: "Basket", total: "Total", empty: "Your basket is empty.",
+    yourName: "Your name", namePh: "e.g. Arben", noteLabel: "Note for the kitchen", notePh: "no onion…",
+    send: "Send order", sending: "Sending…", needName: "Enter a name so the kitchen knows who it is for.",
+    sent: "Order sent", orderNo: "Order number", etaAt: "Expected around {t}",
+    stNew: "Received", stPrep: "Cooking", stDone: "Delivered",
+    sdNew: "The kitchen has your order.", sdPrep: "Cooking has started.", sdDone: "Your food has arrived. Enjoy!",
+    inKitchen: "Order {code} is in the kitchen", onTable: "Order {code} was delivered", seeOrder: "View",
+    payNote: "Pay in cash on delivery.", newOrder: "Order something else", repeat: "Repeat the last order",
+    den: "den", min: "min", h: "h",
+    cats:{ breakfast: "Breakfast", starter: "Starters", soup: "Soups", salad: "Salads", pizza: "Pizza", pasta: "Pasta", burger: "Burgers", main: "From the grill", dessert: "Desserts", coffee: "Coffee and tea", juice: "Fresh juices", soda: "Soft drinks", water: "Water" },
+    welcome: "Welcome", picks: "Guest favourites", from: "from", size: "Choose a size", add: "Add", pair: "Goes well with this", contact: "Contact us", skip: "Tap to continue", close: "Close",
+    noPlace: "This code is not recognised", noPlaceBody: "Scan the QR code on your table again, or ask a waiter.",
+    directTitle: "Order food", directLead: "Choose your dishes, enter your address — or collect it yourself.", directWhere: "Direct order", qrHint: "Sitting in the restaurant? Scan the QR code on your table.",
+    deliveryAny: "~{n} min — delivery or pickup", modeTitle: "How would you like it?", modeDelivery: "Delivery", modeDeliverySub: "To your address", modePickup: "Pickup", modePickupSub: "At the restaurant",
+    phoneLabel: "Your phone", phonePh: "07x xxx xxx", addrLabel: "Delivery address", addrPh: "street, number, floor…",
+    needPhone: "Enter your phone number — we call before we come.", needAddr: "Enter the delivery address.",
+    pickupAt: "Collect at the restaurant", pickupNote: "Ready at the counter in ~{n} min.", deliveryTo: "Delivered to", deliveryInAddr: "~{n} min, to your address", payNotePickup: "Pay when you collect.",
+    callUs: "Call", failed: "The order was not sent. Please try again.", gone: "Something just sold out. Refresh the page.", item: "item", items: "items", dropped: "Some items in your basket sold out and were removed.",
+    tableN: "Table {n}", bellBtn: "Call the waiter", bellOn: "Waiter notified", bellOk: "Waiter is coming",
+    billBtn: "Ask for the bill", billOn: "Bill requested", billOk: "Bill is coming", callFail: "Not sent. Try again, or wave to the waiter.",
+    tableIn: "~{n} min, to your table", tablePay: "Pay the waiter", tableNotePh: "no onion, no salt…",
+    stServed: "At your table", sdServed: "Enjoy your meal!", onTableT: "Order {code} is at your table", payNoteTable: "When you finish, tap “Ask for the bill” below.",
+    days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+  },
+};
+
+
+/* Section order down the menu. `drink` is the retired single drinks category:
+   nothing uses it now, but it stays last so a row still carrying the old
+   key shows up instead of disappearing. */
+const CATS = ["breakfast", "starter", "soup", "salad", "pizza", "pasta", "burger", "main", "dessert", "coffee", "juice", "soda", "water"];
+const DRINKS = ["juice", "soda", "water", "coffee"];
+
+/* The restaurant's own number and door. They sit beside the logo on every
+   screen — on the plain link there is no company to name, and this is the only
+   address on the page. */
+/* Example contact details. `dial` stays empty until a real restaurant is set,
+   so a tap on the demo never rings a stranger. */
+const TEL = { show: "070 000 000", dial: "" };
+/* The restaurant's own pages go here; until then the buttons open the two sites. */
+const SOCIAL = [["Instagram", "https://www.instagram.com/"], ["Facebook", "https://www.facebook.com/"]];
+const MAIL = { show: "info@example.com", live: false };
+const ADDR = { sq: "Rruga Shembull 1, Shkup", mk: "Улица Пример 1, Скопје", en: "Example Street 1, Skopje" };
+
+const $app = document.getElementById("app");
+const $live = document.getElementById("live");
+
+const esc = (v) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fill = (str, vals) => String(str).replace(/\{(\w+)\}/g, (_, k) => vals[k] ?? "");
+const today = () => new Date().toISOString().slice(0, 10);
+
+const s = {
+  lang: T[localStorage.getItem("abija-lang")] ? localStorage.getItem("abija-lang") : "sq",
+  /* Only a QR code names a company, and only for as long as ?k= is in the URL.
+     Nothing is read from storage here on purpose: opening the plain link must
+     never bring back the last company scanned on this phone. */
+  slug: "tavolina-7",
+  data: null,
+  loadFailed: false,
+  cart: {},
+  sheet: false,
+  dish: null,      /* the card opened to its large photo */
+  pick: null,      /* the size chosen on it */
+  busy: false,
+  err: "",
+  query: "",
+  filter: "all",
+  done: null,
+  active: null,
+  mode: localStorage.getItem("abija-mode") === "pickup" ? "pickup" : "delivery",
+  form: {
+    person: localStorage.getItem("abija-name") || "",
+    phone: localStorage.getItem("abija-phone") || "",
+    address: localStorage.getItem("abija-addr") || "",
+    note: "",
+  },
+  minutesLeft: null,
+  dropped: false,
+  /* Each button: null, "sending", "open" (staff told) or "coming" (they answered). */
+  calls: { bell: null, bill: null },
+  callErr: false,
+  focus: null,
+};
+
+const L = () => T[s.lang];
+/* No company behind this order: it came from the plain link. */
+const direct = () => !s.slug;
+/* The slug belongs to a table inside the restaurant. */
+const table = () => s.data?.location?.kind === "table";
+const placeName = () =>
+  table() ? fill(L().tableN, { n: s.data.location.number }) : s.data.location.name;
+const nm = (it) => it["name_" + s.lang] || it.name_sq;
+const ds = (it) => it["desc_" + s.lang] || "";
+const sz = (it) => (it["size_" + s.lang] || "").replace(" ", "\u00a0");
+const full = (it) => nm(it) + (sz(it) ? " · " + sz(it) : "");
+/* A receipt line keeps the names of its day in two languages; English is
+   looked up from the menu that is on the screen now. */
+const lineName = (l) => s.lang === "mk" ? l.name_mk
+  : s.lang === "en" ? ((m) => m ? full(m) : l.name_sq)(s.data?.items.find((x) => (x.name_sq + (x.size_sq ? " · " + x.size_sq : "")) === l.name_sq))
+  : l.name_sq;
+const open = () => !!s.data?.service?.open;
+
+/* Photos are served through the Netlify Image CDN: one big JPEG on disk,
+   resized and re-encoded per slot so a phone on 3G is not pulling 900px
+   images for a 66px thumbnail. */
+const photoUrl = PHOTO;
+function photo(slug, w, h, cls, alt) {
+  if (!slug) return "";
+  return `<img class="${cls}" src="${photoUrl(slug, w, h)}" srcset="${photoUrl(slug, w, h)} 1x, ${photoUrl(slug, w * 2, h * 2)} 2x" width="${w}" height="${h}"
+    alt="${esc(alt || "")}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`;
+}
+
+const ICON = {
+  search: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg>`,
+  leaf: `<svg class="leaf" viewBox="0 0 16 16" fill="#4C6B3C" aria-hidden="true"><path d="M14 2C7 2 2.6 5.2 2.6 9.6c0 1 .2 1.9.7 2.7L2 14.2l1.1.8 1.3-1.9c.8.5 1.7.7 2.7.7C11.5 13.8 14 9.4 14 2zm-2 2.4c-.3 5-2.2 7.6-5 7.6-.5 0-1-.1-1.4-.3C7.4 8.6 9.6 6 12 4.4z"/></svg>`,
+  phone: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.8 2.6 4.3 3.7c-1 .4-1.6 1.5-1.4 2.6C3.8 13.2 11 20.4 17.8 21.5c1.1.2 2.2-.4 2.6-1.4l1.1-2.5c.3-.8 0-1.8-.8-2.2l-3-1.6c-.7-.4-1.6-.2-2.1.4l-1 1.2c-2.5-1.5-4.3-3.3-5.5-5.8l1.2-1c.6-.5.8-1.4.4-2.1L9 3.4c-.4-.8-1.4-1.2-2.2-.8z"/></svg>`,
+  bell: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6c0 4-2 5-2 5h16s-2-1-2-5a6 6 0 0 0-6-6z"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg>`,
+  bill: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.6L14.3 21 12 19.4 9.7 21l-2.4-1.6L5 21z"/><path d="M9 8h6M9 12h6"/></svg>`,
+  tick: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 13 4.5 4.5L19 7"/></svg>`,
+  pot: `<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 27a15 15 0 0 1 30 0z" fill="#E8C98A"/><circle cx="20" cy="9.6" r="2.6" fill="#E8C98A"/><path d="M3 30.5h34" stroke="#F6EFE0" stroke-width="2.6" stroke-linecap="round"/><path d="M11 23a10 10 0 0 1 6-6" stroke="#fff" stroke-opacity=".8" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>`,
+  x: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>`,
+};
+
+/* ---------- stored state ---------- */
+
+const cartKey = () => "abija-cart-" + (s.slug || "direkt");
+
+function saveCart() {
+  try {
+    const live = Object.fromEntries(Object.entries(s.cart).filter(([, q]) => q > 0));
+    if (Object.keys(live).length) localStorage.setItem(cartKey(), JSON.stringify(live));
+    else localStorage.removeItem(cartKey());
+  } catch {}
+}
+
+function readJSON(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "null");
+  } catch {
+    return null;
+  }
+}
+
+/* ---------- money + clock ---------- */
+
+const money = (n) => `${n} ${L().den}`;
+
+function leftText(mins) {
+  if (mins == null) return "";
+  if (mins < 60) return `${mins} ${L().min}`;
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return m ? `${h} ${L().h} ${m} ${L().min}` : `${h} ${L().h}`;
+}
+
+function nextOpenText() {
+  const n = s.data?.service?.next_open;
+  if (!n) return "";
+  if (n.in_days === 0) return `${L().opensToday} ${n.hhmm}`;
+  if (n.in_days === 1) return `${L().opensTomorrow} ${n.hhmm}`;
+  return `${L().opensOn} ${L().days[n.weekday]} ${L().at} ${n.hhmm}`;
+}
+
+/* ---------- data ---------- */
+
+async function load() {
+  try {
+    const r = await fetch("/api/menu?k=" + encodeURIComponent(s.slug));
+    if (!r.ok) throw new Error("http " + r.status);
+    s.data = await r.json();
+    s.loadFailed = false;
+    s.minutesLeft = s.data.service?.minutes_left ?? null;
+
+    /* Restore a basket left behind by a dropped connection, minus anything
+       that has sold out since. */
+    const saved = readJSON(cartKey()) || {};
+    const byId = new Map(s.data.items.map((i) => [String(i.id), i]));
+    let dropped = false;
+    s.cart = {};
+    for (const [id, qty] of Object.entries(saved)) {
+      const it = byId.get(String(id));
+      if (it && it.available) s.cart[id] = Math.min(20, Number(qty) || 0);
+      else dropped = true;
+    }
+    s.dropped = dropped;
+    saveCart();
+
+    /* An order placed earlier today keeps its tracker alive across reloads. */
+    const act = readJSON("abija-active");
+    s.active = act && act.day === today() && act.slug === s.slug ? act : null;
+    if (act && (act.day !== today() || act.slug !== s.slug)) localStorage.removeItem("abija-active");
+  } catch {
+    s.loadFailed = true;
+  }
+  render();
+  if (s.active && !s.done) pollActive();
+  if (table()) pollCalls();
+}
+
+/* ---------- the bell and the bill ---------- */
+
+let callTimer = null;
+let callSince = 0;
+
+/* Only the dock is repainted, never the page: a call being answered must not
+   take the keyboard away from someone typing a note. */
+function paintDock() {
+  const el = $app.querySelector(".dock");
+  if (el) el.outerHTML = dock();
+}
+
+function takeCalls(now) {
+  for (const k of ["bell", "bill"]) {
+    if (now[k]) s.calls[k] = "open";
+    else if (s.calls[k] === "open") {
+      s.calls[k] = "coming";
+      $live.textContent = L()[k + "Ok"];
+      setTimeout(() => {
+        if (s.calls[k] === "coming") { s.calls[k] = null; paintDock(); }
+      }, 45000);
+    }
+  }
+  paintDock();
+}
+
+/* Asks only while something is waiting to be answered. */
+async function pollCalls() {
+  clearTimeout(callTimer);
+  try {
+    const r = await fetch("/api/call?k=" + encodeURIComponent(s.slug));
+    if (r.ok) takeCalls(await r.json());
+  } catch {}
+  clearTimeout(callTimer);
+  if (s.calls.bell === "open" || s.calls.bill === "open")
+    callTimer = setTimeout(pollCalls, Date.now() - callSince < 300000 ? 4000 : 10000);
+}
+
+async function call(kind) {
+  if (s.calls[kind] === "sending" || s.calls[kind] === "open") return;
+  s.calls[kind] = "sending";
+  s.callErr = false;
+  paintDock();
+  try {
+    const r = await fetch("/api/call", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug: s.slug, kind }),
+    });
+    if (!r.ok) throw new Error("http " + r.status);
+    callSince = Date.now();
+    takeCalls(await r.json());
+    $live.textContent = L()[kind + "On"];
+    clearTimeout(callTimer);
+    callTimer = setTimeout(pollCalls, 3000);
+  } catch {
+    s.calls[kind] = null;
+    s.callErr = true;
+    paintDock();
+  }
+}
+
+function dock() {
+  if (!table()) return "";
+  const btn = (k) => {
+    const st = s.calls[k];
+    const text = st === "coming" ? L()[k + "Ok"] : st ? L()[k + "On"] : L()[k + "Btn"];
+    return `<button class="dk ${k}${st ? " " + st : ""}" data-call="${k}"
+      ${st === "open" || st === "sending" ? "disabled" : ""}>${ICON[k]}<span>${text}</span></button>`;
+  };
+  return `<div class="dock">${s.callErr ? `<div class="dockerr" role="alert">${L().callFail}</div>` : ""}
+    <div class="dkrow">${btn("bell")}${btn("bill")}</div></div>`;
+}
+
+/* A company order proves itself with the slug off its QR code. An order from
+   the plain link carries a home address, so it proves itself with the private
+   token the server handed back when it was placed. */
+async function fetchOrder(code, token) {
+  const q = new URLSearchParams({ code });
+  if (s.slug) q.set("k", s.slug);
+  if (token) q.set("t", token);
+  const r = await fetch("/api/order?" + q.toString());
+  if (!r.ok) return null;
+  return r.json();
+}
+
+let pollTimer = null;
+async function pollActive() {
+  if (pollTimer) clearTimeout(pollTimer);
+  const code = s.done?.code || s.active?.code;
+  if (!code) return;
+  const o = await fetchOrder(code, s.done?.token || s.active?.token);
+  if (o) {
+    if (s.active) s.active = { ...s.active, status: o.status, eta: o.eta };
+    if (s.done) s.done = { ...s.done, ...o };
+    if (o.status === "done") {
+      localStorage.removeItem("abija-active");
+      if (!s.done) s.active = { ...s.active, status: "done" };
+    }
+    render();
+  }
+  /* Poll hard for the acceptance, gently for the delivery. Waiting to hear
+     "we are making it" is the anxious part and a customer watches the screen
+     for it; the half hour after that they spend working. Checking every four
+     seconds all the way through would burn the function quota for nothing. */
+  if (o?.status !== "done") {
+    const waited = Date.now() - (s.active?.placedAt || Date.now());
+    const gap = o?.status === "new"
+      ? (waited < 300000 ? 4000 : 10000)   /* unaccepted: 4s, easing after 5 min */
+      : 5000;                             /* cooking: the delivery is not imminent */
+    pollTimer = setTimeout(pollActive, gap);
+  }
+}
+
+/* ---------- basket ---------- */
+
+function lines() {
+  if (!s.data?.items) return [];
+  return Object.entries(s.cart)
+    .filter(([, q]) => q > 0)
+    .map(([id, qty]) => {
+      const it = s.data.items.find((x) => x.id === +id);
+      return it ? { ...it, qty, sum: it.price * qty } : null;
+    })
+    .filter(Boolean);
+}
+
+const count = () => lines().reduce((a, l) => a + l.qty, 0);
+const totalOf = () => lines().reduce((a, l) => a + l.sum, 0);
+
+function bump(id, by) {
+  const next = Math.min(20, Math.max(0, (s.cart[id] || 0) + by));
+  s.cart[id] = next;
+  if (!next) delete s.cart[id];
+  saveCart();
+  render();
+}
+
+/* ---------- view pieces ---------- */
+
+function header() {
+  const lang = (k) => `<button class="${s.lang === k ? "on" : ""}" data-lang="${k}" lang="${k}" aria-pressed="${s.lang === k}">${k.toUpperCase()}</button>`;
+  return `<header class="hdr"><div class="hrow">${ICON.pot}
+      <div class="brand">${L().brand}<em>${s.data?.location ? esc(placeName()) : ADDR[s.lang]}</em></div>
+      <button class="tel" data-jump="contact" aria-label="${L().contact}">${ICON.phone}</button>
+      <div class="lang" role="group">${lang("sq")}${lang("mk")}${lang("en")}</div>
+    </div></header>`;
+}
+
+function stepper(it) {
+  const q = s.cart[it.id] || 0;
+  if (!q) return `<button class="plus" data-add="${it.id}" aria-label="+ ${esc(nm(it))}">+</button>`;
+  return `<div class="stp"><button class="minus" data-sub="${it.id}" aria-label="− ${esc(nm(it))}">−</button>
+    <span class="qty">${q}</span>
+    <button class="plus" data-add="${it.id}" aria-label="+ ${esc(nm(it))}">+</button></div>`;
+}
+
+function action(it) {
+  if (!it.available) return `<span class="oflag">${L().soldOut}</span>`;
+  if (!open()) return `<span class="rprice num">${money(it.price)}</span>`;
+  return stepper(it);
+}
+
+function hero() {
+  const svc = s.data.service;
+  const loc = s.data.location;
+  const state = svc.open
+    ? `<span class="state live"><i></i>${L().openNow} <span class="num">${svc.to}</span></span>`
+    : `<span class="state"><i></i>${L().closedNow} · ${nextOpenText()}</span>`;
+  const title = table()
+    ? fill(esc(L().tableN), { n: `<span class="no num">${s.data.location.number}</span>` })
+    : loc ? esc(placeName()) : L().directTitle;
+  return `<section class="hero"><div class="film">${photo("hero", 620, 1000, "", "")}</div>
+    <div class="in"><p>${loc ? L().welcome : L().brand}</p><h1${table() ? ' class="tb"' : ""}>${title}</h1>
+      <div class="facts">${state}</div>
+      ${loc ? "" : `<div class="qrhint">${L().qrHint}</div>`}</div>
+    <button class="down" data-jump="start" aria-label="${L().picks}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></button></section>`;
+}
+
+function banners() {
+  const svc = s.data.service;
+  const notice = s.data.notice?.[s.lang];
+  let h = "";
+  if (notice) h += `<div class="notice">${ICON.bell}<div>${esc(notice)}</div></div>`;
+  if (!svc.open) {
+    const body = svc.paused
+      ? L().pausedBody
+      : svc.closed_today
+      ? fill(L().closedDayBody, { next: nextOpenText() })
+      : fill(L().closedBody, { from: svc.from, to: svc.to });
+    const title = svc.paused ? L().pausedTitle : L().closedTitle;
+    h += `<div class="shut"><b>${title}</b>${body}</div>`;
+  }
+  if (s.dropped) h += `<div class="notice">${ICON.bell}<div>${L().dropped}</div></div>`;
+  return h;
+}
+
+function trackerStrip() {
+  if (!s.active || s.done) return "";
+  const st = s.active.status || "new";
+  const label = st === "done" ? (table() ? L().onTableT : L().onTable) : L().inKitchen;
+  const sub = st === "done" ? (table() ? L().sdServed : L().sdDone) : s.active.eta ? fill(L().etaAt, { t: s.active.eta }) : L().sdNew;
+  return `<div class="track"><span class="code num">${esc(s.active.code)}</span>
+    <div class="txt">${fill(label, { code: "" }).replace(/\s+/g, " ")}<small>${sub}</small></div>
+    <button class="more" data-track>${L().seeOrder}</button></div>`;
+}
+
+function matches(it) {
+  if (s.filter === "veg" && !it.is_veg) return false;
+  if (s.filter === "today" && !it.is_special) return false;
+  if (!s.query) return true;
+  const q = s.query.toLowerCase();
+  return [it.name_sq, it.name_mk, it.name_en, it.desc_sq, it.desc_mk, it.desc_en].some((v) => (v || "").toLowerCase().includes(q));
+}
+
+function tools() {
+  const chip = (k, lab) => `<button class="chip${s.filter === k ? " on" : ""}" data-filter="${k}">${lab}</button>`;
+  return `<div class="tools">
+    <div class="search">${ICON.search}
+      <input id="q" type="search" value="${esc(s.query)}" placeholder="${L().search}"
+        autocomplete="off" enterkeyhint="search" aria-label="${L().search}"></div>
+    <div class="chips">${chip("all", L().fAll)}${chip("today", L().fToday)}${chip("veg", L().fVeg)}</div>
+  </div>`;
+}
+
+/* ---------- dishes: rows that share `grp` are one dish in several sizes ---------- */
+
+function dishes(items) {
+  const m = new Map();
+  for (const it of items) {
+    const k = String(it.grp || "i" + it.id);
+    if (!m.has(k)) m.set(k, { key: k, rows: [] });
+    m.get(k).rows.push(it);
+  }
+  return [...m.values()].map((d) => {
+    const live = d.rows.filter((x) => x.available);
+    return { ...d, it: d.rows[0], live, low: Math.min(...(live.length ? live : d.rows).map((x) => x.price)),
+      n: d.rows.reduce((a, x) => a + (s.cart[x.id] || 0), 0) };
+  });
+}
+const priceOf = (d) => `${d.live.length > 1 ? `<small>${L().from}</small> ` : ""}<b class="num">${d.low}</b> <small>${L().den}</small>`;
+
+/* One size goes straight in the basket. Several open the dish to choose. */
+function plus(d) {
+  if (!d.live.length || !open()) return "";
+  const attr = d.live.length > 1 ? `data-dish="${d.key}"` : `data-add="${d.live[0].id}" data-fly`;
+  return `<button class="plus${d.n ? " has" : ""}" ${attr} aria-label="${L().add} ${esc(nm(d.it))}">${d.n ? d.n : "+"}</button>`;
+}
+
+function rail(groups) {
+  if (groups.length < 2) return "";
+  return `<nav class="rail" aria-label="${L().search}">` + groups.map((g) =>
+    `<button data-jump="cat-${g.key}">${g.label}</button>`).join("") + `</nav>`;
+}
+
+function pickCard(d) {
+  return `<article class="pick${d.live.length ? "" : " out"}">
+    ${photo(d.it.photo, 330, 460, "", nm(d.it))}
+    <button class="tap" data-dish="${d.key}" aria-label="${esc(nm(d.it))}"></button>
+    <div class="cap"><h3>${esc(nm(d.it))}</h3><div class="pr">${d.live.length ? priceOf(d) : L().soldOut}</div></div>${plus(d)}</article>`;
+}
+
+function tile(d, i) {
+  const lead = i === 0 && !DRINKS.includes(d.it.category);
+  const tall = DRINKS.includes(d.it.category);
+  return `<article class="tile${lead ? " lead-t" : ""}${d.live.length ? "" : " out"}">
+    <div class="ph">${lead ? photo(d.it.photo, 520, 560, "", nm(d.it)) : tall ? photo(d.it.photo, 210, 290, "", nm(d.it)) : photo(d.it.photo, 260, 320, "", nm(d.it))}${plus(d)}${d.live.length ? "" : `<span class="oflag">${L().soldOut}</span>`}</div>
+    <h4>${esc(nm(d.it))}${d.it.is_veg && !tall && d.it.category !== "dessert" ? ICON.leaf : ""}</h4>
+    ${lead && ds(d.it) ? `<p>${esc(ds(d.it))}</p>` : ""}
+    <div class="pr">${priceOf(d)}</div>
+    <button class="tap" data-dish="${d.key}" aria-label="${esc(nm(d.it))}"></button></article>`;
+}
+
+function menuBody() {
+  const all = dishes(s.data.items.filter(matches));
+  if (!all.length)
+    return tools() + `<div class="msg"><b>${fill(L().noHits, { q: esc(s.query) })}</b>${L().noHitsHint}</div>`;
+  const groups = CATS.map((key) => ({ key, label: L().cats[key], rows: all.filter((d) => d.it.category === key) }))
+    .filter((g) => g.rows.length);
+  const picks = !s.query && s.filter === "all" ? all.filter((d) => d.rows.some((x) => x.is_special)) : [];
+  return `<div id="start"></div>` + (picks.length ? `<section class="picks"><h2>${L().picks}</h2><div class="scr" data-keep="picks">${picks.map(pickCard).join("")}</div></section>` : "")
+    + tools() + rail(groups)
+    + groups.map((g) => `<section id="cat-${g.key}" class="grp${DRINKS.includes(g.key) ? " drinks" : ""}"><h2>${g.label}</h2>
+        <div class="grid"${DRINKS.includes(g.key) ? ` data-keep="${g.key}"` : ""}>${g.rows.map(tile).join("")}</div></section>`).join("");
+}
+
+function dishSheet() {
+  if (!s.dish) return "";
+  const d = dishes(s.data.items).find((x) => x.key === s.dish);
+  if (!d) return "";
+  const cur = d.rows.find((x) => x.id === s.pick) || d.live[0] || d.rows[0];
+  const q = s.cart[cur.id] || 0;
+  return `<div class="scrim" data-shut></div>
+  <div class="sheet dish${s.enter === "dish" ? " enter" : ""}" role="dialog" aria-modal="true" aria-label="${esc(nm(d.it))}">
+    <button class="shut-x" data-shut aria-label="${L().close}">${ICON.x}</button>
+    ${photo(d.it.photo, 520, 600, "lead", nm(d.it))}
+    <div class="db"><h2>${esc(nm(d.it))}</h2>${ds(d.it) ? `<p>${esc(ds(d.it))}</p>` : ""}
+      ${d.rows.length > 1 ? `<div class="lab">${L().size}</div><div class="sizes" role="group">${d.rows.map((x) =>
+        `<button data-size="${x.id}" class="${x.id === cur.id ? "on" : ""}" aria-pressed="${x.id === cur.id}" ${x.available ? "" : "disabled"}>
+          <b>${esc(sz(x))}</b><span class="num">${x.available ? money(x.price) : L().soldOut}</span></button>`).join("")}</div>` : ""}
+      ${!cur.available ? `<div class="oflag">${L().soldOut}</div>` : !open() ? `<div class="pr">${money(cur.price)}</div>`
+        : q ? `<div class="have">${stepper(cur)}<button class="send" data-shut>${money(cur.price * q)}</button></div>`
+            : `<button class="send" data-add="${cur.id}" data-fly>${L().add} · ${money(cur.price)}</button>`}
+    </div></div>`;
+}
+
+/* The basket without a drink offers three drinks; with a drink and no dessert,
+   three desserts. It is what a good waiter would ask. */
+function pair(ls) {
+  if (!ls.length || !open()) return "";
+  const has = (cats) => ls.some((l) => cats.includes(l.category));
+  const want = !has(DRINKS) ? ["juice", "soda", "water"] : !has(["dessert"]) ? ["dessert"] : null;
+  if (!want) return "";
+  const ds2 = dishes(s.data.items).filter((d) => d.live.length && want.includes(d.it.category));
+  const offer = want.length > 1
+    ? want.map((c) => ds2.filter((d) => d.it.category === c).sort((a, b) => b.it.is_special - a.it.is_special)[0]).filter(Boolean)
+    : ds2.sort((a, b) => b.it.is_special - a.it.is_special).slice(0, 3);
+  return `<div class="lab">${L().pair}</div><div class="pair">${offer.map((d) => `<button data-add="${d.live[0].id}">
+      ${photo(d.it.photo, 110, 80, "", "")}<b>${esc(nm(d.it))}</b><span class="num">+ ${money(d.live[0].price)}</span></button>`).join("")}</div>`;
+}
+
+function contact() {
+  const v = s.data.service;
+  const tel = TEL.dial ? `<a href="tel:${TEL.dial}">${TEL.show}</a>` : TEL.show;
+  const mail = MAIL.live ? `<a href="mailto:${MAIL.show}">${MAIL.show}</a>` : MAIL.show;
+  return `<footer id="contact"><h2>${L().contact}</h2>
+    <p class="big num">${tel}</p><p class="mail">${mail}</p>
+    <p>${ADDR[s.lang]}</p><p class="num">${v.from}–${v.to}</p>
+    <div class="soc">${SOCIAL.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`).join("")}</div></footer>`;
+}
+
+function bar() {
+  const n = count();
+  if (!n || s.sheet || s.dish) return "";
+  return `<div class="bar"><div><b class="num">${money(totalOf())}</b>
+    <small>${n} ${n === 1 ? L().item : L().items}</small></div>
+    <button class="go" data-open>${L().basket}</button></div>`;
+}
+
+function sheet() {
+  if (!s.sheet) return "";
+  const ls = lines();
+  const last = readJSON("abija-last");
+  const canRepeat = !ls.length && Array.isArray(last) && last.length;
+  const eta = s.data.service.prep_minutes;
+
+  /* Off the plain link the customer picks how the food reaches them, and the
+     form grows the fields that choice needs. From a QR code there is nothing
+     to ask: it goes to the company on the wall. */
+  const modes = direct()
+    ? `<div class="modes" role="group" aria-label="${L().modeTitle}">
+        <button class="mo${s.mode === "delivery" ? " on" : ""}" data-mode="delivery"
+          aria-pressed="${s.mode === "delivery"}">
+          <b>${L().modeDelivery}</b><small>${L().modeDeliverySub}</small></button>
+        <button class="mo${s.mode === "pickup" ? " on" : ""}" data-mode="pickup"
+          aria-pressed="${s.mode === "pickup"}">
+          <b>${L().modePickup}</b><small>${L().modePickupSub}</small></button>
+      </div>`
+    : "";
+
+  const etaLine = table()
+    ? fill(L().tableIn, { n: eta })
+    : !direct()
+    ? fill(L().deliveryIn, { n: eta })
+    : s.mode === "pickup"
+    ? fill(L().pickupNote, { n: eta })
+    : fill(L().deliveryInAddr, { n: eta });
+
+  const counter = direct() && s.mode === "pickup"
+    ? `<div class="dest"><b>${L().pickupAt}</b>${ADDR[s.lang]}
+        <small>${L().hoursTitle}: <span class="num">${s.data.service.from}–${s.data.service.to}</span>
+        ${TEL.dial ? `· <a href="tel:${TEL.dial}">${TEL.show}</a>` : ""}</small></div>`
+    : "";
+
+  return `<div class="scrim" data-close></div>
+  <div class="sheet${s.enter === "basket" ? " enter" : ""}" data-keep="basket" role="dialog" aria-modal="true" aria-label="${L().basket}">
+    <div class="handle"></div>
+    <h2>${L().basket}</h2>
+    <div class="where">${direct() ? L().directWhere : esc(placeName())}</div>
+    ${ls.length
+      ? ls.map((l) => `<div class="cl">${photo(l.photo, 54, 54, "", nm(l))}
+          <div class="n">${esc(full(l))}<small class="num">${money(l.price)}</small></div>
+          ${stepper(l)}<div class="ls num">${money(l.sum)}</div></div>`).join("")
+      : `<p style="color:var(--mute);font-size:.92rem">${L().empty}</p>`}
+    ${pair(ls)}
+    ${canRepeat ? `<button class="repeat" data-repeat>${L().repeat}</button>` : ""}
+    <div class="sum"><span>${L().total}</span><b class="num">${money(totalOf())}</b></div>
+    ${modes}
+    <div class="etaline" style="padding-top:10px">${etaLine}</div>
+    ${counter}
+    ${table() ? "" : `<div class="fld"><label for="nm">${L().yourName}</label>
+      <input id="nm" value="${esc(s.form.person)}" placeholder="${L().namePh}"
+        autocomplete="name" class="${s.err === L().needName ? "bad" : ""}"></div>`}
+    ${direct() ? `<div class="fld"><label for="ph">${L().phoneLabel}</label>
+      <input id="ph" type="tel" inputmode="tel" value="${esc(s.form.phone)}" placeholder="${L().phonePh}"
+        autocomplete="tel" class="${s.err === L().needPhone ? "bad" : ""}"></div>` : ""}
+    ${direct() && s.mode === "delivery" ? `<div class="fld"><label for="ad">${L().addrLabel}</label>
+      <input id="ad" value="${esc(s.form.address)}" placeholder="${L().addrPh}"
+        autocomplete="street-address" class="${s.err === L().needAddr ? "bad" : ""}"></div>` : ""}
+    <div class="fld"><label for="nt">${L().noteLabel}</label>
+      <input id="nt" value="${esc(s.form.note)}" placeholder="${table() ? L().tableNotePh : L().notePh}" autocomplete="off"></div>
+    ${s.err ? `<div class="warn">${esc(s.err)}</div>` : ""}
+    <button class="send" data-send ${!ls.length || s.busy ? "disabled" : ""}>
+      ${s.busy ? L().sending : L().send}</button>
+  </div>`;
+}
+
+function confirmation() {
+  const o = s.done;
+  const stage = { new: 0, prep: 1, done: 2 }[o.status] ?? 0;
+  const steps = [
+    [L().stNew, L().sdNew],
+    [L().stPrep, L().sdPrep],
+    table() ? [L().stServed, L().sdServed] : [L().stDone, L().sdDone],
+  ];
+  return `<div class="ok">
+    <div class="tick">${ICON.tick}</div>
+    <h2>${L().sent}</h2>
+    <div class="ono num">${esc(o.code)}</div>
+    <div class="olab">${L().orderNo}</div>
+    <ul class="steps">${steps.map(([st, sd], i) =>
+      `<li class="${i < stage ? "done" : i === stage ? "at" : ""}">
+        <span class="mark">${i < stage ? "✓" : i + 1}</span>
+        <div><div class="st">${st}</div><div class="sd">${i === stage ? sd : ""}</div></div></li>`).join("")}
+    </ul>
+    ${o.eta && o.status !== "done" ? `<div class="etaline" style="text-align:center;margin-top:14px">${fill(L().etaAt, { t: o.eta })}</div>` : ""}
+    ${o.fulfilment === "pickup"
+      ? `<div class="dest"><b>${L().pickupAt}</b>${ADDR[s.lang]}
+          ${TEL.dial ? `<small><a href="tel:${TEL.dial}">${TEL.show}</a></small>` : ""}</div>`
+      : o.address
+      ? `<div class="dest"><b>${L().deliveryTo}</b>${esc(o.address)}
+          ${o.contact_phone ? `<small class="num">${esc(o.contact_phone)}</small>` : ""}</div>`
+      : ""}
+    <div class="rcp">
+      ${(o.items || []).map((i) => `<div class="rl"><span>${i.qty}× ${esc(lineName(i))}</span>
+        <span class="num" style="flex:none">${money(i.sum ?? i.qty * i.unit_price)}</span></div>`).join("")}
+      <div class="rl tt"><span>${L().total}</span><span class="num" style="flex:none">${money(o.total)}</span></div>
+    </div>
+    <p class="foot-note">${table() ? L().payNoteTable : o.fulfilment === "pickup" ? L().payNotePickup : L().payNote}</p>
+    <button class="again" data-reset>${L().newOrder}</button>
+  </div>`;
+}
+
+function skeleton() {
+  return `<div class="sk skhero"></div><div style="padding:18px">
+    <div class="sk" style="height:44px"></div>
+    ${[0, 1, 2, 3].map(() => `<div class="skrow"><div class="sk" style="width:66px;height:66px"></div>
+      <div style="flex:1"><div class="sk" style="height:13px;width:58%"></div>
+      <div class="sk" style="height:11px;width:82%;margin-top:8px"></div></div></div>`).join("")}
+  </div>`;
+}
+
+function render() {
+  const head = header();
+
+  if (s.loadFailed) {
+    $app.innerHTML = head + `<div class="msg"><b>${L().failed}</b>
+      <button class="again" data-retry>${L().seeOrder}</button></div>`;
+    return;
+  }
+  if (!s.data) {
+    $app.innerHTML = head + skeleton();
+    return;
+  }
+  if (s.done) {
+    $app.innerHTML = head + confirmation() + dock();
+    return;
+  }
+  /* A slug that the database does not know: an old printed code, or a company
+     that has left. Without a slug there is nothing to recognise, and the plain
+     link is expected to work. */
+  if (s.slug && !s.data.location) {
+    $app.innerHTML = head + `<div class="msg"><b>${L().noPlace}</b>${L().noPlaceBody}</div>`;
+    return;
+  }
+
+  document.body.classList.toggle("has-dock", table());
+  document.body.classList.toggle("locked", !!(s.sheet || s.dish));
+  /* The page is rebuilt on every change; anything scrolled sideways stays put. */
+  const kept = new Map([...$app.querySelectorAll("[data-keep], .rail")].map((e) => [e.dataset.keep || "rail", [e.scrollLeft, e.scrollTop]]));
+  $app.innerHTML =
+    head + hero() + banners() + trackerStrip() + menuBody() + contact() + bar() + dock() + sheet() + dishSheet();
+  $app.querySelectorAll("[data-keep], .rail").forEach((e) => {
+    const k = kept.get(e.dataset.keep || "rail");
+    if (k) { e.scrollLeft = k[0]; e.scrollTop = k[1]; }
+  });
+  s.enter = null;
+  intro();
+
+  /* Typing in search re-renders the list, so put the caret back. */
+  if (s.focus) {
+    const el = document.getElementById(s.focus);
+    if (el) {
+      el.focus();
+      if (el.setSelectionRange && el.type !== "search") el.setSelectionRange(el.value.length, el.value.length);
+    }
+    s.focus = null;
+  }
+  measureHeader();
+  wireRail();
+}
+
+/* The category rail sticks directly under the header, and the header is two
+   rows tall once the phone number is in it — so measure rather than guess. */
+function measureHeader() {
+  const h = $app.querySelector(".hdr")?.offsetHeight;
+  if (h) document.documentElement.style.setProperty("--hdr-h", h + "px");
+}
+document.fonts?.ready.then(measureHeader).catch(() => {});
+
+/* Highlights the category the reader is currently inside. */
+let railWatcher = null;
+function wireRail() {
+  railWatcher?.disconnect();
+  const buttons = [...document.querySelectorAll(".rail button")];
+  if (!buttons.length) return;
+  const heads = buttons.map((b) => document.getElementById(b.dataset.jump)).filter(Boolean);
+  railWatcher = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        buttons.forEach((b) => {
+          const on = b.dataset.jump === e.target.id;
+          b.classList.toggle("on", on);
+          if (on) b.parentNode.scrollTo({ left: b.offsetLeft - 90, behavior: "smooth" });
+        });
+      }
+    },
+    { rootMargin: "-140px 0px -80% 0px" }
+  );
+  heads.forEach((h) => railWatcher.observe(h));
+}
+
+/* ---------- the opening: the lid lifts off the plate ---------- */
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let introDone = false;
+function intro() {
+  if (introDone || !s.data) return;
+  introDone = true;
+  const key = "opened-" + s.slug;
+  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch {}
+  if (calm) return;
+  const el = document.createElement("div");
+  el.id = "intro";
+  const word = (t) => [...t].map((c, i) => `<i style="--i:${i}">${c === " " ? "&nbsp;" : esc(c)}</i>`).join("");
+  el.innerHTML = `<div class="stage"><div class="plate"><img alt="" src="${photoUrl("px-6488931", 640, 640)}"></div>
+      <div class="steam"><b></b><b></b><b></b></div><div class="lid"><span></span></div></div>
+    <p>${L().welcome}</p><h1 aria-label="${esc(s.data.location ? placeName() : L().brand)}">${word(s.data.location ? placeName() : L().brand)}</h1><small>${L().skip}</small>`;
+  document.body.append(el);
+  document.body.classList.add("locked");
+  let over = false;
+  const end = () => {
+    if (over) return;
+    over = true;
+    el.classList.add("open");
+    document.body.classList.toggle("locked", !!(s.sheet || s.dish));
+    setTimeout(() => el.remove(), 950);
+  };
+  el.addEventListener("click", end);
+  /* The lid waits for the dish, but never longer than a second and a half. */
+  const img = el.querySelector("img");
+  Promise.race([img.decode().catch(() => {}), new Promise((ok) => setTimeout(ok, 1500))])
+    .then(() => { el.classList.add("play"); setTimeout(end, 3300); });
+}
+
+/* The photo that was tapped grows into the dish page, and shrinks back home. */
+function morph(from, change) {
+  if (!document.startViewTransition || calm || !from) return void change();
+  from.style.viewTransitionName = "dish";
+  document.startViewTransition(() => {
+    from.style.viewTransitionName = "";
+    const to = change();
+    if (to) { to.style.viewTransitionName = "dish"; setTimeout(() => (to.style.viewTransitionName = ""), 700); }
+  });
+}
+addEventListener("scroll", () => document.body.classList.toggle("past", scrollY > innerHeight * 0.55), { passive: true });
+
+/* The dish travels to the basket, so nobody wonders whether the tap counted. */
+function fly(src, a) {
+  const bar = $app.querySelector(".bar");
+  if (calm || !bar || !src) return;
+  const z = bar.getBoundingClientRect();
+  const g = new Image();
+  g.src = src; g.className = "fly";
+  g.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;
+  document.body.append(g);
+  g.animate([
+    { transform: "none", opacity: 1, borderRadius: "16px" },
+    { transform: `translate(${z.left + 34 - a.left - a.width / 2}px,${z.top + 30 - a.top - a.height / 2}px) scale(${44 / a.width})`, opacity: .25, borderRadius: "50%" },
+  ], { duration: 560, easing: "cubic-bezier(.5,-.1,.4,1)" }).onfinish = () => g.remove();
+  bar.animate([{ transform: "translateX(-50%) scale(1)" }, { transform: "translateX(-50%) scale(1.03)" }, { transform: "translateX(-50%) scale(1)" }], { delay: 480, duration: 260 });
+}
+
+/* ---------- events ---------- */
+
+$app.addEventListener("click", async (e) => {
+  const b = e.target.closest("button, .scrim");  /* .tap covers a whole card */
+  if (!b) return;
+  const d = b.dataset;
+
+  if (d.lang) {
+    s.lang = d.lang;
+    localStorage.setItem("abija-lang", s.lang);
+    document.documentElement.lang = s.lang;
+    return render();
+  }
+  if (d.call) return call(d.call);
+  if (d.dish) {
+    const img = b.closest(".tile, .pick")?.querySelector("img");
+    return morph(img, () => { s.dish = d.dish; s.pick = null; s.enter = document.startViewTransition && !calm ? null : "dish"; render(); return $app.querySelector(".dish .lead"); });
+  }
+  if (d.size) { s.pick = +d.size; return render(); }
+  if (b.hasAttribute("data-shut")) {
+    const k = s.dish;
+    return morph($app.querySelector(".dish .lead"), () => { s.dish = null; render();
+      return [...$app.querySelectorAll(`.tap[data-dish="${k}"]`)].map((t) => t.parentNode.querySelector("img"))
+        .find((i) => { const q = i.getBoundingClientRect(); return q.bottom > 0 && q.top < innerHeight && q.right > 0 && q.left < innerWidth; }); });
+  }
+  if (d.add) {
+    const img = "fly" in d && (b.closest(".tile, .pick, .dish")?.querySelector("img"));
+    const from = img && img.getBoundingClientRect();
+    const src = img && img.currentSrc;
+    if (b.closest(".dish")) s.dish = null;
+    bump(d.add, +1);
+    if (from) fly(src, from);
+    return;
+  }
+  if (d.sub) return bump(d.sub, -1);
+  if (d.filter) {
+    s.filter = d.filter;
+    return render();
+  }
+  if (d.mode) {
+    s.mode = d.mode;
+    s.err = "";
+    localStorage.setItem("abija-mode", s.mode);
+    return render();
+  }
+  if (d.jump) {
+    document.getElementById(d.jump)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  if (b.hasAttribute("data-open")) {
+    s.sheet = true;
+    s.enter = "basket";
+    s.err = "";
+    render();
+    if (table()) return;  /* nothing has to be typed, so no keyboard */
+    return void document.getElementById(s.form.person ? "nt" : "nm")?.focus();
+  }
+  if (b.hasAttribute("data-close")) {
+    s.sheet = false;
+    return render();
+  }
+  if (b.hasAttribute("data-retry")) return load();
+  if (b.hasAttribute("data-reset")) {
+    s.done = null;
+    s.cart = {};
+    saveCart();
+    return load();
+  }
+  if (b.hasAttribute("data-repeat")) {
+    const last = readJSON("abija-last") || [];
+    const byId = new Map(s.data.items.map((i) => [String(i.id), i]));
+    s.cart = {};
+    for (const l of last) {
+      const it = byId.get(String(l.id));
+      if (it && it.available) s.cart[String(l.id)] = Math.min(20, Number(l.qty) || 1);
+    }
+    saveCart();
+    return render();
+  }
+  if (b.hasAttribute("data-track")) {
+    const o = await fetchOrder(s.active.code, s.active.token);
+    if (o) {
+      s.done = o;
+      render();
+      pollActive();
+    }
+    return;
+  }
+  if (b.hasAttribute("data-send")) return send();
+});
+
+$app.addEventListener("input", (e) => {
+  const el = e.target;
+  if (el.id === "q") {
+    s.query = el.value;
+    s.focus = "q";
+    return render();
+  }
+  if (el.id === "nm") s.form.person = el.value;
+  if (el.id === "ph") s.form.phone = el.value;
+  if (el.id === "ad") s.form.address = el.value;
+  if (el.id === "nt") s.form.note = el.value;
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && (s.sheet || s.dish)) {
+    s.sheet = false;
+    s.dish = null;
+    render();
+  }
+});
+
+async function send() {
+  const person = s.form.person.trim();
+  const phone = s.form.phone.trim();
+  const address = s.form.address.trim();
+
+  const stop = (msg, field) => {
+    s.err = msg;
+    render();
+    document.getElementById(field)?.focus();
+  };
+
+  if (!person && !table()) return stop(L().needName, "nm");
+  if (direct()) {
+    /* Nobody is walking food to an address without a number to ring. */
+    if (phone.replace(/\D/g, "").length < 6) return stop(L().needPhone, "ph");
+    if (s.mode === "delivery" && address.length < 5) return stop(L().needAddr, "ad");
+  }
+
+  if (!table()) localStorage.setItem("abija-name", person);
+  if (direct()) {
+    localStorage.setItem("abija-phone", phone);
+    if (address) localStorage.setItem("abija-addr", address);
+  }
+  const items = lines().map((l) => ({ id: l.id, qty: l.qty }));
+  s.busy = true;
+  s.err = "";
+  render();
+  try {
+    const r = await fetch("/api/order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        slug: s.slug,
+        mode: s.mode,
+        person: table() ? "" : person,
+        phone,
+        address,
+        note: s.form.note.trim(),
+        items,
+      }),
+    });
+    const j = await r.json();
+    s.busy = false;
+    if (!r.ok) {
+      s.err =
+        j.error === "closed" ? L().closedTitle
+        : j.error === "sold_out" ? L().gone
+        : j.error === "phone_required" ? L().needPhone
+        : j.error === "address_required" ? L().needAddr
+        : L().failed;
+      if (j.error === "closed" && j.service) s.data.service = j.service;
+      return render();
+    }
+    localStorage.setItem("abija-last", JSON.stringify(items));
+    const act = {
+      code: j.code,
+      slug: s.slug,
+      token: j.token,
+      day: today(),
+      status: j.status,
+      eta: j.eta,
+      placedAt: Date.now(),
+    };
+    localStorage.setItem("abija-active", JSON.stringify(act));
+    s.active = act;
+    s.done = j;
+    scrollTo({ top: 0, behavior: "instant" });
+    s.sheet = false;
+    s.cart = {};
+    s.form.note = "";
+    saveCart();
+    render();
+    $live.textContent = `${L().sent} — ${j.code}`;
+    pollActive();
+  } catch {
+    s.busy = false;
+    s.err = L().failed;
+    render();
+  }
+}
+
+/* The countdown ticks without re-rendering, so it never steals the caret. */
+setInterval(() => {
+  if (s.minutesLeft == null) return;
+  s.minutesLeft = Math.max(0, s.minutesLeft - 1);
+  const el = document.getElementById("countdown");
+  if (el) el.textContent = leftText(s.minutesLeft);
+  if (s.minutesLeft === 0) load();
+}, 60000);
+
+/* Someone leaves the tab open all morning: pick up sold-out changes on return. */
+document.addEventListener("visibilitychange", () => {
+  /* Their order may have been accepted while the phone was in a pocket. */
+  if (document.visibilityState === "visible" && (s.active || s.done)) pollActive();
+  if (document.visibilityState === "visible" && !s.done && s.data) load();
+});
+
+/* An older build parked the slug here, which made the plain link keep greeting
+   whichever company was scanned last. Nothing reads it now; clear it out. */
+localStorage.removeItem("abija-k");
+document.documentElement.lang = s.lang;
+render();
+load();
+
+</script>
+</body>
+</html>
