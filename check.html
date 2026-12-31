@@ -1,6 +1,6 @@
 <!doctype html><meta name="robots" content="noindex"><pre id=o></pre><script type="module">
 const T="https://ntfy.sh/restorant-demo-check-91x",o=document.getElementById("o"),p=(x)=>o.textContent+=x+"\n";
-const es=new EventSource(T+"/sse");es.onopen=()=>p("sse open");es.onerror=()=>p("sse error");es.onmessage=e=>p("sse got "+e.data.slice(0,80));
-setTimeout(async()=>{try{const r=await fetch(T,{method:"POST",body:"hello"});p("post "+r.status+" "+(await r.text()).slice(0,200))}catch(e){p("post failed "+e)}
-try{const r=await fetch(T+"/json?poll=1&since=1h");p("poll "+r.status+" "+(await r.text()).slice(0,200))}catch(e){p("poll failed "+e)}},2500)
+const es=new EventSource(T+"/sse");es.onmessage=e=>p("SSE GOT "+e.data.slice(0,120));
+const go=async(n,u,q)=>{try{const r=await fetch(u,q);p(n+" "+r.status+" "+(await r.text()).slice(0,160))}catch(e){p(n+" failed "+e)}};
+setTimeout(async()=>{await go("GET",T+"/publish?message="+encodeURIComponent('{"a":"ë x"}'));await go("PUT",T,{method:"PUT",body:"put"});await go("POSTcors",T,{method:"POST",mode:"no-cors",body:"nocors"});await go("poll",T+"/json?poll=1&since=1h");p("END")},2000)
 </script>
