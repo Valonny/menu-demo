@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17342B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Kuzhina">
+<link rel="manifest" href="kuzhina.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Restorant Demo - Kuzhina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Prata&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--g0:#0F261F;--g1:#17342B;--g2:#23493D;--gl:#EBCB8B;--gd:#8A5F1C;--bg:#F6F0E3;--card:#FFFDF8;--ink:#17261F;--mute:#5E6F66;--line:#E0D5BF;
+  --new:#C4461F;--prep:#B8790F;--done:#3F7A30;--disp:Prata,Georgia,serif;--body:Manrope,system-ui,sans-serif}
+html,body{margin:0;height:100%}
+body{font:500 1rem/1.45 var(--body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;touch-action:manipulation}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--disp);font-weight:400}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gl);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}img{display:block}
+[hidden]{display:none!important}
+
+/* the way in */
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 34%,#3A7462,var(--g1) 68%);color:#F8F1E2;text-align:center}
+.gate form,.gate>div{width:min(360px,100%)}
+.gate .plate{width:190px;height:190px;margin:0 auto 28px;border-radius:50%;background:#F4EDDF;padding:15px;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 0 0 8px #fff6;animation:float 5s ease-in-out infinite}
+.gate .plate img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.gate h1{font-size:2.6rem;line-height:1.1}.gate p{color:var(--gl);font-weight:600;margin:6px 0 26px}
+.gate input{width:100%;height:58px;border:0;border-radius:10px;background:#fff;color:var(--ink);font:600 1.2rem var(--body);text-align:center;margin-bottom:12px}
+.gate button{width:100%;min-height:64px;border-radius:10px;background:var(--gl);color:#231805;font-weight:800;font-size:1.15rem}
+.gate .warn{margin-top:12px;color:#FFCBBB;font-weight:700}
+@keyframes float{50%{transform:translateY(-8px) rotate(6deg)}}
+
+/* frame: green spine, ivory desk */
+.app{display:grid;grid-template-columns:104px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--g1);color:#D3E0D8;display:flex;flex-direction:column;align-items:stretch;padding:16px 10px;gap:6px;z-index:30}
+.lid{display:grid;place-items:center;padding:4px 0 14px}
+.side .nb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:74px;border-radius:12px;font-size:.76rem;font-weight:700;line-height:1.15;text-align:center}
+.nb svg{width:26px;height:26px}.nb.on{background:var(--gl);color:#231805}
+.nb i{position:absolute;top:7px;right:14px;min-width:23px;height:23px;border-radius:12px;padding:0 6px;background:var(--new);color:#fff;font:800 .8rem/23px var(--body)}
+.side .sp{flex:1}
+.langs{display:flex;justify-content:center;background:var(--g0);border-radius:10px;padding:3px}.langs button{flex:1;min-height:40px;border-radius:8px;font-size:.8rem;font-weight:800}.langs .on{background:var(--g2);color:var(--gl)}
+.main{min-width:0;padding:0 26px 40px}
+.head{display:flex;align-items:center;gap:26px;padding:22px 0 18px;flex-wrap:wrap}
+.head h1{font-size:2.1rem;line-height:1.1;flex:1;min-width:180px}.head h1 small{display:block;font:600 .86rem var(--body);color:var(--mute);margin-top:4px}
+.kpi b{display:block;font:400 1.75rem/1.1 var(--disp)}.kpi span{font-size:.8rem;font-weight:600;color:var(--mute)}
+.svc{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border-radius:22px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:.9rem}
+.svc::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--new)}.svc.live::before{background:#57A544;box-shadow:0 0 0 4px #57a54433}
+
+/* what must not be missed */
+.mute{margin:0 -26px;background:var(--gl);color:#231805;font-weight:800;font-size:1.1rem;text-align:center;padding:16px 22px}
+.alarm{position:sticky;top:0;z-index:20;margin:0 -26px;display:flex;align-items:center;gap:20px;padding:16px 26px;background:var(--new);color:#fff;box-shadow:0 8px 24px rgba(60,20,5,.3)}
+.alarm svg{width:40px;height:40px;flex:none}.alarm div{flex:1;min-width:0}.alarm b{display:block;font:400 1.6rem/1.15 var(--disp)}.alarm span{font-weight:700}
+.alarm button{min-height:60px;padding:0 34px;border-radius:10px;background:#fff;color:var(--new);font-weight:800;font-size:1.1rem}
+.calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;padding:16px 0 0}
+.call{display:flex;align-items:center;gap:16px;border-radius:14px;padding:14px 16px;background:var(--gl);color:#231805}
+.call.bill{background:#CFE1EC;color:#12303F}
+.call .ic{width:58px;height:58px;border-radius:50%;background:#fff8;display:grid;place-items:center;flex:none}.call .ic svg{width:30px;height:30px}
+.call div{flex:1;min-width:0}.call b{display:block;font:400 1.55rem/1.15 var(--disp)}.call span{font-weight:700;font-size:.98rem}.call small{display:block;font-weight:600;margin-top:2px}
+.call button{min-height:58px;padding:0 22px;border-radius:10px;background:var(--g1);color:#fff;font-weight:800;font-size:1.05rem;flex:none}
+
+/* orders: three lanes */
+.board{display:grid;grid-template-columns:1.05fr 1.05fr .8fr;gap:18px;align-items:start}
+.lane>h2{display:flex;align-items:center;gap:10px;font-size:1.3rem;padding:0 2px 10px;margin-bottom:12px;border-bottom:3px solid var(--c)}
+.lane>h2 i{margin-left:auto;font:800 1rem/30px var(--body);min-width:30px;height:30px;padding:0 9px;text-align:center;border-radius:15px;background:var(--c);color:#fff}
+.lane.n{--c:var(--new)}.lane.p{--c:var(--prep)}.lane.d{--c:var(--done)}
+.lane .none{border:2px dashed var(--line);border-radius:14px;padding:34px 18px;text-align:center;color:var(--mute);font-weight:600}
+.tk{position:relative;background:var(--card);border-radius:14px;margin-bottom:16px;box-shadow:0 2px 0 var(--line),0 10px 24px rgba(60,45,20,.09);overflow:hidden}
+.tk.fresh{animation:drop .5s cubic-bezier(.2,.9,.25,1.1)}
+@keyframes drop{from{opacity:0;transform:translateY(-26px) rotate(-1.4deg)}}
+.tk header{display:flex;align-items:center;gap:14px;padding:14px 16px 12px;background:var(--c);color:#fff}
+.tb{width:58px;height:58px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;font:400 1.75rem/1 var(--disp);flex:none}
+.tk header .tb{font:400 1.75rem/1 var(--disp)}.tk header div{flex:1;min-width:0}.tk header b{display:block;font:400 1.3rem/1.15 var(--disp)}.tk header span{font-size:.88rem;font-weight:700}
+.ring{position:relative;width:58px;height:58px;flex:none!important;display:grid;place-items:center;text-align:center;font:800 1.05rem/1 var(--body)}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:5;stroke:#ffffff40}.ring circle+circle{stroke:#fff;stroke-linecap:round}
+.ring small{display:block;font-size:.62rem;font-weight:700;margin-top:2px}
+.late .ring{background:#fff;color:var(--new);border-radius:50%}.late .ring circle{stroke:#C4461F33}.late .ring circle+circle{stroke:var(--new)}
+.its{padding:6px 16px}
+.it{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:9px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:1.06rem;line-height:1.28}
+.it:last-child{border:0}.it img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:none}
+.it b{font:400 1.45rem/1 var(--disp);color:var(--c);min-width:34px}.it span{flex:1;min-width:0}.it small{display:block;color:var(--mute);font-weight:700;font-size:.86rem}
+.it em{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;color:transparent;font-style:normal}
+.it.ok span,.it.ok b,.it.ok img{opacity:.38}.it.ok span{text-decoration:line-through}.it.ok em{background:var(--done);border-color:var(--done);color:#fff}
+.nt{margin:4px 16px 10px;padding:11px 14px;border-radius:9px;background:#FFE9A8;color:#3D2A00;font-weight:700}
+.dst{padding:12px 16px 0;font-weight:700}.dst a{color:var(--new)}
+.tk footer{display:flex;align-items:center;gap:10px;padding:12px 16px 16px;flex-wrap:wrap}
+.tot{flex:1 0 100%;font:400 1.4rem var(--disp)}
+.act{flex:1;min-height:60px;border-radius:10px;font-weight:800;font-size:1.1rem;background:var(--c);color:#fff;padding:0 18px}
+.act.q{flex:none;background:none;color:var(--mute);border:1.5px solid var(--line);font-size:.92rem;padding:0 14px}.act.armed{background:var(--new);border-color:var(--new);color:#fff}
+.lane.d .tk header{padding:10px 14px;background:#E3ECDB;color:#22451B}.tk header .ring span{font:800 1.05rem/1 var(--body)}.lane.d .tk header .tb{width:42px;height:42px;font-size:1.25rem}.lane.d .tk header b{font-size:1.05rem}
+.lane.d .its{padding:8px 14px;color:var(--mute);font-size:.92rem;font-weight:600}.lane.d footer{padding:4px 14px 12px}.lane.d .tot{flex:1;font-size:1.1rem}.lane.d .act{min-height:44px}
+
+/* to cook */
+.lead{color:var(--mute);font-weight:600;margin:-6px 0 18px;max-width:64ch}
+.cook{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.ck{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;color:#fff;background:var(--g1)}
+.ck img{width:100%;height:100%;object-fit:cover}.ck::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 34%,rgba(15,38,31,.94))}
+.ck b{position:absolute;z-index:1;top:12px;left:12px;min-width:62px;height:62px;padding:0 12px;border-radius:31px;background:var(--gl);color:#231805;display:grid;place-items:center;font:400 1.9rem/1 var(--disp)}
+.ck span{position:absolute;z-index:1;left:14px;right:14px;bottom:13px;font:400 1.18rem/1.22 var(--disp)}
+.big{padding:70px 20px;text-align:center;color:var(--mute);font:400 1.4rem var(--disp)}
+
+/* the room */
+.room{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px 18px;padding:26px 24px 30px;border-radius:18px;background:#EDE2CB repeating-linear-gradient(90deg,#0000 0 118px,#d9caa966 118px 120px)}
+.seat{position:relative;display:grid;place-items:center;gap:10px;text-align:center}
+.top{position:relative;width:132px;height:132px;border-radius:50%;background:#FFFDF8;border:7px solid var(--c,#CDBD9A);display:grid;place-content:center;box-shadow:0 10px 22px rgba(70,50,20,.2)}
+.top b{font:400 2.9rem/1 var(--disp)}.top small{font-weight:800;font-size:.8rem;color:var(--mute)}
+.seat::before,.seat::after{content:"";position:absolute;top:40px;width:22px;height:52px;border-radius:12px;background:#B79B68}
+.seat::before{left:calc(50% - 100px)}.seat::after{right:calc(50% - 100px)}
+.seat p{font-weight:800;font-size:.95rem;line-height:1.25;color:var(--t,var(--mute))}.seat p small{display:block;font-weight:700}
+.seat.new{--c:var(--new);--t:var(--new)}.seat.prep{--c:#D99A2B;--t:#8A5A08}.seat.done{--c:#5E9A4E;--t:#2F6122}
+.seat.bell .top,.seat.bill .top{animation:pulse 1.2s ease-in-out infinite;--c:var(--new)}.seat.bell p,.seat.bill p{color:var(--new)}
+@keyframes pulse{50%{box-shadow:0 0 0 16px #C4461F2e}}
+
+/* menu */
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.cats button{min-height:46px;padding:0 17px;border-radius:23px;border:1.5px solid var(--line);background:var(--card);font-weight:700}.cats .on{background:var(--g1);border-color:var(--g1);color:var(--gl)}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.dc{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 2px 0 var(--line),0 8px 20px rgba(60,45,20,.08);display:flex;flex-direction:column}
+.dc .im{position:relative;aspect-ratio:16/10;background:var(--line)}.dc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.dc.out .im img{filter:grayscale(1) brightness(.72)}
+.dc .im span{position:absolute;left:12px;bottom:12px;background:var(--new);color:#fff;border-radius:7px;padding:5px 12px;font-weight:800}
+.dc .im span,.tg{z-index:1}.tg{position:absolute;right:10px;top:10px;display:flex;gap:8px}.tg button{width:46px;height:46px;border-radius:50%;background:#fffc;color:#6b6b60;display:grid;place-items:center}.tg svg{width:23px;height:23px}
+.tg .on.h{background:var(--new);color:#fff}.tg .on.v{background:var(--done);color:#fff}
+.dc h3{font-size:1.24rem;line-height:1.2;padding:14px 16px 6px}
+.sz{display:flex;align-items:center;gap:10px;padding:8px 16px;border-top:1px solid var(--line)}.sz:first-of-type{border:0}.sz>span{flex:1;font-weight:700;color:var(--mute);font-size:.94rem}
+.sz input{width:86px;height:46px;border:1.5px solid var(--line);border-radius:9px;background:#fff;text-align:right;padding:0 10px;font:700 1.08rem var(--body);color:var(--ink)}
+.sz em{font-style:normal;font-size:.84rem;font-weight:700;color:var(--mute)}.dc .sz:last-child{padding-bottom:16px}
+.sw{position:relative;width:62px;height:36px;border-radius:18px;background:#CFC3A8;flex:none;transition:background .2s}.sw::after{content:"";position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 4px #0004}
+.sw.on{background:var(--done)}.sw.on::after{left:30px}.sw.red.on{background:var(--new)}
+
+/* numbers */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:24px}
+.tl{border-radius:14px;padding:20px;background:var(--g1);color:#F8F1E2}.tl b{display:block;font:400 2.3rem/1.1 var(--disp);color:var(--gl)}.tl span{font-weight:700;font-size:.92rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px}.cols h2{font-size:1.4rem;margin-bottom:12px}
+.br{display:flex;align-items:center;gap:13px;padding:8px 0}.br img{width:54px;height:54px;border-radius:9px;object-fit:cover}.br div{flex:1;min-width:0;font-weight:700}
+.br u{display:block;height:10px;border-radius:5px;margin-top:6px;background:var(--prep);text-decoration:none;transition:width .6s}.br b{font:400 1.4rem var(--disp)}
+.mo{display:flex;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-weight:700}.mo span{flex:1}.mo small{color:var(--mute);font-weight:600}.mo b{font:400 1.25rem var(--disp)}
+.mo.all{border:0;background:var(--g1);color:#fff;border-radius:10px;padding:16px;margin-top:12px}.mo.all small{color:#D3E0D8}
+
+/* settings and codes */
+.panel{background:var(--card);border-radius:14px;padding:22px;max-width:720px;margin-bottom:18px;box-shadow:0 2px 0 var(--line)}
+.panel h3{font-size:1.3rem}.panel .hint{color:var(--mute);font-weight:600;margin:4px 0 16px}
+.pause{display:flex;align-items:center;gap:16px;width:100%;text-align:left;margin-bottom:20px}.pause div{flex:1}.pause b{display:block;font:400 1.3rem var(--disp)}.pause small{color:var(--mute);font-weight:600}
+.f{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}.f label,.fl{display:block;font-size:.88rem;font-weight:700;color:var(--mute);margin-bottom:6px}
+.f input{height:50px;border:1.5px solid var(--line);border-radius:9px;background:#fff;padding:0 13px;font:700 1.05rem var(--body);color:var(--ink)}.f input[type=number]{width:110px}.f .wide{flex:1;min-width:230px}.f .wide input{width:100%}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.day{min-width:56px;min-height:48px;border-radius:9px;border:1.5px solid var(--line);font-weight:700}.day.on{background:var(--new);border-color:var(--new);color:#fff}
+.save{min-height:52px;padding:0 26px;border-radius:10px;background:var(--g1);color:var(--gl);font-weight:800}.save.alt{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.saved{color:var(--done);font-weight:800;margin-left:12px}.bad{color:var(--new);font-weight:800;margin-left:12px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin:18px 0 34px}
+.qc{background:var(--g1);color:#F8F1E2;border-radius:14px;padding:18px 16px 14px;text-align:center}.qc.off{opacity:.5}
+.qc h4{font:400 1.45rem var(--disp);color:var(--gl);margin:0 0 12px}.qc img{width:100%;aspect-ratio:1;background:#fff;border-radius:8px;padding:8px}
+.qnote{font-size:.84rem;font-weight:600;margin:12px 0}.tally{font-size:.84rem;font-weight:700}.qa{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.qa button,.qa a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;border:1.5px solid #467363;color:#F8F1E2;text-decoration:none;font-weight:700;font-size:.86rem}
+
+@media (max-width:1080px){.board{grid-template-columns:1fr 1fr}.lane.d{grid-column:1/-1}.lane.d>div{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
+@media (max-width:760px){
+  .app{display:block;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  .side{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px;overflow-x:auto;scrollbar-width:none}
+  .side .lid,.side .sp{display:none}.side .nb{flex:1 0 62px;min-height:60px;font-size:.66rem;border-radius:10px}.nb svg{width:22px;height:22px}.nb i{right:6px;top:3px}.langs{flex:none;align-self:center}.langs button{padding:0 9px}
+  .main{padding:0 14px 24px}.mute,.alarm{margin:0 -14px;padding-left:14px;padding-right:14px}.alarm svg{display:none}
+  .head{gap:16px;padding:16px 0 14px}.head h1{font-size:1.7rem;flex:1 0 100%}.kpi b{font-size:1.35rem}
+  .board,.lane.d>div{display:block}.lane{margin-bottom:22px}.calls{grid-template-columns:1fr}.call .ic{display:none}
+  .cook{grid-template-columns:1fr 1fr;gap:10px}.room{grid-template-columns:1fr 1fr;padding:20px 6px}.top{width:112px;height:112px}.seat::before{left:calc(50% - 86px)}.seat::after{right:calc(50% - 86px)}
+  .dishes{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}.side,.head,.alarm,.mute,.calls,.panel,.lead,.np,.qa,.tally,h2.sect{display:none!important}.app{display:block}.main{padding:0}.qgrid{grid-template-columns:1fr 1fr;gap:12px}.qc{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact;padding:28px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script type="module">
+const MENU = {"location": {"slug": "tavolina-7", "name": "Tavolina 7", "street": null, "kind": "table", "number": 7}, "items": [{"id": 44, "name_sq": "Omëletë me djathë", "name_mk": "Омлет со сирење", "name_en": "Cheese omelette", "name_tr": "Peynirli omlet", "desc_sq": "Vezë të freskëta, djathë, domate qershi dhe ullinj.", "desc_mk": "Свежи јајца, сирење, чери домати и маслинки.", "desc_en": "Fresh eggs, cheese, cherry tomatoes and olives.", "desc_tr": "Taze yumurta, peynir, çeri domates ve zeytin.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 1, "category": "breakfast", "price": 190, "photo": "px-1437268", "is_special": false, "is_veg": true, "available": true}, {"id": 45, "name_sq": "Tost me avokado", "name_mk": "Тост со авокадо", "name_en": "Avocado toast", "name_tr": "Avokadolu tost", "desc_sq": "Bukë integrale, avokado, vezë të ziera dhe domate.", "desc_mk": "Интегрален леб, авокадо, варени јајца и домат.", "desc_en": "Wholegrain bread, avocado, boiled eggs and tomato.", "desc_tr": "Tam buğday ekmeği, avokado, haşlanmış yumurta ve domates.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 2, "category": "breakfast", "price": 260, "photo": "px-7936680", "is_special": false, "is_veg": true, "available": true}, {"id": 46, "name_sq": "Petulla me fruta mali", "name_mk": "Палачинки со шумско овошје", "name_en": "Berry pancakes", "name_tr": "Orman meyveli pankek", "desc_sq": "Petulla të buta me luleshtrydhe, boronica dhe mjaltë.", "desc_mk": "Меки палачинки со јагоди, боровинки и мед.", "desc_en": "Fluffy pancakes with strawberries, blueberries and honey.", "desc_tr": "Çilek, yaban mersini ve ballı yumuşacık pankek.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 3, "category": "breakfast", "price": 240, "photo": "px-15128148", "is_special": false, "is_veg": true, "available": true}, {"id": 47, "name_sq": "Shakshuka", "name_mk": "Шакшука", "name_en": "Shakshuka", "name_tr": "Şakşuka", "desc_sq": "Vezë në salcë domatesh me erëza, me bukë pite.", "desc_mk": "Јајца во зачинет доматен сос, со пита.", "desc_en": "Eggs in spiced tomato sauce, with pita bread.", "desc_tr": "Baharatlı domates sosunda yumurta, pide ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 4, "category": "breakfast", "price": 240, "photo": "px-29177374", "is_special": false, "is_veg": true, "available": true}, {"id": 48, "name_sq": "Tost francez me fruta mali", "name_mk": "Француски тост со шумско овошје", "name_en": "French toast with berries", "name_tr": "Orman meyveli Fransız tostu", "desc_sq": "Me luleshtrydhe, boronica dhe karamel.", "desc_mk": "Со јагоди, боровинки и карамел.", "desc_en": "With strawberries, blueberries and caramel.", "desc_tr": "Çilek, yaban mersini ve karamel ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 5, "category": "breakfast", "price": 230, "photo": "px-9207054", "is_special": false, "is_veg": true, "available": true}, {"id": 49, "name_sq": "Kroasan me reçel", "name_mk": "Кроасан со џем", "name_en": "Croissant with jam", "name_tr": "Reçelli kruvasan", "desc_sq": "I freskët nga furra, me reçel.", "desc_mk": "Свеж од фурна, со џем.", "desc_en": "Fresh from the oven, with jam.", "desc_tr": "Fırından taze, reçel ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 6, "category": "breakfast", "price": 110, "photo": "px-33730910", "is_special": false, "is_veg": true, "available": true}, {"id": 50, "name_sq": "Brusketa", "name_mk": "Брускети", "name_en": "Bruschetta", "name_tr": "Bruschetta", "desc_sq": "Bukë e thekur, domate, borzilok dhe vaj ulliri.", "desc_mk": "Тостиран леб, домати, босилек и маслиново масло.", "desc_en": "Toasted bread, tomato, basil and olive oil.", "desc_tr": "Kızarmış ekmek, domates, fesleğen ve zeytinyağı.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 7, "category": "starter", "price": 190, "photo": "px-11789787", "is_special": false, "is_veg": true, "available": true}, {"id": 51, "name_sq": "Humus me pitë", "name_mk": "Хумус со пита", "name_en": "Hummus with pita", "name_tr": "Pideli humus", "desc_sq": "Humus i butë, pitë e ngrohtë dhe perime të freskëta.", "desc_mk": "Кремаст хумус, топла пита и свеж зеленчук.", "desc_en": "Creamy hummus, warm pita and fresh vegetables.", "desc_tr": "Kremamsı humus, sıcak pide ve taze sebzeler.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 8, "category": "starter", "price": 220, "photo": "px-221057", "is_special": false, "is_veg": true, "available": true}, {"id": 52, "name_sq": "Patate të skuqura", "name_mk": "Помфрит", "name_en": "French fries", "name_tr": "Patates kızartması", "desc_sq": "Krokante, me ketchup të shtëpisë.", "desc_mk": "Крцкави, со домашен кечап.", "desc_en": "Crispy, with house ketchup.", "desc_tr": "Çıtır, ev yapımı ketçap ile.", "size_sq": "S", "size_mk": "S", "size_en": "S", "size_tr": "S", "grp": 9, "category": "starter", "price": 110, "photo": "px-29150162", "is_special": false, "is_veg": true, "available": true}, {"id": 53, "name_sq": "Patate të skuqura", "name_mk": "Помфрит", "name_en": "French fries", "name_tr": "Patates kızartması", "desc_sq": "Krokante, me ketchup të shtëpisë.", "desc_mk": "Крцкави, со домашен кечап.", "desc_en": "Crispy, with house ketchup.", "desc_tr": "Çıtır, ev yapımı ketçap ile.", "size_sq": "L", "size_mk": "L", "size_en": "L", "size_tr": "L", "grp": 9, "category": "starter", "price": 170, "photo": "px-29150162", "is_special": false, "is_veg": true, "available": true}, {"id": 54, "name_sq": "Krahë pule", "name_mk": "Пилешки крилца", "name_en": "Chicken wings", "name_tr": "Tavuk kanat", "desc_sq": "Të marinuara dhe të pjekura në furrë.", "desc_mk": "Маринирани и печени во фурна.", "desc_en": "Marinated and oven roasted.", "desc_tr": "Marine edilmiş, fırında pişmiş.", "size_sq": "6 copë", "size_mk": "6 парч.", "size_en": "6 pcs", "size_tr": "6 adet", "grp": 10, "category": "starter", "price": 240, "photo": "px-9650084", "is_special": false, "is_veg": false, "available": true}, {"id": 55, "name_sq": "Krahë pule", "name_mk": "Пилешки крилца", "name_en": "Chicken wings", "name_tr": "Tavuk kanat", "desc_sq": "Të marinuara dhe të pjekura në furrë.", "desc_mk": "Маринирани и печени во фурна.", "desc_en": "Marinated and oven roasted.", "desc_tr": "Marine edilmiş, fırında pişmiş.", "size_sq": "12 copë", "size_mk": "12 парч.", "size_en": "12 pcs", "size_tr": "12 adet", "grp": 10, "category": "starter", "price": 420, "photo": "px-9650084", "is_special": false, "is_veg": false, "available": true}, {"id": 56, "name_sq": "Unaza qepe", "name_mk": "Прстени од кромид", "name_en": "Onion rings", "name_tr": "Soğan halkası", "desc_sq": "Krokante, me salcë mustarde.", "desc_mk": "Крцкави, со сос од сенф.", "desc_en": "Crispy, with mustard sauce.", "desc_tr": "Çıtır, hardal sosu ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 11, "category": "starter", "price": 160, "photo": "px-34528321", "is_special": false, "is_veg": true, "available": true}, {"id": 57, "name_sq": "Shkopinj mocarele", "name_mk": "Стапчиња од моцарела", "name_en": "Mozzarella sticks", "name_tr": "Mozzarella çubukları", "desc_sq": "Të skuqura, me ketchup.", "desc_mk": "Пржени, со кечап.", "desc_en": "Fried, with ketchup.", "desc_tr": "Kızarmış, ketçap ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 12, "category": "starter", "price": 210, "photo": "px-35017889", "is_special": false, "is_veg": true, "available": true}, {"id": 58, "name_sq": "Kallamarë të skuqur", "name_mk": "Пржени лигњи", "name_en": "Fried calamari", "name_tr": "Kalamar tava", "desc_sq": "Me limon, rukola dhe salcë të bardhë.", "desc_mk": "Со лимон, рукола и бел сос.", "desc_en": "With lemon, rocket and a white dip.", "desc_tr": "Limon, roka ve beyaz sos ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 13, "category": "starter", "price": 340, "photo": "px-35479354", "is_special": false, "is_veg": false, "available": true}, {"id": 59, "name_sq": "Naços me djathë", "name_mk": "Начос со сирење", "name_en": "Cheese nachos", "name_tr": "Peynirli nachos", "desc_sq": "Çedër i shkrirë, domate dhe jalapenjo.", "desc_mk": "Топено чедар сирење, домати и халапењо.", "desc_en": "Melted cheddar, tomato and jalapeños.", "desc_tr": "Erimiş çedar, domates ve jalapeno.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 14, "category": "starter", "price": 260, "photo": "px-35628195", "is_special": false, "is_veg": true, "available": true}, {"id": 60, "name_sq": "Supë domatesh", "name_mk": "Супа од домати", "name_en": "Tomato soup", "name_tr": "Domates çorbası", "desc_sq": "Domate të pjekura, borzilok dhe krem.", "desc_mk": "Печени домати, босилек и павлака.", "desc_en": "Roasted tomatoes, basil and cream.", "desc_tr": "Közlenmiş domates, fesleğen ve krema.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 15, "category": "soup", "price": 150, "photo": "px-539451", "is_special": false, "is_veg": true, "available": true}, {"id": 61, "name_sq": "Supë pule", "name_mk": "Пилешка супа", "name_en": "Chicken soup", "name_tr": "Tavuk çorbası", "desc_sq": "Pulë, makarona dhe perime, zier ngadalë.", "desc_mk": "Пилешко, тестенини и зеленчук, варена полека.", "desc_en": "Chicken, noodles and vegetables, slowly simmered.", "desc_tr": "Tavuk, şehriye ve sebze, ağır ateşte.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 16, "category": "soup", "price": 160, "photo": "px-10172749", "is_special": false, "is_veg": false, "available": true}, {"id": 62, "name_sq": "Krem supë me kërpudha", "name_mk": "Крем супа од печурки", "name_en": "Cream of mushroom soup", "name_tr": "Kremalı mantar çorbası", "desc_sq": "Kërpudha dhe krem, me bukë shtëpie.", "desc_mk": "Печурки и павлака, со домашен леб.", "desc_en": "Mushrooms and cream, with house bread.", "desc_tr": "Mantar ve krema, ev ekmeği ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 17, "category": "soup", "price": 170, "photo": "px-5419047", "is_special": false, "is_veg": true, "available": true}, {"id": 63, "name_sq": "Supë me thjerrëza", "name_mk": "Супа од леќа", "name_en": "Lentil soup", "name_tr": "Mercimek çorbası", "desc_sq": "Thjerrëza të kuqe, limon dhe krutona.", "desc_mk": "Црвена леќа, лимон и крутони.", "desc_en": "Red lentils, lemon and croutons.", "desc_tr": "Kırmızı mercimek, limon ve kruton.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 18, "category": "soup", "price": 150, "photo": "px-40135526", "is_special": false, "is_veg": true, "available": true}, {"id": 64, "name_sq": "Sallatë greke", "name_mk": "Грчка салата", "name_en": "Greek salad", "name_tr": "Yunan salatası", "desc_sq": "Djathë feta, ullinj, kastravec dhe domate.", "desc_mk": "Фета сирење, маслинки, краставица и домати.", "desc_en": "Feta, olives, cucumber and tomato.", "desc_tr": "Beyaz peynir, zeytin, salatalık ve domates.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 19, "category": "salad", "price": 230, "photo": "px-14774469", "is_special": false, "is_veg": true, "available": true}, {"id": 65, "name_sq": "Sallatë Cezar me pulë", "name_mk": "Цезар салата со пилешко", "name_en": "Chicken Caesar salad", "name_tr": "Tavuklu Sezar salata", "desc_sq": "Pulë në skarë, sallatë jeshile, parmixhan dhe krutona.", "desc_mk": "Пилешко на скара, зелена салата, пармезан и крутони.", "desc_en": "Grilled chicken, lettuce, parmesan and croutons.", "desc_tr": "Izgara tavuk, marul, parmesan ve kruton.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 20, "category": "salad", "price": 310, "photo": "px-5639372", "is_special": false, "is_veg": false, "available": true}, {"id": 66, "name_sq": "Kapreze", "name_mk": "Капрезе", "name_en": "Caprese", "name_tr": "Caprese", "desc_sq": "Mocarela, domate dhe borzilok i freskët.", "desc_mk": "Моцарела, домати и свеж босилек.", "desc_en": "Mozzarella, tomato and fresh basil.", "desc_tr": "Mozzarella, domates ve taze fesleğen.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 21, "category": "salad", "price": 260, "photo": "px-5639959", "is_special": false, "is_veg": true, "available": true}, {"id": 67, "name_sq": "Sallatë me ton", "name_mk": "Салата со туна", "name_en": "Tuna salad", "name_tr": "Ton balıklı salata", "desc_sq": "Ton, sallatë jeshile dhe speca të kuq.", "desc_mk": "Туна, зелена салата и црвени пиперки.", "desc_en": "Tuna, lettuce and red peppers.", "desc_tr": "Ton balığı, marul ve kırmızı biber.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 22, "category": "salad", "price": 290, "photo": "px-19572488", "is_special": false, "is_veg": false, "available": true}, {"id": 68, "name_sq": "Sallatë me karkaleca deti", "name_mk": "Салата со ракчиња", "name_en": "Shrimp salad", "name_tr": "Karidesli salata", "desc_sq": "Karkaleca, spinaq i freskët dhe domate.", "desc_mk": "Ракчиња, свеж спанаќ и домати.", "desc_en": "Shrimp, fresh spinach and tomato.", "desc_tr": "Karides, taze ıspanak ve domates.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 23, "category": "salad", "price": 380, "photo": "px-19904789", "is_special": false, "is_veg": false, "available": true}, {"id": 69, "name_sq": "Sallatë me qiqra", "name_mk": "Салата со наут", "name_en": "Chickpea salad", "name_tr": "Nohut salatası", "desc_sq": "Qiqra, patate e ëmbël, boronica të thata dhe fara.", "desc_mk": "Наут, сладок компир, суви брусници и семки.", "desc_en": "Chickpeas, sweet potato, dried cranberries and seeds.", "desc_tr": "Nohut, tatlı patates, kurutulmuş turna yemişi ve çekirdekler.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 24, "category": "salad", "price": 270, "photo": "px-6066051", "is_special": false, "is_veg": true, "available": true}, {"id": 70, "name_sq": "Pica Margarita", "name_mk": "Пица Маргарита", "name_en": "Pizza Margherita", "name_tr": "Pizza Margherita", "desc_sq": "Salcë domatesh, mocarela dhe borzilok.", "desc_mk": "Доматен сос, моцарела и босилек.", "desc_en": "Tomato sauce, mozzarella and basil.", "desc_tr": "Domates sosu, mozzarella ve fesleğen.", "size_sq": "24 cm", "size_mk": "24 cm", "size_en": "24 cm", "size_tr": "24 cm", "grp": 25, "category": "pizza", "price": 250, "photo": "px-35760008", "is_special": false, "is_veg": true, "available": true}, {"id": 71, "name_sq": "Pica Margarita", "name_mk": "Пица Маргарита", "name_en": "Pizza Margherita", "name_tr": "Pizza Margherita", "desc_sq": "Salcë domatesh, mocarela dhe borzilok.", "desc_mk": "Доматен сос, моцарела и босилек.", "desc_en": "Tomato sauce, mozzarella and basil.", "desc_tr": "Domates sosu, mozzarella ve fesleğen.", "size_sq": "32 cm", "size_mk": "32 cm", "size_en": "32 cm", "size_tr": "32 cm", "grp": 25, "category": "pizza", "price": 360, "photo": "px-35760008", "is_special": false, "is_veg": true, "available": true}, {"id": 72, "name_sq": "Pica Margarita", "name_mk": "Пица Маргарита", "name_en": "Pizza Margherita", "name_tr": "Pizza Margherita", "desc_sq": "Salcë domatesh, mocarela dhe borzilok.", "desc_mk": "Доматен сос, моцарела и босилек.", "desc_en": "Tomato sauce, mozzarella and basil.", "desc_tr": "Domates sosu, mozzarella ve fesleğen.", "size_sq": "42 cm", "size_mk": "42 cm", "size_en": "42 cm", "size_tr": "42 cm", "grp": 25, "category": "pizza", "price": 590, "photo": "px-35760008", "is_special": false, "is_veg": true, "available": true}, {"id": 73, "name_sq": "Pica Peperoni", "name_mk": "Пица Пеперони", "name_en": "Pizza Pepperoni", "name_tr": "Pepperoni pizza", "desc_sq": "Peperoni viçi, mocarela dhe speca djegës jalapenjo.", "desc_mk": "Говедски пеперони, моцарела и лути халапењо пиперки.", "desc_en": "Beef pepperoni, mozzarella and hot jalapeños.", "desc_tr": "Dana pepperoni, mozzarella ve acı jalapeno.", "size_sq": "24 cm", "size_mk": "24 cm", "size_en": "24 cm", "size_tr": "24 cm", "grp": 26, "category": "pizza", "price": 290, "photo": "px-6488931", "is_special": true, "is_veg": false, "available": true}, {"id": 74, "name_sq": "Pica Peperoni", "name_mk": "Пица Пеперони", "name_en": "Pizza Pepperoni", "name_tr": "Pepperoni pizza", "desc_sq": "Peperoni viçi, mocarela dhe speca djegës jalapenjo.", "desc_mk": "Говедски пеперони, моцарела и лути халапењо пиперки.", "desc_en": "Beef pepperoni, mozzarella and hot jalapeños.", "desc_tr": "Dana pepperoni, mozzarella ve acı jalapeno.", "size_sq": "32 cm", "size_mk": "32 cm", "size_en": "32 cm", "size_tr": "32 cm", "grp": 26, "category": "pizza", "price": 420, "photo": "px-6488931", "is_special": true, "is_veg": false, "available": true}, {"id": 75, "name_sq": "Pica Peperoni", "name_mk": "Пица Пеперони", "name_en": "Pizza Pepperoni", "name_tr": "Pepperoni pizza", "desc_sq": "Peperoni viçi, mocarela dhe speca djegës jalapenjo.", "desc_mk": "Говедски пеперони, моцарела и лути халапењо пиперки.", "desc_en": "Beef pepperoni, mozzarella and hot jalapeños.", "desc_tr": "Dana pepperoni, mozzarella ve acı jalapeno.", "size_sq": "42 cm", "size_mk": "42 cm", "size_en": "42 cm", "size_tr": "42 cm", "grp": 26, "category": "pizza", "price": 680, "photo": "px-6488931", "is_special": true, "is_veg": false, "available": true}, {"id": 76, "name_sq": "Pica me katër djathëra", "name_mk": "Пица четири сирења", "name_en": "Four cheese pizza", "name_tr": "Dört peynirli pizza", "desc_sq": "Mocarela, gorgonzola, parmixhan dhe djathë i tymosur.", "desc_mk": "Моцарела, горгонзола, пармезан и чадено сирење.", "desc_en": "Mozzarella, gorgonzola, parmesan and smoked cheese.", "desc_tr": "Mozzarella, gorgonzola, parmesan ve füme peynir.", "size_sq": "24 cm", "size_mk": "24 cm", "size_en": "24 cm", "size_tr": "24 cm", "grp": 27, "category": "pizza", "price": 300, "photo": "px-33592983", "is_special": false, "is_veg": false, "available": true}, {"id": 77, "name_sq": "Pica me katër djathëra", "name_mk": "Пица четири сирења", "name_en": "Four cheese pizza", "name_tr": "Dört peynirli pizza", "desc_sq": "Mocarela, gorgonzola, parmixhan dhe djathë i tymosur.", "desc_mk": "Моцарела, горгонзола, пармезан и чадено сирење.", "desc_en": "Mozzarella, gorgonzola, parmesan and smoked cheese.", "desc_tr": "Mozzarella, gorgonzola, parmesan ve füme peynir.", "size_sq": "32 cm", "size_mk": "32 cm", "size_en": "32 cm", "size_tr": "32 cm", "grp": 27, "category": "pizza", "price": 430, "photo": "px-33592983", "is_special": false, "is_veg": false, "available": true}, {"id": 78, "name_sq": "Pica me katër djathëra", "name_mk": "Пица четири сирења", "name_en": "Four cheese pizza", "name_tr": "Dört peynirli pizza", "desc_sq": "Mocarela, gorgonzola, parmixhan dhe djathë i tymosur.", "desc_mk": "Моцарела, горгонзола, пармезан и чадено сирење.", "desc_en": "Mozzarella, gorgonzola, parmesan and smoked cheese.", "desc_tr": "Mozzarella, gorgonzola, parmesan ve füme peynir.", "size_sq": "42 cm", "size_mk": "42 cm", "size_en": "42 cm", "size_tr": "42 cm", "grp": 27, "category": "pizza", "price": 690, "photo": "px-33592983", "is_special": false, "is_veg": false, "available": true}, {"id": 79, "name_sq": "Pica me perime", "name_mk": "Вегетаријанска пица", "name_en": "Vegetable pizza", "name_tr": "Sebzeli pizza", "desc_sq": "Kërpudha, speca, ullinj dhe mocarela.", "desc_mk": "Печурки, пиперки, маслинки и моцарела.", "desc_en": "Mushrooms, peppers, olives and mozzarella.", "desc_tr": "Mantar, biber, zeytin ve mozzarella.", "size_sq": "24 cm", "size_mk": "24 cm", "size_en": "24 cm", "size_tr": "24 cm", "grp": 28, "category": "pizza", "price": 280, "photo": "px-33593000", "is_special": false, "is_veg": true, "available": true}, {"id": 80, "name_sq": "Pica me perime", "name_mk": "Вегетаријанска пица", "name_en": "Vegetable pizza", "name_tr": "Sebzeli pizza", "desc_sq": "Kërpudha, speca, ullinj dhe mocarela.", "desc_mk": "Печурки, пиперки, маслинки и моцарела.", "desc_en": "Mushrooms, peppers, olives and mozzarella.", "desc_tr": "Mantar, biber, zeytin ve mozzarella.", "size_sq": "32 cm", "size_mk": "32 cm", "size_en": "32 cm", "size_tr": "32 cm", "grp": 28, "category": "pizza", "price": 400, "photo": "px-33593000", "is_special": false, "is_veg": true, "available": true}, {"id": 81, "name_sq": "Pica me perime", "name_mk": "Вегетаријанска пица", "name_en": "Vegetable pizza", "name_tr": "Sebzeli pizza", "desc_sq": "Kërpudha, speca, ullinj dhe mocarela.", "desc_mk": "Печурки, пиперки, маслинки и моцарела.", "desc_en": "Mushrooms, peppers, olives and mozzarella.", "desc_tr": "Mantar, biber, zeytin ve mozzarella.", "size_sq": "42 cm", "size_mk": "42 cm", "size_en": "42 cm", "size_tr": "42 cm", "grp": 28, "category": "pizza", "price": 650, "photo": "px-33593000", "is_special": false, "is_veg": true, "available": true}, {"id": 82, "name_sq": "Pica me proshutë dhe rukola", "name_mk": "Пица со пршута и рукола", "name_en": "Prosciutto and rocket pizza", "name_tr": "Roka ve dana jambonlu pizza", "desc_sq": "Proshutë viçi, rukola dhe parmixhan.", "desc_mk": "Говедска пршута, рукола и пармезан.", "desc_en": "Beef prosciutto, rocket and parmesan.", "desc_tr": "Dana jambon, roka ve parmesan.", "size_sq": "24 cm", "size_mk": "24 cm", "size_en": "24 cm", "size_tr": "24 cm", "grp": 29, "category": "pizza", "price": 320, "photo": "px-5531424", "is_special": false, "is_veg": false, "available": true}, {"id": 83, "name_sq": "Pica me proshutë dhe rukola", "name_mk": "Пица со пршута и рукола", "name_en": "Prosciutto and rocket pizza", "name_tr": "Roka ve dana jambonlu pizza", "desc_sq": "Proshutë viçi, rukola dhe parmixhan.", "desc_mk": "Говедска пршута, рукола и пармезан.", "desc_en": "Beef prosciutto, rocket and parmesan.", "desc_tr": "Dana jambon, roka ve parmesan.", "size_sq": "32 cm", "size_mk": "32 cm", "size_en": "32 cm", "size_tr": "32 cm", "grp": 29, "category": "pizza", "price": 460, "photo": "px-5531424", "is_special": false, "is_veg": false, "available": true}, {"id": 84, "name_sq": "Pica me proshutë dhe rukola", "name_mk": "Пица со пршута и рукола", "name_en": "Prosciutto and rocket pizza", "name_tr": "Roka ve dana jambonlu pizza", "desc_sq": "Proshutë viçi, rukola dhe parmixhan.", "desc_mk": "Говедска пршута, рукола и пармезан.", "desc_en": "Beef prosciutto, rocket and parmesan.", "desc_tr": "Dana jambon, roka ve parmesan.", "size_sq": "42 cm", "size_mk": "42 cm", "size_en": "42 cm", "size_tr": "42 cm", "grp": 29, "category": "pizza", "price": 740, "photo": "px-5531424", "is_special": false, "is_veg": false, "available": true}, {"id": 85, "name_sq": "Pica me kërpudha", "name_mk": "Пица со печурки", "name_en": "Mushroom pizza", "name_tr": "Mantarlı pizza", "desc_sq": "Kërpudha, mocarela dhe krem.", "desc_mk": "Печурки, моцарела и павлака.", "desc_en": "Mushrooms, mozzarella and cream.", "desc_tr": "Mantar, mozzarella ve krema.", "size_sq": "24 cm", "size_mk": "24 cm", "size_en": "24 cm", "size_tr": "24 cm", "grp": 30, "category": "pizza", "price": 270, "photo": "px-11432059", "is_special": false, "is_veg": true, "available": true}, {"id": 86, "name_sq": "Pica me kërpudha", "name_mk": "Пица со печурки", "name_en": "Mushroom pizza", "name_tr": "Mantarlı pizza", "desc_sq": "Kërpudha, mocarela dhe krem.", "desc_mk": "Печурки, моцарела и павлака.", "desc_en": "Mushrooms, mozzarella and cream.", "desc_tr": "Mantar, mozzarella ve krema.", "size_sq": "32 cm", "size_mk": "32 cm", "size_en": "32 cm", "size_tr": "32 cm", "grp": 30, "category": "pizza", "price": 390, "photo": "px-11432059", "is_special": false, "is_veg": true, "available": true}, {"id": 87, "name_sq": "Pica me kërpudha", "name_mk": "Пица со печурки", "name_en": "Mushroom pizza", "name_tr": "Mantarlı pizza", "desc_sq": "Kërpudha, mocarela dhe krem.", "desc_mk": "Печурки, моцарела и павлака.", "desc_en": "Mushrooms, mozzarella and cream.", "desc_tr": "Mantar, mozzarella ve krema.", "size_sq": "42 cm", "size_mk": "42 cm", "size_en": "42 cm", "size_tr": "42 cm", "grp": 30, "category": "pizza", "price": 630, "photo": "px-11432059", "is_special": false, "is_veg": true, "available": true}, {"id": 88, "name_sq": "Pica me karkaleca deti", "name_mk": "Пица со ракчиња", "name_en": "Shrimp pizza", "name_tr": "Karidesli pizza", "desc_sq": "Karkaleca të pjekura dhe shumë djathë.", "desc_mk": "Печени ракчиња и многу сирење.", "desc_en": "Roasted shrimp and plenty of cheese.", "desc_tr": "Fırınlanmış karides ve bol peynir.", "size_sq": "24 cm", "size_mk": "24 cm", "size_en": "24 cm", "size_tr": "24 cm", "grp": 31, "category": "pizza", "price": 360, "photo": "px-12314829", "is_special": false, "is_veg": false, "available": true}, {"id": 89, "name_sq": "Pica me karkaleca deti", "name_mk": "Пица со ракчиња", "name_en": "Shrimp pizza", "name_tr": "Karidesli pizza", "desc_sq": "Karkaleca të pjekura dhe shumë djathë.", "desc_mk": "Печени ракчиња и многу сирење.", "desc_en": "Roasted shrimp and plenty of cheese.", "desc_tr": "Fırınlanmış karides ve bol peynir.", "size_sq": "32 cm", "size_mk": "32 cm", "size_en": "32 cm", "size_tr": "32 cm", "grp": 31, "category": "pizza", "price": 520, "photo": "px-12314829", "is_special": false, "is_veg": false, "available": true}, {"id": 90, "name_sq": "Pica me karkaleca deti", "name_mk": "Пица со ракчиња", "name_en": "Shrimp pizza", "name_tr": "Karidesli pizza", "desc_sq": "Karkaleca të pjekura dhe shumë djathë.", "desc_mk": "Печени ракчиња и многу сирење.", "desc_en": "Roasted shrimp and plenty of cheese.", "desc_tr": "Fırınlanmış karides ve bol peynir.", "size_sq": "42 cm", "size_mk": "42 cm", "size_en": "42 cm", "size_tr": "42 cm", "grp": 31, "category": "pizza", "price": 820, "photo": "px-12314829", "is_special": false, "is_veg": false, "available": true}, {"id": 91, "name_sq": "Pica me pulë", "name_mk": "Пица со пилешко", "name_en": "Chicken pizza", "name_tr": "Tavuklu pizza", "desc_sq": "Pulë e grirë, krem djathi dhe rigon.", "desc_mk": "Кинето пилешко, крем сирење и оригано.", "desc_en": "Shredded chicken, cream cheese and oregano.", "desc_tr": "Didiklenmiş tavuk, krem peynir ve kekik.", "size_sq": "24 cm", "size_mk": "24 cm", "size_en": "24 cm", "size_tr": "24 cm", "grp": 32, "category": "pizza", "price": 300, "photo": "px-11176613", "is_special": false, "is_veg": false, "available": true}, {"id": 92, "name_sq": "Pica me pulë", "name_mk": "Пица со пилешко", "name_en": "Chicken pizza", "name_tr": "Tavuklu pizza", "desc_sq": "Pulë e grirë, krem djathi dhe rigon.", "desc_mk": "Кинето пилешко, крем сирење и оригано.", "desc_en": "Shredded chicken, cream cheese and oregano.", "desc_tr": "Didiklenmiş tavuk, krem peynir ve kekik.", "size_sq": "32 cm", "size_mk": "32 cm", "size_en": "32 cm", "size_tr": "32 cm", "grp": 32, "category": "pizza", "price": 430, "photo": "px-11176613", "is_special": false, "is_veg": false, "available": true}, {"id": 93, "name_sq": "Pica me pulë", "name_mk": "Пица со пилешко", "name_en": "Chicken pizza", "name_tr": "Tavuklu pizza", "desc_sq": "Pulë e grirë, krem djathi dhe rigon.", "desc_mk": "Кинето пилешко, крем сирење и оригано.", "desc_en": "Shredded chicken, cream cheese and oregano.", "desc_tr": "Didiklenmiş tavuk, krem peynir ve kekik.", "size_sq": "42 cm", "size_mk": "42 cm", "size_en": "42 cm", "size_tr": "42 cm", "grp": 32, "category": "pizza", "price": 690, "photo": "px-11176613", "is_special": false, "is_veg": false, "available": true}, {"id": 94, "name_sq": "Karbonara", "name_mk": "Карбонара", "name_en": "Carbonara", "name_tr": "Carbonara", "desc_sq": "Vezë, parmixhan, piper i zi dhe proshutë viçi.", "desc_mk": "Јајце, пармезан, црн пипер и говедска пршута.", "desc_en": "Egg, parmesan, black pepper and beef prosciutto.", "desc_tr": "Yumurta, parmesan, karabiber ve dana jambon.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 33, "category": "pasta", "price": 340, "photo": "px-31779533", "is_special": false, "is_veg": false, "available": true}, {"id": 95, "name_sq": "Spageti bolonjeze", "name_mk": "Шпагети болоњезе", "name_en": "Spaghetti Bolognese", "name_tr": "Bolonez spagetti", "desc_sq": "Ragu viçi i zier ngadalë, me parmixhan.", "desc_mk": "Говедско рагу варено полека, со пармезан.", "desc_en": "Slow-cooked beef ragù with parmesan.", "desc_tr": "Ağır ateşte pişmiş dana ragu, parmesan ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 34, "category": "pasta", "price": 330, "photo": "px-4349774", "is_special": false, "is_veg": false, "available": true}, {"id": 96, "name_sq": "Pene arabiata", "name_mk": "Пене арабијата", "name_en": "Penne arrabbiata", "name_tr": "Penne arrabbiata", "desc_sq": "Domate, hudhër dhe pak djegës.", "desc_mk": "Домати, лук и малку лутина.", "desc_en": "Tomato, garlic and a little chilli.", "desc_tr": "Domates, sarımsak ve biraz acı.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 35, "category": "pasta", "price": 290, "photo": "px-11161427", "is_special": false, "is_veg": true, "available": true}, {"id": 97, "name_sq": "Lazanja", "name_mk": "Лазањи", "name_en": "Lasagna", "name_tr": "Lazanya", "desc_sq": "Shtresa makaronash, ragu viçi dhe beshamel.", "desc_mk": "Слоеви тестенина, говедско рагу и бешамел.", "desc_en": "Layers of pasta, beef ragù and béchamel.", "desc_tr": "Kat kat makarna, dana ragu ve beşamel.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 36, "category": "pasta", "price": 360, "photo": "px-31119071", "is_special": false, "is_veg": false, "available": true}, {"id": 98, "name_sq": "Fuzili me pesto", "name_mk": "Фузили со песто", "name_en": "Fusilli with pesto", "name_tr": "Pesto soslu fusilli", "desc_sq": "Pesto borziloku dhe parmixhan.", "desc_mk": "Песто од босилек и пармезан.", "desc_en": "Basil pesto and parmesan.", "desc_tr": "Fesleğenli pesto ve parmesan.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 37, "category": "pasta", "price": 310, "photo": "px-38773986", "is_special": false, "is_veg": false, "available": true}, {"id": 99, "name_sq": "Spageti me karkaleca deti", "name_mk": "Шпагети со ракчиња", "name_en": "Shrimp spaghetti", "name_tr": "Karidesli spagetti", "desc_sq": "Karkaleca, hudhër dhe majdanoz.", "desc_mk": "Ракчиња, лук и магдонос.", "desc_en": "Shrimp, garlic and parsley.", "desc_tr": "Karides, sarımsak ve maydanoz.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 38, "category": "pasta", "price": 420, "photo": "px-5041500", "is_special": true, "is_veg": false, "available": true}, {"id": 100, "name_sq": "Njoki me parmixhan", "name_mk": "Њоки со пармезан", "name_en": "Gnocchi with parmesan", "name_tr": "Parmesanlı gnocchi", "desc_sq": "Njoki patatesh, gjalpë dhe parmixhan.", "desc_mk": "Њоки од компир, путер и пармезан.", "desc_en": "Potato gnocchi, butter and parmesan.", "desc_tr": "Patates gnocchi, tereyağı ve parmesan.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 39, "category": "pasta", "price": 320, "photo": "px-6659628", "is_special": false, "is_veg": false, "available": true}, {"id": 101, "name_sq": "Ravioli me djathë", "name_mk": "Равиоли со сирење", "name_en": "Cheese ravioli", "name_tr": "Peynirli ravioli", "desc_sq": "Me salcë domatesh dhe majdanoz.", "desc_mk": "Со доматен сос и магдонос.", "desc_en": "With tomato sauce and parsley.", "desc_tr": "Domates sosu ve maydanoz ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 40, "category": "pasta", "price": 340, "photo": "px-34565210", "is_special": false, "is_veg": true, "available": true}, {"id": 102, "name_sq": "Burger klasik", "name_mk": "Класик бургер", "name_en": "Classic burger", "name_tr": "Klasik burger", "desc_sq": "Mish viçi 180 g, çedër, sallatë, domate dhe qepë.", "desc_mk": "Говедско 180 г, чедар, салата, домат и кромид.", "desc_en": "180 g beef, cheddar, lettuce, tomato and onion.", "desc_tr": "180 g dana eti, çedar, marul, domates ve soğan.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 41, "category": "burger", "price": 320, "photo": "px-19247575", "is_special": true, "is_veg": false, "available": true}, {"id": 103, "name_sq": "Burger dopio", "name_mk": "Дупли бургер", "name_en": "Double burger", "name_tr": "Duble burger", "desc_sq": "Dy mishra viçi 180 g, çedër i dyfishtë, proshutë viçi krokante dhe salcë.", "desc_mk": "Две говедски плескавици 180 г, дупло чедар, крцкава говедска сланина и сос.", "desc_en": "Two 180 g beef patties, double cheddar, crispy beef bacon and sauce.", "desc_tr": "İki adet 180 g dana köfte, çift çedar, çıtır dana bacon ve sos.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 42, "category": "burger", "price": 430, "photo": "px-15010309", "is_special": false, "is_veg": false, "available": true}, {"id": 104, "name_sq": "Burger krokant pule", "name_mk": "Крцкав пилешки бургер", "name_en": "Crispy chicken burger", "name_tr": "Çıtır tavuk burger", "desc_sq": "Pulë krokante, sallatë dhe majonezë.", "desc_mk": "Крцкаво пилешко, салата и мајонез.", "desc_en": "Crispy chicken, lettuce and mayo.", "desc_tr": "Çıtır tavuk, marul ve mayonez.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 43, "category": "burger", "price": 310, "photo": "px-5474836", "is_special": false, "is_veg": false, "available": true}, {"id": 105, "name_sq": "Burger me peshk", "name_mk": "Бургер со риба", "name_en": "Fish burger", "name_tr": "Balık burger", "desc_sq": "Peshk krokant, salcë tartar dhe patate.", "desc_mk": "Крцкава риба, тартар сос и помфрит.", "desc_en": "Crispy fish, tartar sauce and fries.", "desc_tr": "Çıtır balık, tartar sos ve patates.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 44, "category": "burger", "price": 340, "photo": "px-39042551", "is_special": false, "is_veg": false, "available": true}, {"id": 106, "name_sq": "Burger vegjetarian", "name_mk": "Вегетаријански бургер", "name_en": "Veggie burger", "name_tr": "Vejetaryen burger", "desc_sq": "Qofte panxhari, sallatë, domate dhe qepë e kuqe.", "desc_mk": "Плескавица од цвекло, салата, домат и црвен кромид.", "desc_en": "Beetroot patty, lettuce, tomato and red onion.", "desc_tr": "Pancar köftesi, marul, domates ve kırmızı soğan.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 45, "category": "burger", "price": 290, "photo": "px-3607284", "is_special": false, "is_veg": true, "available": true}, {"id": 107, "name_sq": "Burger me kërpudha", "name_mk": "Бургер со печурки", "name_en": "Mushroom burger", "name_tr": "Mantarlı burger", "desc_sq": "Dy mishra viçi, kërpudha, çedër dhe salcë.", "desc_mk": "Две говедски плескавици, печурки, чедар и сос.", "desc_en": "Two beef patties, mushrooms, cheddar and sauce.", "desc_tr": "İki dana köfte, mantar, çedar ve sos.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 46, "category": "burger", "price": 410, "photo": "px-5474630", "is_special": false, "is_veg": false, "available": true}, {"id": 108, "name_sq": "Biftek me patate", "name_mk": "Стек со помфрит", "name_en": "Steak and fries", "name_tr": "Biftek ve patates", "desc_sq": "Biftek viçi në skarë, me patate dhe ketchup.", "desc_mk": "Говедски стек на скара, со помфрит и кечап.", "desc_en": "Grilled beef steak with fries and ketchup.", "desc_tr": "Izgara dana biftek, patates ve ketçap ile.", "size_sq": "250 g", "size_mk": "250 g", "size_en": "250 g", "size_tr": "250 g", "grp": 47, "category": "main", "price": 790, "photo": "px-14542161", "is_special": true, "is_veg": false, "available": true}, {"id": 109, "name_sq": "Biftek me patate", "name_mk": "Стек со помфрит", "name_en": "Steak and fries", "name_tr": "Biftek ve patates", "desc_sq": "Biftek viçi në skarë, me patate dhe ketchup.", "desc_mk": "Говедски стек на скара, со помфрит и кечап.", "desc_en": "Grilled beef steak with fries and ketchup.", "desc_tr": "Izgara dana biftek, patates ve ketçap ile.", "size_sq": "350 g", "size_mk": "350 g", "size_en": "350 g", "size_tr": "350 g", "grp": 47, "category": "main", "price": 1050, "photo": "px-14542161", "is_special": true, "is_veg": false, "available": true}, {"id": 110, "name_sq": "Pjatë e përzier skare", "name_mk": "Мешано месо на скара", "name_en": "Mixed grill", "name_tr": "Karışık ızgara", "desc_sq": "Mish viçi, qebap dhe perime të pjekura.", "desc_mk": "Говедско, кебап и печен зеленчук.", "desc_en": "Beef cuts, kebab and grilled vegetables.", "desc_tr": "Dana eti, kebap ve közlenmiş sebzeler.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 48, "category": "main", "price": 620, "photo": "px-36734922", "is_special": false, "is_veg": false, "available": true}, {"id": 111, "name_sq": "Brinjë BBQ", "name_mk": "BBQ ребра", "name_en": "BBQ ribs", "name_tr": "BBQ kaburga", "desc_sq": "Brinjë viçi të pjekura ngadalë, me salcë BBQ.", "desc_mk": "Говедски ребра печени полека, со BBQ сос.", "desc_en": "Slow-roasted beef ribs with BBQ sauce.", "desc_tr": "Ağır ateşte pişmiş dana kaburga, BBQ sos ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 49, "category": "main", "price": 690, "photo": "px-28996259", "is_special": false, "is_veg": false, "available": true}, {"id": 112, "name_sq": "Fileto pule në skarë", "name_mk": "Пилешко филе на скара", "name_en": "Grilled chicken", "name_tr": "Izgara tavuk fileto", "desc_sq": "Me oriz, sallatë dhe patate.", "desc_mk": "Со ориз, салата и компири.", "desc_en": "With rice, salad and potatoes.", "desc_tr": "Pilav, salata ve patates ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 50, "category": "main", "price": 420, "photo": "px-34487536", "is_special": false, "is_veg": false, "available": true}, {"id": 113, "name_sq": "Salmon në skarë", "name_mk": "Лосос на скара", "name_en": "Grilled salmon", "name_tr": "Izgara somon", "desc_sq": "Fileto salmoni mbi spinaq të freskët.", "desc_mk": "Филе лосос врз свеж спанаќ.", "desc_en": "Salmon fillet on fresh spinach.", "desc_tr": "Taze ıspanak üzerinde somon fileto.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 51, "category": "main", "price": 720, "photo": "px-4663250", "is_special": false, "is_veg": false, "available": true}, {"id": 114, "name_sq": "Kotëleta qengji", "name_mk": "Јагнешки котлети", "name_en": "Lamb chops", "name_tr": "Kuzu pirzola", "desc_sq": "Me sallatë, qepë dhe salcë djegëse.", "desc_mk": "Со салата, кромид и лут сос.", "desc_en": "With salad, onion and hot sauce.", "desc_tr": "Salata, soğan ve acı sos ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 52, "category": "main", "price": 890, "photo": "px-21558631", "is_special": false, "is_veg": false, "available": true}, {"id": 115, "name_sq": "Qofte në salcë", "name_mk": "Ќофтиња во сос", "name_en": "Meatballs in sauce", "name_tr": "Soslu köfte", "desc_sq": "Qofte viçi në salcë të trashë, me qepë të njoma.", "desc_mk": "Говедски ќофтиња во густ сос, со млад кромид.", "desc_en": "Beef meatballs in a rich sauce, with spring onion.", "desc_tr": "Yoğun soslu dana köfte, taze soğan ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 53, "category": "main", "price": 450, "photo": "px-37485647", "is_special": false, "is_veg": false, "available": true}, {"id": 116, "name_sq": "Shish pule", "name_mk": "Пилешки ражничи", "name_en": "Chicken skewers", "name_tr": "Tavuk şiş", "desc_sq": "Pulë e marinuar me erëza dhe limon të gjelbër.", "desc_mk": "Пилешко маринирано со зачини и лимета.", "desc_en": "Chicken marinated with spices and lime.", "desc_tr": "Baharat ve misket limonu ile marine edilmiş tavuk.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 54, "category": "main", "price": 430, "photo": "px-5643427", "is_special": false, "is_veg": false, "available": true}, {"id": 117, "name_sq": "Karkaleca në skarë", "name_mk": "Ракчиња на скара", "name_en": "Grilled prawns", "name_tr": "Izgara karides", "desc_sq": "Karkaleca të plotë, të pjekur mbi zjarr.", "desc_mk": "Цели ракчиња, печени на жар.", "desc_en": "Whole prawns, grilled over fire.", "desc_tr": "Bütün karides, ateşte pişmiş.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 55, "category": "main", "price": 850, "photo": "px-8250276", "is_special": false, "is_veg": false, "available": true}, {"id": 118, "name_sq": "Peshk i plotë në skarë", "name_mk": "Цела риба на скара", "name_en": "Whole grilled fish", "name_tr": "Izgara bütün balık", "desc_sq": "Me trumzë të freskët.", "desc_mk": "Со свежа мајчина душица.", "desc_en": "With fresh thyme.", "desc_tr": "Taze kekik ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 56, "category": "main", "price": 680, "photo": "px-36378586", "is_special": false, "is_veg": false, "available": true}, {"id": 119, "name_sq": "Tiramisu", "name_mk": "Тирамису", "name_en": "Tiramisu", "name_tr": "Tiramisu", "desc_sq": "Maskarpone, kafe dhe kakao.", "desc_mk": "Маскарпоне, кафе и какао.", "desc_en": "Mascarpone, coffee and cocoa.", "desc_tr": "Mascarpone, kahve ve kakao.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 57, "category": "dessert", "price": 190, "photo": "px-37934621", "is_special": false, "is_veg": true, "available": true}, {"id": 120, "name_sq": "Çizkejk me luleshtrydhe", "name_mk": "Чизкејк со јагоди", "name_en": "Strawberry cheesecake", "name_tr": "Çilekli cheesecake", "desc_sq": "Krem djathi dhe luleshtrydhe të freskëta.", "desc_mk": "Крем сирење и свежи јагоди.", "desc_en": "Cream cheese and fresh strawberries.", "desc_tr": "Krem peynir ve taze çilek.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 58, "category": "dessert", "price": 210, "photo": "px-37229112", "is_special": false, "is_veg": true, "available": true}, {"id": 121, "name_sq": "Sufle çokollate", "name_mk": "Чоколадно суфле", "name_en": "Chocolate lava cake", "name_tr": "Çikolatalı sufle", "desc_sq": "I ngrohtë, me zemër të shkrirë dhe akullore vanilje.", "desc_mk": "Топло, со течно срце и сладолед од ванила.", "desc_en": "Warm, with a molten heart and vanilla ice cream.", "desc_tr": "Sıcak, akışkan çikolata ve vanilyalı dondurma ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 59, "category": "dessert", "price": 230, "photo": "px-33674412", "is_special": true, "is_veg": true, "available": true}, {"id": 122, "name_sq": "Bakllavë me fëstëkë", "name_mk": "Баклава со ф'стаци", "name_en": "Pistachio baklava", "name_tr": "Fıstıklı baklava", "desc_sq": "Petë të holla, fëstëkë dhe sherbet.", "desc_mk": "Тенки кори, ф'стаци и шербет.", "desc_en": "Thin layers, pistachio and syrup.", "desc_tr": "İnce yufka, fıstık ve şerbet.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 60, "category": "dessert", "price": 170, "photo": "px-5323489", "is_special": false, "is_veg": true, "available": true}, {"id": 123, "name_sq": "Akullore", "name_mk": "Сладолед", "name_en": "Ice cream", "name_tr": "Dondurma", "desc_sq": "Çokollatë dhe vanilje.", "desc_mk": "Чоколадо и ванила.", "desc_en": "Chocolate and vanilla.", "desc_tr": "Çikolata ve vanilya.", "size_sq": "2 topa", "size_mk": "2 топки", "size_en": "2 scoops", "size_tr": "2 top", "grp": 61, "category": "dessert", "price": 130, "photo": "px-38371324", "is_special": false, "is_veg": true, "available": true}, {"id": 124, "name_sq": "Akullore", "name_mk": "Сладолед", "name_en": "Ice cream", "name_tr": "Dondurma", "desc_sq": "Çokollatë dhe vanilje.", "desc_mk": "Чоколадо и ванила.", "desc_en": "Chocolate and vanilla.", "desc_tr": "Çikolata ve vanilya.", "size_sq": "3 topa", "size_mk": "3 топки", "size_en": "3 scoops", "size_tr": "3 top", "grp": 61, "category": "dessert", "price": 180, "photo": "px-38371324", "is_special": false, "is_veg": true, "available": true}, {"id": 125, "name_sq": "Krem brule", "name_mk": "Крем бруле", "name_en": "Crème brûlée", "name_tr": "Krem brüle", "desc_sq": "Krem vanilje, sheqer i karamelizuar dhe fruta mali.", "desc_mk": "Крем од ванила, карамелизиран шеќер и шумско овошје.", "desc_en": "Vanilla custard, caramelised sugar and berries.", "desc_tr": "Vanilyalı krema, karamelize şeker ve orman meyveleri.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 62, "category": "dessert", "price": 200, "photo": "px-39440905", "is_special": false, "is_veg": true, "available": true}, {"id": 126, "name_sq": "Pana kota", "name_mk": "Пана кота", "name_en": "Panna cotta", "name_tr": "Panna cotta", "desc_sq": "Me salcë frutash mali dhe luleshtrydhe.", "desc_mk": "Со сос од шумско овошје и јагоди.", "desc_en": "With berry sauce and strawberries.", "desc_tr": "Orman meyveli sos ve çilek ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 63, "category": "dessert", "price": 190, "photo": "px-3301907", "is_special": false, "is_veg": false, "available": true}, {"id": 127, "name_sq": "Brauni", "name_mk": "Брауни", "name_en": "Brownie", "name_tr": "Brownie", "desc_sq": "Çokollatë e zezë, i butë përbrenda.", "desc_mk": "Црно чоколадо, меко внатре.", "desc_en": "Dark chocolate, soft inside.", "desc_tr": "Bitter çikolata, içi yumuşacık.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 64, "category": "dessert", "price": 150, "photo": "px-4597835", "is_special": false, "is_veg": true, "available": true}, {"id": 128, "name_sq": "Vafla me fruta", "name_mk": "Вафли со овошје", "name_en": "Waffles with fruit", "name_tr": "Meyveli waffle", "desc_sq": "Me luleshtrydhe dhe rrush.", "desc_mk": "Со јагоди и грозје.", "desc_en": "With strawberries and grapes.", "desc_tr": "Çilek ve üzüm ile.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 65, "category": "dessert", "price": 190, "photo": "px-33566710", "is_special": false, "is_veg": true, "available": true}, {"id": 129, "name_sq": "Pite me mollë", "name_mk": "Пита со јаболка", "name_en": "Apple pie", "name_tr": "Elmalı turta", "desc_sq": "Mollë, kanellë dhe brumë krokant.", "desc_mk": "Јаболка, цимет и крцкаво тесто.", "desc_en": "Apples, cinnamon and a crisp crust.", "desc_tr": "Elma, tarçın ve çıtır hamur.", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 66, "category": "dessert", "price": 170, "photo": "px-14892628", "is_special": false, "is_veg": true, "available": true}, {"id": 130, "name_sq": "Espreso", "name_mk": "Еспресо", "name_en": "Espresso", "name_tr": "Espresso", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 67, "category": "coffee", "price": 70, "photo": "px-12039010", "is_special": false, "is_veg": true, "available": true}, {"id": 131, "name_sq": "Makiato", "name_mk": "Макијато", "name_en": "Macchiato", "name_tr": "Macchiato", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "S", "size_mk": "S", "size_en": "S", "size_tr": "S", "grp": 68, "category": "coffee", "price": 80, "photo": "px-36071494", "is_special": false, "is_veg": true, "available": true}, {"id": 132, "name_sq": "Makiato", "name_mk": "Макијато", "name_en": "Macchiato", "name_tr": "Macchiato", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "L", "size_mk": "L", "size_en": "L", "size_tr": "L", "grp": 68, "category": "coffee", "price": 100, "photo": "px-36071494", "is_special": false, "is_veg": true, "available": true}, {"id": 133, "name_sq": "Kapuçino", "name_mk": "Капучино", "name_en": "Cappuccino", "name_tr": "Cappuccino", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 69, "category": "coffee", "price": 110, "photo": "px-19252265", "is_special": false, "is_veg": true, "available": true}, {"id": 134, "name_sq": "Late e ftohtë", "name_mk": "Ладно лате", "name_en": "Iced latte", "name_tr": "Buzlu latte", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 70, "category": "coffee", "price": 120, "photo": "px-15023134", "is_special": false, "is_veg": true, "available": true}, {"id": 135, "name_sq": "Kafe e ftohtë", "name_mk": "Ладно кафе", "name_en": "Iced coffee", "name_tr": "Buzlu kahve", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 71, "category": "coffee", "price": 140, "photo": "px-8980388", "is_special": false, "is_veg": true, "available": true}, {"id": 136, "name_sq": "Çokollatë e nxehtë", "name_mk": "Топло чоколадо", "name_en": "Hot chocolate", "name_tr": "Sıcak çikolata", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 72, "category": "coffee", "price": 130, "photo": "px-5429267", "is_special": false, "is_veg": true, "available": true}, {"id": 137, "name_sq": "Çaj", "name_mk": "Чај", "name_en": "Tea", "name_tr": "Çay", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 73, "category": "coffee", "price": 60, "photo": "px-1493080", "is_special": false, "is_veg": true, "available": true}, {"id": 138, "name_sq": "Amerikano", "name_mk": "Американо", "name_en": "Americano", "name_tr": "Americano", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 74, "category": "coffee", "price": 80, "photo": "px-25482738", "is_special": false, "is_veg": true, "available": true}, {"id": 139, "name_sq": "Kafe turke", "name_mk": "Турско кафе", "name_en": "Turkish coffee", "name_tr": "Türk kahvesi", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 75, "category": "coffee", "price": 70, "photo": "px-11073298", "is_special": false, "is_veg": true, "available": true}, {"id": 140, "name_sq": "Moka me ajkë", "name_mk": "Мока со шлаг", "name_en": "Mocha with whipped cream", "name_tr": "Kremalı mocha", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 76, "category": "coffee", "price": 150, "photo": "px-14761085", "is_special": false, "is_veg": true, "available": true}, {"id": 141, "name_sq": "Frape me çokollatë", "name_mk": "Чоколадно фрапе", "name_en": "Chocolate frappe", "name_tr": "Çikolatalı frappe", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 77, "category": "coffee", "price": 170, "photo": "px-13907139", "is_special": false, "is_veg": true, "available": true}, {"id": 142, "name_sq": "Maça late", "name_mk": "Мача лате", "name_en": "Matcha latte", "name_tr": "Matcha latte", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 78, "category": "coffee", "price": 160, "photo": "px-34334882", "is_special": false, "is_veg": true, "available": true}, {"id": 143, "name_sq": "Çaj mente", "name_mk": "Чај од нане", "name_en": "Mint tea", "name_tr": "Nane çayı", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 79, "category": "coffee", "price": 80, "photo": "px-36228289", "is_special": false, "is_veg": true, "available": true}, {"id": 144, "name_sq": "Çaj frutash", "name_mk": "Овошен чај", "name_en": "Fruit tea", "name_tr": "Meyve çayı", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "", "size_mk": "", "size_en": "", "size_tr": "", "grp": 80, "category": "coffee", "price": 80, "photo": "px-10584523", "is_special": false, "is_veg": true, "available": true}, {"id": 145, "name_sq": "Lëng portokalli i shtrydhur", "name_mk": "Цеден сок од портокал", "name_en": "Fresh orange juice", "name_tr": "Taze portakal suyu", "desc_sq": "I shtrydhur në moment.", "desc_mk": "Цеден на лице место.", "desc_en": "Squeezed to order.", "desc_tr": "Siparişinizle birlikte sıkılır.", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "size_tr": "0.25 L", "grp": 81, "category": "juice", "price": 140, "photo": "px-6412584", "is_special": false, "is_veg": true, "available": true}, {"id": 146, "name_sq": "Lëng portokalli i shtrydhur", "name_mk": "Цеден сок од портокал", "name_en": "Fresh orange juice", "name_tr": "Taze portakal suyu", "desc_sq": "I shtrydhur në moment.", "desc_mk": "Цеден на лице место.", "desc_en": "Squeezed to order.", "desc_tr": "Siparişinizle birlikte sıkılır.", "size_sq": "0.40 L", "size_mk": "0.40 L", "size_en": "0.40 L", "size_tr": "0.40 L", "grp": 81, "category": "juice", "price": 200, "photo": "px-6412584", "is_special": false, "is_veg": true, "available": true}, {"id": 147, "name_sq": "Limonadë e shtëpisë", "name_mk": "Домашна лимонада", "name_en": "House lemonade", "name_tr": "Ev yapımı limonata", "desc_sq": "Limon i shtrydhur i freskët.", "desc_mk": "Свежо цеден лимон.", "desc_en": "Freshly squeezed lemon.", "desc_tr": "Taze sıkılmış limon.", "size_sq": "0.30 L", "size_mk": "0.30 L", "size_en": "0.30 L", "size_tr": "0.30 L", "grp": 82, "category": "juice", "price": 110, "photo": "px-18187120", "is_special": false, "is_veg": true, "available": true}, {"id": 148, "name_sq": "Limonadë e shtëpisë", "name_mk": "Домашна лимонада", "name_en": "House lemonade", "name_tr": "Ev yapımı limonata", "desc_sq": "Limon i shtrydhur i freskët.", "desc_mk": "Свежо цеден лимон.", "desc_en": "Freshly squeezed lemon.", "desc_tr": "Taze sıkılmış limon.", "size_sq": "1 L", "size_mk": "1 L", "size_en": "1 L", "size_tr": "1 L", "grp": 82, "category": "juice", "price": 290, "photo": "px-18187120", "is_special": false, "is_veg": true, "available": true}, {"id": 149, "name_sq": "Limonadë me luleshtrydhe", "name_mk": "Лимонада со јагоди", "name_en": "Strawberry lemonade", "name_tr": "Çilekli limonata", "desc_sq": "Luleshtrydhe të freskëta dhe limon.", "desc_mk": "Свежи јагоди и лимон.", "desc_en": "Fresh strawberries and lemon.", "desc_tr": "Taze çilek ve limon.", "size_sq": "0.30 L", "size_mk": "0.30 L", "size_en": "0.30 L", "size_tr": "0.30 L", "grp": 83, "category": "juice", "price": 140, "photo": "px-5609524", "is_special": true, "is_veg": true, "available": true}, {"id": 150, "name_sq": "Limonadë me luleshtrydhe", "name_mk": "Лимонада со јагоди", "name_en": "Strawberry lemonade", "name_tr": "Çilekli limonata", "desc_sq": "Luleshtrydhe të freskëta dhe limon.", "desc_mk": "Свежи јагоди и лимон.", "desc_en": "Fresh strawberries and lemon.", "desc_tr": "Taze çilek ve limon.", "size_sq": "1 L", "size_mk": "1 L", "size_en": "1 L", "size_tr": "1 L", "grp": 83, "category": "juice", "price": 360, "photo": "px-5609524", "is_special": true, "is_veg": true, "available": true}, {"id": 151, "name_sq": "Lëng karrote", "name_mk": "Сок од морков", "name_en": "Carrot juice", "name_tr": "Havuç suyu", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "size_tr": "0.25 L", "grp": 84, "category": "juice", "price": 150, "photo": "px-18142602", "is_special": false, "is_veg": true, "available": true}, {"id": 152, "name_sq": "Lëng karrote", "name_mk": "Сок од морков", "name_en": "Carrot juice", "name_tr": "Havuç suyu", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.40 L", "size_mk": "0.40 L", "size_en": "0.40 L", "size_tr": "0.40 L", "grp": 84, "category": "juice", "price": 210, "photo": "px-18142602", "is_special": false, "is_veg": true, "available": true}, {"id": 153, "name_sq": "Lëng shege", "name_mk": "Сок од калинка", "name_en": "Pomegranate juice", "name_tr": "Nar suyu", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "size_tr": "0.25 L", "grp": 85, "category": "juice", "price": 190, "photo": "px-34713799", "is_special": false, "is_veg": true, "available": true}, {"id": 154, "name_sq": "Smuthi me luleshtrydhe", "name_mk": "Смути со јагоди", "name_en": "Strawberry smoothie", "name_tr": "Çilekli smoothie", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.40 L", "size_mk": "0.40 L", "size_en": "0.40 L", "size_tr": "0.40 L", "grp": 86, "category": "juice", "price": 220, "photo": "px-28117065", "is_special": false, "is_veg": true, "available": true}, {"id": 155, "name_sq": "Lëng molle", "name_mk": "Сок од јаболко", "name_en": "Apple juice", "name_tr": "Elma suyu", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "size_tr": "0.25 L", "grp": 87, "category": "juice", "price": 140, "photo": "px-8228301", "is_special": false, "is_veg": true, "available": true}, {"id": 156, "name_sq": "Lëng molle", "name_mk": "Сок од јаболко", "name_en": "Apple juice", "name_tr": "Elma suyu", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.40 L", "size_mk": "0.40 L", "size_en": "0.40 L", "size_tr": "0.40 L", "grp": 87, "category": "juice", "price": 200, "photo": "px-8228301", "is_special": false, "is_veg": true, "available": true}, {"id": 157, "name_sq": "Lëng shalqiri", "name_mk": "Сок од лубеница", "name_en": "Watermelon juice", "name_tr": "Karpuz suyu", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "size_tr": "0.25 L", "grp": 88, "category": "juice", "price": 150, "photo": "px-11009203", "is_special": false, "is_veg": true, "available": true}, {"id": 158, "name_sq": "Lëng shalqiri", "name_mk": "Сок од лубеница", "name_en": "Watermelon juice", "name_tr": "Karpuz suyu", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.40 L", "size_mk": "0.40 L", "size_en": "0.40 L", "size_tr": "0.40 L", "grp": 88, "category": "juice", "price": 210, "photo": "px-11009203", "is_special": false, "is_veg": true, "available": true}, {"id": 159, "name_sq": "Lëng ananasi", "name_mk": "Сок од ананас", "name_en": "Pineapple juice", "name_tr": "Ananas suyu", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "size_tr": "0.25 L", "grp": 89, "category": "juice", "price": 170, "photo": "px-11009200", "is_special": false, "is_veg": true, "available": true}, {"id": 160, "name_sq": "Lëng ananasi", "name_mk": "Сок од ананас", "name_en": "Pineapple juice", "name_tr": "Ananas suyu", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.40 L", "size_mk": "0.40 L", "size_en": "0.40 L", "size_tr": "0.40 L", "grp": 89, "category": "juice", "price": 230, "photo": "px-11009200", "is_special": false, "is_veg": true, "available": true}, {"id": 161, "name_sq": "Smuthi me mango", "name_mk": "Смути со манго", "name_en": "Mango smoothie", "name_tr": "Mangolu smoothie", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.40 L", "size_mk": "0.40 L", "size_en": "0.40 L", "size_tr": "0.40 L", "grp": 90, "category": "juice", "price": 230, "photo": "px-5817624", "is_special": false, "is_veg": true, "available": true}, {"id": 162, "name_sq": "Smuthi jeshil", "name_mk": "Зелено смути", "name_en": "Green smoothie", "name_tr": "Yeşil smoothie", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.40 L", "size_mk": "0.40 L", "size_en": "0.40 L", "size_tr": "0.40 L", "grp": 91, "category": "juice", "price": 220, "photo": "px-28909422", "is_special": false, "is_veg": true, "available": true}, {"id": 163, "name_sq": "Smuthi me fruta mali", "name_mk": "Смути со шумско овошје", "name_en": "Berry smoothie", "name_tr": "Orman meyveli smoothie", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.40 L", "size_mk": "0.40 L", "size_en": "0.40 L", "size_tr": "0.40 L", "grp": 92, "category": "juice", "price": 230, "photo": "px-6678631", "is_special": false, "is_veg": true, "available": true}, {"id": 164, "name_sq": "Coca-Cola", "name_mk": "Coca-Cola", "name_en": "Coca-Cola", "name_tr": "Coca-Cola", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "size_tr": "0.25 L", "grp": 93, "category": "soda", "price": 90, "photo": "px-7001005", "is_special": false, "is_veg": true, "available": true}, {"id": 165, "name_sq": "Coca-Cola", "name_mk": "Coca-Cola", "name_en": "Coca-Cola", "name_tr": "Coca-Cola", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.50 L", "size_mk": "0.50 L", "size_en": "0.50 L", "size_tr": "0.50 L", "grp": 93, "category": "soda", "price": 130, "photo": "px-7001005", "is_special": false, "is_veg": true, "available": true}, {"id": 166, "name_sq": "Pije me portokall", "name_mk": "Газиран портокал", "name_en": "Orange soda", "name_tr": "Portakallı gazoz", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "size_tr": "0.25 L", "grp": 94, "category": "soda", "price": 90, "photo": "px-12987271", "is_special": false, "is_veg": true, "available": true}, {"id": 167, "name_sq": "Pije me portokall", "name_mk": "Газиран портокал", "name_en": "Orange soda", "name_tr": "Portakallı gazoz", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.50 L", "size_mk": "0.50 L", "size_en": "0.50 L", "size_tr": "0.50 L", "grp": 94, "category": "soda", "price": 130, "photo": "px-12987271", "is_special": false, "is_veg": true, "available": true}, {"id": 168, "name_sq": "Pije me limon", "name_mk": "Газиран лимон", "name_en": "Lemon soda", "name_tr": "Limonlu gazoz", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "size_tr": "0.25 L", "grp": 95, "category": "soda", "price": 90, "photo": "px-9996446", "is_special": false, "is_veg": true, "available": true}, {"id": 169, "name_sq": "Pije me limon", "name_mk": "Газиран лимон", "name_en": "Lemon soda", "name_tr": "Limonlu gazoz", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.50 L", "size_mk": "0.50 L", "size_en": "0.50 L", "size_tr": "0.50 L", "grp": 95, "category": "soda", "price": 130, "photo": "px-9996446", "is_special": false, "is_veg": true, "available": true}, {"id": 170, "name_sq": "Çaj i ftohtë me limon", "name_mk": "Леден чај со лимон", "name_en": "Lemon iced tea", "name_tr": "Limonlu buzlu çay", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.33 L", "size_mk": "0.33 L", "size_en": "0.33 L", "size_tr": "0.33 L", "grp": 96, "category": "soda", "price": 110, "photo": "px-11009225", "is_special": false, "is_veg": true, "available": true}, {"id": 171, "name_sq": "Fanta", "name_mk": "Fanta", "name_en": "Fanta", "name_tr": "Fanta", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "size_tr": "0.25 L", "grp": 97, "category": "soda", "price": 90, "photo": "px-17408558", "is_special": false, "is_veg": true, "available": true}, {"id": 172, "name_sq": "Sprite", "name_mk": "Sprite", "name_en": "Sprite", "name_tr": "Sprite", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.33 L", "size_mk": "0.33 L", "size_en": "0.33 L", "size_tr": "0.33 L", "grp": 98, "category": "soda", "price": 100, "photo": "px-31332094", "is_special": false, "is_veg": true, "available": true}, {"id": 173, "name_sq": "Pepsi", "name_mk": "Pepsi", "name_en": "Pepsi", "name_tr": "Pepsi", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.33 L", "size_mk": "0.33 L", "size_en": "0.33 L", "size_tr": "0.33 L", "grp": 99, "category": "soda", "price": 100, "photo": "px-9935861", "is_special": false, "is_veg": true, "available": true}, {"id": 174, "name_sq": "Schweppes Tonic", "name_mk": "Schweppes Tonic", "name_en": "Schweppes Tonic", "name_tr": "Schweppes Tonik", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.25 L", "size_mk": "0.25 L", "size_en": "0.25 L", "size_tr": "0.25 L", "grp": 100, "category": "soda", "price": 110, "photo": "px-3743524", "is_special": false, "is_veg": true, "available": true}, {"id": 175, "name_sq": "Ujë natyral", "name_mk": "Негазирана вода", "name_en": "Still water", "name_tr": "Su", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.33 L", "size_mk": "0.33 L", "size_en": "0.33 L", "size_tr": "0.33 L", "grp": 101, "category": "water", "price": 50, "photo": "px-416528", "is_special": false, "is_veg": true, "available": true}, {"id": 176, "name_sq": "Ujë natyral", "name_mk": "Негазирана вода", "name_en": "Still water", "name_tr": "Su", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.75 L", "size_mk": "0.75 L", "size_en": "0.75 L", "size_tr": "0.75 L", "grp": 101, "category": "water", "price": 100, "photo": "px-416528", "is_special": false, "is_veg": true, "available": true}, {"id": 177, "name_sq": "Ujë i gazuar", "name_mk": "Газирана вода", "name_en": "Sparkling water", "name_tr": "Maden suyu", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.33 L", "size_mk": "0.33 L", "size_en": "0.33 L", "size_tr": "0.33 L", "grp": 102, "category": "water", "price": 60, "photo": "px-4612341", "is_special": false, "is_veg": true, "available": true}, {"id": 178, "name_sq": "Ujë i gazuar", "name_mk": "Газирана вода", "name_en": "Sparkling water", "name_tr": "Maden suyu", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.75 L", "size_mk": "0.75 L", "size_en": "0.75 L", "size_tr": "0.75 L", "grp": 102, "category": "water", "price": 120, "photo": "px-4612341", "is_special": false, "is_veg": true, "available": true}, {"id": 179, "name_sq": "Ujë me limon", "name_mk": "Вода со лимон", "name_en": "Lemon water", "name_tr": "Limonlu su", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.33 L", "size_mk": "0.33 L", "size_en": "0.33 L", "size_tr": "0.33 L", "grp": 103, "category": "water", "price": 60, "photo": "px-7144983", "is_special": false, "is_veg": true, "available": true}, {"id": 180, "name_sq": "Ujë me kastravec dhe mente", "name_mk": "Вода со краставица и нане", "name_en": "Cucumber and mint water", "name_tr": "Salatalık ve naneli su", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "0.33 L", "size_mk": "0.33 L", "size_en": "0.33 L", "size_tr": "0.33 L", "grp": 104, "category": "water", "price": 90, "photo": "px-5817521", "is_special": false, "is_veg": true, "available": true}, {"id": 181, "name_sq": "Ujë me kastravec dhe mente", "name_mk": "Вода со краставица и нане", "name_en": "Cucumber and mint water", "name_tr": "Salatalık ve naneli su", "desc_sq": "", "desc_mk": "", "desc_en": "", "desc_tr": "", "size_sq": "1 L", "size_mk": "1 L", "size_en": "1 L", "size_tr": "1 L", "grp": 104, "category": "water", "price": 220, "photo": "px-5817521", "is_special": false, "is_veg": true, "available": true}], "service": {"open": true, "paused": false, "closed_today": false, "from": "00:00", "to": "23:59", "now": "22:07", "minutes_left": 112, "next_open": null, "prep_minutes": 20, "closed_weekdays": []}, "notice": {"sq": "", "mk": ""}, "open": true};
+/* The public demo has no server of its own. Phones and the kitchen screen talk
+   through one ntfy.sh topic: short JSON notes, no names, no phone numbers.
+   Everything that arrives is checked, because anyone who reads this can post. */
+const RELAY = "https://ntfy.sh/restorant-demo-44cc57419c3e";
+const web = globalThis.fetch.bind(globalThis);
+const keepr = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
+const ME = keepr("demo-me") || (() => { const x = Math.random().toString(36).slice(2, 10); keepr("demo-me", x); return x; })();
+const whole = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
+const line = (x, n) => typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, n) : "";
+const say = (m) => web(RELAY, { method: "POST", body: JSON.stringify({ v: 1, by: ME, ...m }) }).then((r) => r.ok).catch(() => false);
+
+/* Reads what was said in the last hours once, then listens. */
+const heard = new Set();
+async function listen(hours, on) {
+  const take = (raw, live) => {
+    let e, m;
+    try { e = JSON.parse(raw); if (e.event !== "message" || heard.has(e.id)) return; heard.add(e.id); m = JSON.parse(e.message); } catch { return; }
+    if (m && m.v === 1 && m.by !== ME && typeof m.t === "string") on(m, e.time * 1000, live);
+  };
+  try {
+    const r = await web(`${RELAY}/json?poll=1&since=${hours}h`, { signal: AbortSignal.timeout(5000) });
+    if (r.ok) (await r.text()).split("\n").forEach((l) => l && take(l, false));
+  } catch {}
+  let es;
+  const open = () => { es?.close(); es = new EventSource(`${RELAY}/sse?since=2m`); es.onmessage = (e) => take(e.data, true); };
+  open();
+  /* A phone that slept has a dead line: open a new one when it wakes. */
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") open(); });
+}
+const hhmm = (t) => new Date(t).toTimeString().slice(0, 5);
+const reply = (x, ok = true) => ({ ok, status: ok ? 200 : 404, json: async () => JSON.parse(JSON.stringify(x)) });
+const named = (i, k) => i["name_" + k] + (i["size_" + k] ? " · " + i["size_" + k] : "");
+/* The kitchen screen. Its board lives in this browser. It starts with a few
+   sample orders, so the screen is not empty when it is shown to someone. */
+const NEW_DAY = 12 * 36e5;
+const orderOf = (code, tb, pairs, note, at, status) => {
+  const items = pairs.map(([id, qty]) => { const i = MENU.items.find((x) => x.id === id); return { item_id: id, name_sq: named(i, "sq"), name_mk: named(i, "mk"), qty, unit_price: i.price }; });
+  return { id: ++S.last, code, person: "", note, status, created_at: new Date(at).toISOString(), items, total: items.reduce((a, i) => a + i.qty * i.unit_price, 0),
+    fulfilment: "table", slug: "tavolina-" + tb, location: "Tavolina " + tb, loc_kind: "table", table_no: tb, eta: hhmm(at + (S.settings.prep_minutes || 20) * 6e4) };
+};
+let S = keepr("demo-kitchen");
+const stale = !S || S.v !== 2 || S.menu !== MENU.items.length || Date.now() - S.at > NEW_DAY;
+if (stale) {
+  S = { v: 2, at: Date.now(), menu: MENU.items.length, last: 0, orders: [], calls: [], gone: [], items: {}, settings: { open_from: "00:00", open_to: "23:59", closed_weekdays: [], paused: false, prep_minutes: 20, notice_sq: "", notice_mk: "" } };
+  const pick = (name, size) => MENU.items.filter((i) => i.name_en === name)[size || 0].id, m = (x) => Date.now() - x * 6e4;
+  [["T214", 4, [["Greek salad", 0, 1], ["Grilled salmon", 0, 2], ["Sparkling water", 1, 1]], "", 97, "done"],
+   ["T377", 9, [["Pizza Pepperoni", 1, 2], ["Coca-Cola", 0, 3]], "", 81, "done"],
+   ["T150", 1, [["Cheese omelette", 0, 2], ["Cappuccino", 0, 2], ["Fresh orange juice", 0, 2]], "", 66, "done"],
+   ["T482", 6, [["Classic burger", 0, 3], ["French fries", 1, 2], ["Coca-Cola", 0, 3]], "", 52, "done"],
+   ["T691", 2, [["Tomato soup", 0, 2], ["Shrimp spaghetti", 0, 2], ["Tiramisu", 0, 2]], "", 38, "done"],
+   ["T305", 5, [["Mixed grill", 0, 2], ["Greek salad", 0, 1], ["Strawberry lemonade", 1, 1]], "Pa qepë, ju lutem", 9, "prep"],
+   ["T528", 3, [["Pizza Margherita", 1, 1], ["Classic burger", 0, 1], ["Coca-Cola", 0, 2]], "", 4, "prep"]]
+    .forEach(([c, tb, l, n, ago, st]) => S.orders.unshift(orderOf(c, tb, l.map(([a, z, q]) => [pick(a, z), q]), n, m(ago), st)));
+}
+const store = () => keepr("demo-kitchen", S);
+const apply = () => MENU.items.forEach((i) => Object.assign(i, S.items[i.id]));
+apply(); store();
+
+function fromTable(m, at) {
+  if (m.t === "order") {
+    if (!/^T\d{3}$/.test(m.c) || !whole(m.tb, 1, 10) || !Array.isArray(m.i) || !m.i.length || m.i.length > 40) return;
+    if (at < S.at - 6e4 || S.gone.includes(m.c) || S.orders.some((o) => o.code === m.c)) return;
+    if (!m.i.every((p) => Array.isArray(p) && whole(p[1], 1, 20) && MENU.items.some((i) => i.id === p[0]))) return;
+    S.orders.unshift(orderOf(m.c, m.tb, m.i, line(m.n, 200), at, "new"));
+    say({ t: "got", c: m.c });
+  } else if (m.t === "call") {
+    if (!whole(m.tb, 1, 10) || !["bell", "bill"].includes(m.k) || Date.now() - at > 18e5 || at < S.at - 6e4) return;
+    if (S.calls.some((c) => c.table_no === m.tb && c.kind === m.k)) return;
+    S.calls.push({ id: ++S.last, kind: m.k, table_no: m.tb, created_at: new Date(at).toISOString() });
+    say({ t: "seen", k: m.k, tb: m.tb });
+  } else if (m.t === "status") { const o = S.orders.find((x) => x.code === m.c); if (o && ["new", "prep", "done"].includes(m.s)) o.status = m.s; }
+  else if (m.t === "going") S.calls = S.calls.filter((c) => !(c.table_no === m.tb && c.kind === m.k));
+  else return;
+  store();
+  globalThis.onTable?.();
+}
+const ready = listen(3, fromTable);
+globalThis.DEMO = { reset() { localStorage.removeItem("demo-kitchen"); say({ t: "reset" }).then(() => location.reload()); } };
+
+const TABLES = Array.from({ length: 10 }, (_, n) => ({ slug: "tavolina-" + (n + 1), name: "Tavolina " + (n + 1), kind: "table", number: n + 1, active: true }));
+const board = () => ({
+  orders: S.orders, menu: MENU.items, settings: S.settings, locations: TABLES,
+  calls: S.calls.map((c) => ({ ...c, orders: S.orders.filter((o) => o.table_no === c.table_no && Date.now() - new Date(o.created_at) < 3 * 36e5).map((o) => ({ code: o.code, total: o.total })) })),
+  service: { ...MENU.service, open: !S.settings.paused, paused: S.settings.paused, from: S.settings.open_from, to: S.settings.open_to, prep_minutes: S.settings.prep_minutes },
+});
+const fetch = async (u, o) => {
+  await ready;
+  if (!o?.body) return reply(board());
+  const act = new URL(u, "http://x").searchParams.get("action"), b = JSON.parse(o.body);
+  if (act === "status") { const x = S.orders.find((y) => y.id === b.id); if (x) { x.status = b.status; say({ t: "status", c: x.code, s: b.status }); } }
+  if (act === "call-done") { const c = S.calls.find((y) => y.id === b.id); if (c) { S.calls = S.calls.filter((y) => y !== c); say({ t: "going", k: c.kind, tb: c.table_no }); } }
+  if (act === "delete") { const x = S.orders.find((y) => y.id === b.id); if (x) { S.gone.push(x.code); S.orders = S.orders.filter((y) => y !== x); } }
+  if (act === "item") { const { id, ...v } = b; S.items[id] = { ...S.items[id], ...v }; apply(); say({ t: "item", id, ...v }); }
+  if (act === "settings") { Object.assign(S.settings, b); say({ t: "set", paused: S.settings.paused, sq: S.settings.notice_sq, mk: S.settings.notice_mk }); store(); return reply({ settings: S.settings }); }
+  if (act === "month") {
+    const rows = TABLES.map((t) => { const l = S.orders.filter((x) => x.table_no === t.number && x.status === "done"), n = (t.number * 7) % 11 + 18;
+      return { name: t.name, kind: "table", number: t.number, orders: n + l.length, total: n * 940 + t.number * 310 + l.reduce((a, x) => a + x.total, 0) }; }).sort((a, z) => z.total - a.total);
+    return reply({ rows, totals: { orders: rows.reduce((a, r) => a + r.orders, 0), total: rows.reduce((a, r) => a + r.total, 0) } });
+  }
+  store();
+  return reply({ ok: true });
+};
+
+const T = {
+  sq:{gate:"Kuzhina",gateSub:"Fjalëkalimi i kuzhinës",enter:"Hyr",wrong:"Fjalëkalim i gabuar.",
+    tabs:{flow:"Porositë",kitchen:"Për gatim",tables:"Tavolinat",menu:"Menyja",month:"Shitjet",hours:"Orari",codes:"Kodet QR"},
+    waitNew:"Porosia e re shfaqet këtu dhe zilja bie.",doneT:"Të shërbyera",activeNow:"aktive tani",ordersT:"porosi sot",price:"Çmimi",soundOff:"Pa zë",avg:"Llogaria mesatare",best:"Më të porositurat sot",stFree:"E lirë",stNew:"Porosi e re",stDone:"U shërbye",roomNote:"E gjithë salla me një shikim: kush pret, kush ha dhe kush po thërret.",menuNote:"Ndrysho çmimin ose fike një pjatë. Klientët e shohin menjëherë.",reset:"Rifillo demon",
+    today:"Sot",orders:"porosi",revenue:"Qarkullimi",all:"Të gjitha",new:"Të reja",
+    prep:"Në përgatitje",done:"Të dërguara",accept:"Merre",deliver:"U dërgua",undo:"Kthe",del:"Anulo",delSure:"Anulo vërtet?",brand:"Restorant Demo",sub:"Porosi nga tavolina",kitchen:"Kuzhina",ordNo:"Porosia nr.",orderer:"Porositësi",firm:"Firma",newOrd:"Porosi e re",newOrds:"Porosi të reja",ack:"Shiko",
+    noOrders:"Ende asnjë porosi sot.",noneHere:"Asgjë këtu për momentin.",
+    cook:"Për t'u gatuar",cookNote:"Numërimi i artikujve që nuk janë dërguar ende.",
+    allCooked:"S'ka gjë në pritje.",sendAll:"Të gjitha u dërguan",people:"persona",
+    avail:"Në dispozicion",soldOut:"Nuk ka sot",markOut:"Shëno si të mbaruar",markIn:"Ktheje në menu",
+    den:"den",min:"min",sound:"Zilja",note:"Shënim",save:"Ruaj",saved:"U ruajt",
+    eta:"Pritet",special:"E dashur",veg:"Vegjetariane",photo:"Foto",
+    open:"Hapur",closed:"Mbyllur",paused:"Ndalur",
+    hoursTitle:"Orari i porosive",
+    hoursNote:"Klientët mund të porosisin vetëm brenda kësaj kohe. Ora e Shkupit.",
+    from:"Nga",to:"Deri",prepTime:"Kohë dorëzimi",prepUnit:"minuta pas porosisë",
+    closedDays:"Ditët e pushimit",
+    pauseTitle:"Ndalo porositë",pauseNote:"Menyja mbetet e dukshme, por porositë nuk pranohen.",
+    pausedNow:"Porositë janë ndaluar tani.",
+    noticeTitle:"Shënim për klientët",
+    noticeNote:"Shfaqet në kokë të faqes së porosive. Lëre bosh për t'u hequr.",
+    noticeSq:"Shqip",noticeMk:"Makedonisht",badHours:"Ora e mbylljes duhet të jetë pas hapjes.",
+    codesTitle:"Kodet QR dhe linket",
+    codesNote:"Një kod për çdo kompani. Printoji dhe vendosi te kuzhina e firmës — punëtorët skanojnë dhe porosia vjen me emrin e firmës.",
+    print:"Printo të gjitha",copy:"Kopjo linkin",copied:"U kopjua",openLink:"Hape",
+    dlQr:"Shkarko QR",offNow:"Jo aktive",turnOff:"Çaktivizo",turnOn:"Aktivizo",
+    scanMe:"Skano me telefon për të porositur drekën",
+    addTitle:"Shto kompani të re",
+    addNote:"Emri krijon linkun automatikisht. Pas ruajtjes, kodi QR shfaqet në listë.",
+    name:"Emri i kompanisë",street:"Adresa",phone:"Telefoni",add:"Shto",
+    needName:"Shkruaj emrin e kompanisë.",
+    direct:"Porosi direkte",delivery:"Dorëzim",pickup:"Marrje vetë",
+    monthTitle:"Muaji sipas tavolinave",monthNote:"Vetëm porositë e dërguara.",monthAll:"Gjithsej muaji",
+    tableN:"Tavolina {n}",served:"U shërbye",table:"Tavolinë",
+    wantsBell:"Thërret kamarierin",wantsBill:"Kërkon llogarinë",going:"Po shkoj",
+    tapSound:"Zilja është pa zë. Prek ekranin që ta aktivizosh.",fromPhone:"Porositë nga telefoni",noPhoneOrders:"Asnjë porosi nga telefoni",
+    tablesTitle:"Tavolinat",tablesNote:"Shkruaj sa tavolina ke. Çdo tavolinë merr kodin e vet QR. Kodet e printuara mbeten të njëjta.",
+    tablesCount:"Numri i tavolinave",badCount:"Shkruaj një numër nga 0 deri në 200.",
+    scanTable:"Skano: porosit, thirr kamarierin ose kërko llogarinë",
+    cats:{special:"Më të dashurat",breakfast:"Mëngjes",starter:"Paragjella",soup:"Supa",salad:"Sallata",pizza:"Pica",pasta:"Pasta",burger:"Burgerë",main:"Nga skara",dessert:"Ëmbëlsira",coffee:"Kafe dhe çaj",juice:"Lëngje të freskëta",soda:"Pije freskuese",water:"Ujë"},
+    dayNames:["Die","Hën","Mar","Mër","Enj","Pre","Sht"]},
+  mk:{gate:"Кујна",gateSub:"Лозинка за кујната",enter:"Влези",wrong:"Погрешна лозинка.",
+    tabs:{flow:"Порачки",kitchen:"За готвење",tables:"Маси",menu:"Мени",month:"Продажба",hours:"Работно време",codes:"QR кодови"},
+    waitNew:"Новата порачка се појавува тука и ѕвони.",doneT:"Послужени",activeNow:"активни сега",ordersT:"порачки денес",price:"Цена",soundOff:"Без звук",avg:"Просечна сметка",best:"Најпорачувани денес",stFree:"Слободна",stNew:"Нова порачка",stDone:"Послужено",roomNote:"Цела сала на еден поглед: кој чека, кој јаде и кој повикува.",menuNote:"Смени цена или исклучи јадење. Гостите го гледаат веднаш.",reset:"Рестартирај демо",
+    today:"Денес",orders:"порачки",revenue:"Промет",all:"Сите",new:"Нови",
+    prep:"Во подготовка",done:"Испратени",accept:"Прими",deliver:"Испратено",undo:"Врати",del:"Откажи",delSure:"Сигурно?",brand:"Ресторан Демо",sub:"Нарачки од маса",kitchen:"Кујна",ordNo:"Порачка бр.",orderer:"Нарачува",firm:"Фирма",newOrd:"Нова порачка",newOrds:"Нови порачки",ack:"Види",
+    noOrders:"Сè уште нема порачки денес.",noneHere:"Тука нема ништо во моментов.",
+    cook:"За готвење",cookNote:"Збир на артикли што сè уште не се испратени.",
+    allCooked:"Нема ништо во ред.",sendAll:"Сите се испратени",people:"лица",
+    avail:"Достапно",soldOut:"Нема денес",markOut:"Означи како снема",markIn:"Врати во мени",
+    den:"ден",min:"мин",sound:"Ѕвонче",note:"Белешка",save:"Зачувај",saved:"Зачувано",
+    eta:"Се очекува",special:"Омилено",veg:"Вегетаријанско",photo:"Слика",
+    open:"Отворено",closed:"Затворено",paused:"Запрено",
+    hoursTitle:"Работно време за порачки",
+    hoursNote:"Клиентите можат да порачуваат само во ова време. Скопско време.",
+    from:"Од",to:"До",prepTime:"Време на достава",prepUnit:"минути по порачката",
+    closedDays:"Неработни денови",
+    pauseTitle:"Запри порачки",pauseNote:"Менито останува видливо, но порачки не се примаат.",
+    pausedNow:"Порачките се запрени во моментов.",
+    noticeTitle:"Белешка за клиентите",
+    noticeNote:"Се прикажува на почетокот на страната за порачки. Остави празно за да се тргне.",
+    noticeSq:"Албански",noticeMk:"Македонски",badHours:"Часот на затворање мора да е по отворањето.",
+    codesTitle:"QR кодови и линкови",
+    codesNote:"Еден код за секоја фирма. Испечати и залепи во кујната на фирмата — работниците скенираат и порачката доаѓа со име на фирмата.",
+    print:"Испечати ги сите",copy:"Копирај линк",copied:"Копирано",openLink:"Отвори",
+    dlQr:"Преземи QR",offNow:"Неактивна",turnOff:"Деактивирај",turnOn:"Активирај",
+    scanMe:"Скенирај со телефон за да порачаш ручек",
+    addTitle:"Додај нова фирма",
+    addNote:"Името автоматски го создава линкот. По зачувување, QR кодот се појавува во списокот.",
+    name:"Име на фирмата",street:"Адреса",phone:"Телефон",add:"Додај",
+    needName:"Напиши име на фирмата.",
+    direct:"Директни порачки",delivery:"Достава",pickup:"Земање",
+    monthTitle:"Месец по маси",monthNote:"Само испратени порачки.",monthAll:"Вкупно за месецот",
+    tableN:"Маса {n}",served:"Послужено",table:"Маса",
+    wantsBell:"Вика келнер",wantsBill:"Бара сметка",going:"Одам",
+    tapSound:"Ѕвончето е без звук. Допри го екранот за да се вклучи.",fromPhone:"Порачки од телефон",noPhoneOrders:"Нема порачки од телефон",
+    tablesTitle:"Маси",tablesNote:"Напиши колку маси имаш. Секоја маса добива свој QR код. Испечатените кодови остануваат исти.",
+    tablesCount:"Број на маси",badCount:"Напиши број од 0 до 200.",
+    scanTable:"Скенирај: порачај, повикај келнер или побарај сметка",
+    cats:{special:"Најомилени",breakfast:"Појадок",starter:"Предјадења",soup:"Супи",salad:"Салати",pizza:"Пици",pasta:"Паста",burger:"Бургери",main:"Од скара",dessert:"Десерти",coffee:"Кафе и чај",juice:"Свежи сокови",soda:"Освежителни пијалоци",water:"Вода"},
+    dayNames:["Нед","Пон","Вто","Сре","Чет","Пет","Саб"]}
+};
+
+const $ = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let lang = localStorage.getItem("abija-lang") || "sq";
+let key = sessionStorage.getItem("abija-key") || "";
+let tab = "flow", bell = true;
+let killing = null, killTimer = null;
+let d = null, month = null, gateErr = false, seen = new Set(), first = true;
+let alertQ = [], seenCalls = new Set(), tableCount = null;
+/* Forms are held here, not read off the DOM, so the 12-second poll can never
+   overwrite something the cook is halfway through typing. */
+let form = null, addForm = {name:"",street:"",phone:""}, flash = "", flashBad = "";
+
+const t = () => T[lang];
+const nm = o => lang === "sq" ? o.name_sq : o.name_mk;
+/* A table is shown by its number in the screen's language, a company by name. */
+const tbl = n => t().tableN.replace("{n}", n);
+const place = o => (o.loc_kind || o.kind) === "table" ? tbl(o.table_no ?? o.number) : (o.location || o.name);
+/* The demo runs without a server: see demo/relay.js. */
+const DEMO = !!globalThis.DEMO;
+const orderUrl = slug => DEMO ? `./?t=${slug.split("-")[1]}` : `${location.origin}/?k=${slug}`;
+
+/* An order off the plain link has no company name to print. What the driver
+   needs instead is the mode, the address the customer typed, and a number to
+   ring on the way. */
+function destLine(o) {
+  const L = t();
+  if (o.loc_kind === "table") return "";   /* the number is already the headline */
+  if (o.location) {
+    /* A company order already knows who and where. The phone matters most:
+       when an order is odd or large, he rings them rather than guessing. */
+    const ltel = o.loc_phone
+      ? `<a class="ctel" href="tel:${esc(String(o.loc_phone).replace(/[^\d+]/g, ""))}">${esc(o.loc_phone)}</a>`
+      : "";
+    return `<div class="cplace"><i class="lbl">${L.firm}</i><b class="firm">${esc(o.location)}</b>
+      ${o.loc_street ? `<span class="fstreet">${esc(o.loc_street)}</span>` : ""}${ltel ? " · " + ltel : ""}</div>`;
+  }
+  const pick = o.fulfilment === "pickup";
+  const tel = o.contact_phone
+    ? `<a class="ctel" href="tel:${esc(o.contact_phone.replace(/[^\d+]/g, ""))}">${esc(o.contact_phone)}</a>`
+    : "";
+  return `<div class="cplace"><span class="tag${pick ? " pick" : ""}">${pick ? L.pickup : L.delivery}</span>
+    ${o.address ? esc(o.address) + " · " : ""}${tel}</div>`;
+}
+
+const destText_ = o => o.fulfilment === "pickup"
+  ? t().pickup
+  : [o.address, o.contact_phone].filter(Boolean).join(" · ");
+
+/* A real bell, and a loud one. Bells are inharmonic: a strike tone plus
+   partials at non-integer ratios, the high ones dying first. Pitched high
+   where the ear is most sensitive, squeezed hard by a compressor and then
+   made up well past unity, so it carries over an extraction fan. Four
+   strikes, because three was not annoying enough. */
+let actx = null;
+/* Tablets keep a page silent until it is touched, and again after a call or a
+   sleep. So every touch wakes the sound, and while it is asleep a bar says so. */
+const soundOn = () => actx?.state === "running";
+async function wakeSound() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = "playback"; /* iPad: ring even on silent */
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (!actx.onstatechange) actx.onstatechange = () => soundBar();
+    if (!soundOn()) await actx.resume();
+  } catch {}
+  soundBar();
+}
+function soundBar() {
+  const el = document.getElementById("mute");
+  if (el) el.hidden = !key || !d || !bell || soundOn();
+}
+["pointerup", "touchend", "keydown"].forEach(ev => document.addEventListener(ev, () => { if (!soundOn()) wakeSound(); }, true));
+async function ping(force) {
+  if (!bell && !force) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    /* Browsers hand back a suspended context until a click. Waiting matters:
+       anything scheduled while it is still suspended is simply never heard. */
+    if (actx.state !== "running") await actx.resume();
+    const t0 = actx.currentTime + .05;
+
+    const comp = actx.createDynamicsCompressor();
+    comp.threshold.value = -32; comp.ratio.value = 18;
+    comp.knee.value = 6; comp.attack.value = .001; comp.release.value = .12;
+    const out = actx.createGain();
+    out.gain.value = 3.2;              // makeup: the compressor has none
+    comp.connect(out).connect(actx.destination);
+
+    const RATIOS = [1, 2.0, 2.76, 5.4, 8.1];
+    const DECAY  = [1.6, 1.2, .9, .5, .35];
+
+    for (let s = 0; s < 4; s++) {
+      const at = t0 + s * .5;
+      RATIOS.forEach((r, i) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = i ? "sine" : "triangle";   // a little edge on the fundamental
+        o.frequency.value = 1200 * r;
+        const peak = 1.1 / (i + 1.2);
+        g.gain.setValueAtTime(.0001, at);
+        g.gain.exponentialRampToValueAtTime(peak, at + .003);
+        g.gain.exponentialRampToValueAtTime(.0001, at + DECAY[i]);
+        o.connect(g).connect(comp);
+        o.start(at); o.stop(at + DECAY[i] + .05);
+      });
+    }
+  } catch {}
+}
+
+/* Bell or bill: a two-note ding-dong, so the waiter knows without looking that
+   this one is a table calling and not an order for the kitchen. */
+async function dingDong() {
+  if (!bell) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state !== "running") await actx.resume();
+    const comp = actx.createDynamicsCompressor(), out = actx.createGain();
+    comp.threshold.value = -30; comp.ratio.value = 14; out.gain.value = 3;
+    comp.connect(out).connect(actx.destination);
+    [988, 740, 988, 740].forEach((f, i) => {
+      const at = actx.currentTime + .05 + i * .42 + (i > 1 ? .3 : 0);
+      [1, 2, 3].forEach((r, j) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = j ? "sine" : "triangle"; o.frequency.value = f * r;
+        g.gain.setValueAtTime(.0001, at);
+        g.gain.exponentialRampToValueAtTime(.9 / (j * 2 + 1), at + .005);
+        g.gain.exponentialRampToValueAtTime(.0001, at + .85);
+        o.connect(g).connect(comp); o.start(at); o.stop(at + .9);
+      });
+    });
+  } catch {}
+}
+
+/* Every order and every table call rings twice at most: once when it arrives
+   and once more 15 seconds later if nobody has answered. After that it stays
+   on the screen, silent. */
+const MAX_RINGS = 2, RING_GAP = 15000;
+let rings = new Map(), lastRing = 0;
+function ringFor(sound, keys) {
+  keys.forEach(k => rings.set(k, (rings.get(k) || 0) + 1));
+  lastRing = Date.now();
+  sound();
+}
+setInterval(() => {
+  if (!key || Date.now() - lastRing < RING_GAP) return;
+  const due = keys => keys.filter(k => (rings.get(k) || 0) < MAX_RINGS);
+  const orders = due(alertQ.map(o => "o" + o.id));
+  if (orders.length) return ringFor(ping, orders);
+  const calls = due((d?.calls || []).map(c => "c" + c.id));
+  if (calls.length) ringFor(dingDong, calls);
+}, 1000);
+
+async function api(path, opts = {}) {
+  const r = await fetch("/api/kitchen" + path, {
+    ...opts, headers: { "x-abija-key": key, "Content-Type": "application/json", ...(opts.headers || {}) }
+  });
+  if (r.status === 401) { key = ""; sessionStorage.removeItem("abija-key"); gateErr = true; render(); throw new Error("auth"); }
+  return r.json();
+}
+
+let drawn = "";
+async function poll(force = true) {
+  if (!key) return;
+  try {
+    const next = await api("");
+    const fresh = next.orders.filter(o => o.status === "new" && !seen.has(o.id));
+    next.orders.forEach(o => seen.add(o.id));
+    if (fresh.length && !first) {
+      alertQ.push(...fresh);
+      fresh.forEach(o => freshIds.add(o.id));
+      setTimeout(() => freshIds.clear(), 900);
+      ringFor(ping, fresh.map(o => "o" + o.id));
+    }
+    /* Accepted or cancelled on another screen: stop ringing on this one too. */
+    alertQ = alertQ.filter(a => next.orders.some(o => o.id === a.id && o.status === "new"));
+
+    const freshCalls = next.calls.filter(c => !seenCalls.has(c.id));
+    next.calls.forEach(c => seenCalls.add(c.id));
+    if (freshCalls.length && !fresh.length) ringFor(dingDong, freshCalls.map(c => "c" + c.id));
+    if (fresh.length || freshCalls.length) lastEvent = Date.now();
+    first = false;
+    const waiting = alertQ.length + next.calls.length;
+    document.title = waiting
+      ? `(${waiting}) ${t().brand} — ${t().kitchen}`
+      : `${t().brand} — ${t().kitchen}`;
+    d = next;
+    if (!form) form = { ...next.settings };
+    if (tableCount === null) tableCount = next.locations.filter(l => l.kind === "table" && l.active).length;
+    /* Someone is typing: take the data, leave the screen alone. */
+    if (document.activeElement?.matches("input:not(#pw), textarea")) return;
+    /* Nothing new and the minute has not turned: leave the page be, so a redraw
+       never lands in the middle of a tap. */
+    const sig = Math.floor(Date.now() / 60000) + JSON.stringify([next, alertQ.length]);
+    if (sig === drawn && !force) return;
+    drawn = sig;
+    render();
+  } catch {}
+}
+
+const ago = ts => {
+  const m = Math.floor((Date.now() - new Date(ts).getTime()) / 60000);
+  return (m < 1 ? "<1" : m) + " " + t().min;
+};
+
+function hoursTab() {
+  const L = t(), f = form || {};
+  return `<p class="lead">${L.hoursNote}</p>
+  <div class="panel">
+    <button class="pause" data-pause aria-pressed="${!!f.paused}">
+      <span class="sw red${f.paused ? " on" : ""}"></span>
+      <div><b>${L.pauseTitle}</b><small>${f.paused ? L.pausedNow : L.pauseNote}</small></div>
+    </button>
+    <div class="f">
+      <div><label for="from">${L.from}</label>
+        <input id="from" type="time" value="${esc(f.open_from)}" data-set="open_from" step="300"></div>
+      <div><label for="to">${L.to}</label>
+        <input id="to" type="time" value="${esc(f.open_to)}" data-set="open_to" step="300"></div>
+      <div><label for="prep">${L.prepTime}</label>
+        <input id="prep" type="number" min="0" max="240" step="5" class="num"
+          value="${Number(f.prep_minutes) || 0}" data-set="prep_minutes"></div>
+      <div class="fl">${L.prepUnit}</div>
+    </div>
+    <span class="fl">${L.closedDays}</span>
+    <div class="days">${L.dayNames.map((n, i) =>
+      `<button class="day${(f.closed_weekdays || []).includes(i) ? " on" : ""}" data-day="${i}">${n}</button>`).join("")}</div>
+    <div style="margin-top:20px">
+      <button class="save" data-save-settings>${L.save}</button>
+      ${flash ? `<span class="saved">${flash}</span>` : ""}${flashBad ? `<span class="bad">${flashBad}</span>` : ""}
+    </div>
+  </div>
+  <div class="panel">
+    <h3>${L.noticeTitle}</h3><p class="hint">${L.noticeNote}</p>
+    <div class="f"><div class="wide"><label for="nsq">${L.noticeSq}</label>
+      <input id="nsq" type="text" maxlength="200" value="${esc(f.notice_sq)}" data-set="notice_sq"></div></div>
+    <div class="f"><div class="wide"><label for="nmk">${L.noticeMk}</label>
+      <input id="nmk" type="text" maxlength="200" value="${esc(f.notice_mk)}" data-set="notice_mk"></div></div>
+    <button class="save" data-save-settings>${L.save}</button>
+  </div>${DEMO ? `<button class="save alt" data-reset>${L.reset}</button>` : ""}`;
+}
+
+function codesTab() {
+  const L = t();
+  const qr = l => DEMO ? `qr/${l.number}.svg` : `/api/qr?k=${encodeURIComponent(l.slug)}&prod=1`;
+  const card = l => `<div class="qc${l.active ? "" : " off"}"><h4>${esc(place(l))}</h4>
+    <img src="${qr(l)}" alt="QR ${esc(place(l))}" loading="lazy">
+    <div class="qnote">${l.kind === "table" ? L.scanTable : L.scanMe}</div>
+    <div class="qa"><a href="${esc(orderUrl(l.slug))}" target="_blank" rel="noopener">${L.openLink}</a>
+      <a href="${qr(l)}" download="qr-${esc(l.slug)}.svg">${L.dlQr}</a>
+      ${l.kind === "table" ? "" : `<button data-loc-active="${esc(l.slug)}" data-to="${l.active ? "0" : "1"}">${l.active ? L.turnOff : L.turnOn}</button>`}
+    </div></div>`;
+  const tables = d.locations.filter(l => l.kind === "table" && l.active);
+  const firms = d.locations.filter(l => l.kind !== "table");
+  return `<p class="lead">${DEMO ? L.scanTable : L.tablesNote}</p>
+  <div class="panel"${DEMO ? " hidden" : ""}><div class="f" style="margin:0">
+    <div><label for="tc">${L.tablesCount}</label>
+      <input id="tc" type="number" min="0" max="200" class="num" value="${esc(tableCount)}"></div>
+    <button class="save" data-tables>${L.save}</button>
+    ${flash ? `<span class="saved">${flash}</span>` : ""}${flashBad === L.badCount ? `<span class="bad">${flashBad}</span>` : ""}
+  </div></div>
+  <button class="save np" data-print>${L.print}</button>
+  <div class="qgrid">${tables.map(card).join("")}</div>
+  ${DEMO ? "" : `<h2 class="sect">${L.codesTitle}</h2><p class="lead">${L.codesNote}</p>
+  <div class="panel">
+    <h3>${L.addTitle}</h3><p class="hint">${L.addNote}</p>
+    <div class="f">
+      <div class="wide"><label for="cn">${L.name}</label>
+        <input id="cn" type="text" maxlength="80" value="${esc(addForm.name)}" data-add="name"></div>
+      <div class="wide"><label for="cs">${L.street}</label>
+        <input id="cs" type="text" maxlength="120" value="${esc(addForm.street)}" data-add="street"></div>
+      <div class="wide"><label for="cp">${L.phone}</label>
+        <input id="cp" type="text" maxlength="40" value="${esc(addForm.phone)}" data-add="phone"></div>
+    </div>
+    <button class="save" data-add-loc>${L.add}</button>
+    ${flashBad === L.needName ? `<span class="bad">${flashBad}</span>` : ""}
+  </div>
+  <div class="qgrid">${firms.map(card).join("")}</div>`}`;
+}
+
+/* ---------- what the screen looks like ---------- */
+
+const svg = (p, w = 1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I = {
+  flow: svg('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),
+  kitchen: svg('<path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM2 12h20"/><path d="M9 8c-1.4-1.6 1.4-2.4 0-4M14 8c-1.4-1.6 1.4-2.4 0-4"/>'),
+  tables: svg('<circle cx="12" cy="12" r="5.5"/><path d="M12 2.5v1.5M12 20v1.5M2.5 12H4M20 12h1.5"/>'),
+  menu: svg('<path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 3c-2 1-3 4-3 7 0 2 1 3 3 3zM17 13v8"/>'),
+  month: svg('<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>'),
+  hours: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/>'),
+  codes: svg('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 19h2"/>'),
+  bell: svg('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/>'),
+  off: svg('<path d="M6 16V11a6 6 0 0 1 9-5.2M18 11v5l1.5 2H8M10 20.5h4M4 4l16 16"/>'),
+  bill: svg('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h3"/>'),
+  heart: svg('<path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20z"/>', 2),
+  leaf: svg('<path d="M20 4C11 4 5 7.500 5 13.500 5 17 7.500 19 10.500 19 17 19 20 13 20 4zM4 21c2-5 6-8 10-10"/>', 2),
+  check: svg('<path d="m5 12.500 4.500 4.500L19 7.500"/>', 3)
+};
+const LID = `<svg width="46" height="40" viewBox="0 0 40 34" aria-hidden="true"><path d="M7 23a13 13 0 0 1 26 0z" fill="#EBCB8B"/><circle cx="20" cy="7.500" r="2.400" fill="#EBCB8B"/><path d="M4 27.500h32" stroke="#F8F1E2" stroke-width="2.600" stroke-linecap="round"/></svg>`;
+
+const pic = slug => slug ? (slug.startsWith("px-") ? `photos/s/${slug}.jpg`
+  : `/.netlify/images?url=${encodeURIComponent("/photos/" + slug + ".jpg")}&w=280&h=280&fit=cover`) : "";
+const img = slug => slug ? `<img src="${esc(pic(slug))}" loading="lazy" alt="">` : "";
+const menuById = () => new Map(d.menu.map(i => [i.id, i]));
+const sizeOf = i => (lang === "sq" ? i.size_sq : i.size_mk) || "";
+const ageMin = ts => Math.max(0, Math.floor((Date.now() - new Date(ts).getTime()) / 60000));
+
+let ticks = new Set(), freshIds = new Set(), cat = "breakfast";
+
+function ring(o) {
+  const m = ageMin(o.created_at), goal = d.service.prep_minutes || 20;
+  const c = 2 * Math.PI * 25, part = Math.min(1, m / goal);
+  return `<div class="ring"><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="25"/>
+    <circle cx="29" cy="29" r="25" stroke-dasharray="${(c * part).toFixed(1)} ${c.toFixed(1)}"/></svg><span class="num">${m}<small>${t().min}</small></span></div>`;
+}
+
+function ticket(o, by) {
+  const L = t(), table = o.loc_kind === "table", done = o.status === "done";
+  const late = !done && ageMin(o.created_at) >= (d.service.prep_minutes || 20);
+  return `<article class="tk${late ? " late" : ""}${freshIds.has(o.id) ? " fresh" : ""}">
+    <header>${table ? `<span class="tb num">${esc(o.table_no)}</span>` : ""}
+      <div><b>${table ? esc(place(o)) : esc(o.person)}</b><span class="num">${esc(o.code)}${o.eta && !done ? ` · ${L.eta} ${esc(o.eta)}` : ""}</span></div>
+      ${done ? `<span>${ago(o.created_at)}</span>` : ring(o)}</header>
+    ${table ? "" : `<div class="dst">${destLine(o)}</div>`}
+    ${done ? `<div class="its">${o.items.map(i => `${i.qty}× ${esc(nm(i))}`).join(", ")}</div>`
+      : `<div class="its">${o.items.map((i, n) => { const k = o.id + ":" + n; return `<button class="it${ticks.has(k) ? " ok" : ""}" data-tick="${k}" aria-pressed="${ticks.has(k)}">
+        ${img(by.get(i.item_id)?.photo)}<b class="num">${i.qty}×</b><span>${esc(nm(i))}</span><em>${I.check}</em></button>`; }).join("")}</div>`}
+    ${o.note ? `<div class="nt">${esc(o.note)}</div>` : ""}
+    <footer><span class="tot num">${o.total} ${L.den}</span>
+      ${o.status === "new" ? `<button class="act" data-status="prep" data-id="${o.id}">${L.accept}</button>` : ""}
+      ${o.status === "prep" ? `<button class="act" data-status="done" data-id="${o.id}">${table ? L.served : L.deliver}</button>
+        <button class="act q" data-status="new" data-id="${o.id}">${L.undo}</button>` : ""}
+      ${done ? `<button class="act q" data-status="prep" data-id="${o.id}">${L.undo}</button>` : ""}
+      ${done ? "" : `<button class="act q${killing === o.id ? " armed" : ""}" data-del="${o.id}">${killing === o.id ? L.delSure : L.del}</button>`}
+    </footer></article>`;
+}
+
+function boardTab() {
+  const L = t(), by = menuById();
+  const lane = (cls, st, name, empty) => {
+    let rows = d.orders.filter(o => o.status === st);
+    if (st !== "done") rows = [...rows].reverse();            /* the longest wait first */
+    return `<section class="lane ${cls}"><h2>${name}<i class="num">${rows.length}</i></h2>
+      <div>${rows.slice(0, st === "done" ? 12 : 99).map(o => ticket(o, by)).join("") || `<p class="none">${empty}</p>`}</div></section>`;
+  };
+  return `<div class="board">${lane("n", "new", L.new, L.waitNew)}${lane("p", "prep", L.prep, L.noneHere)}${lane("d", "done", L.doneT, L.noneHere)}</div>`;
+}
+
+function cookTab() {
+  const L = t(), by = menuById(), m = new Map();
+  d.orders.filter(o => o.status !== "done").forEach(o => o.items.forEach((i, n) => {
+    if (ticks.has(o.id + ":" + n)) return;
+    m.set(i.item_id, { ...i, qty: (m.get(i.item_id)?.qty || 0) + i.qty });
+  }));
+  const list = [...m.values()].sort((a, b) => b.qty - a.qty);
+  return `<p class="lead">${L.cookNote}</p>` + (list.length ? `<div class="cook">${list.map(i =>
+    `<div class="ck">${img(by.get(i.item_id)?.photo)}<b class="num">${i.qty}</b><span>${esc(nm(i))}</span></div>`).join("")}</div>`
+    : `<p class="big">${L.allCooked}</p>`);
+}
+
+function tablesTab() {
+  const L = t();
+  const seats = d.locations.filter(l => l.kind === "table" && l.active).sort((a, b) => a.number - b.number);
+  return `<p class="lead">${L.roomNote}</p><div class="room">` + seats.map(l => {
+    const mine = d.orders.filter(o => o.loc_kind === "table" && o.table_no === l.number && (o.status !== "done" || ageMin(o.created_at) < 90));
+    const calling = d.calls.find(c => c.table_no === l.number);
+    const st = ["new", "prep", "done"].find(x => mine.some(o => o.status === x));
+    const say = calling ? (calling.kind === "bell" ? L.wantsBell : L.wantsBill)
+      : st === "new" ? L.stNew : st === "prep" ? L.prep : st === "done" ? L.stDone : L.stFree;
+    return `<div class="seat ${calling ? calling.kind : st || ""}"><div class="top"><b class="num">${l.number}</b></div>
+      <p>${say}<small class="num">${mine.length ? mine.reduce((a, o) => a + o.total, 0) + " " + L.den : "&nbsp;"}</small></p></div>`;
+  }).join("") + `</div>`;
+}
+
+const MENU_CATS = ["breakfast", "starter", "soup", "salad", "pizza", "pasta", "burger", "main", "dessert", "coffee", "juice", "soda", "water"];
+function menuTab() {
+  const L = t(), g = new Map();
+  /* Sizes of one dish share a name and a photo: one card, one line per size. */
+  d.menu.filter(i => cat === "special" ? i.is_special : cat === "gone" ? !i.available : i.category === cat)
+    .forEach(i => { const k = i.photo + "|" + i.name_sq; g.has(k) ? g.get(k).push(i) : g.set(k, [i]); });
+  const gone = d.menu.filter(i => !i.available).length;
+  const tabs = ["special", ...MENU_CATS.filter(c => d.menu.some(i => i.category === c)), ...(gone ? ["gone"] : [])];
+  return `<p class="lead">${L.menuNote}</p><div class="cats">${tabs.map(c =>
+      `<button class="${cat === c ? "on" : ""}" data-cat="${c}">${c === "gone" ? `${L.soldOut} (${gone})` : L.cats[c]}</button>`).join("")}</div>
+    <div class="dishes">` + [...g.values()].map(rows => {
+    const a = rows[0], out = rows.every(i => !i.available), ids = rows.map(i => i.id).join();
+    return `<article class="dc${out ? " out" : ""}"><div class="im">${a.photo ? `<img src="${esc(a.photo.startsWith("px-") ? `photos/${a.photo}.jpg` : pic(a.photo))}" loading="lazy" alt="">` : ""}
+        ${out ? `<span>${L.soldOut}</span>` : ""}
+        <div class="tg"><button class="h${a.is_special ? " on" : ""}" data-flag="is_special" data-ids="${ids}" data-to="${a.is_special ? 0 : 1}" aria-label="${L.special}" title="${L.special}">${I.heart}</button>
+          <button class="v${a.is_veg ? " on" : ""}" data-flag="is_veg" data-ids="${ids}" data-to="${a.is_veg ? 0 : 1}" aria-label="${L.veg}" title="${L.veg}">${I.leaf}</button></div></div>
+      <h3>${esc(nm(a))}</h3>${rows.map(i => `<div class="sz"><span>${esc(sizeOf(i)) || L.price}</span>
+        <input class="num" type="number" inputmode="numeric" min="0" step="5" value="${i.price}" data-price="${i.id}" aria-label="${L.price}"><em>${L.den}</em>
+        <button class="sw${i.available ? " on" : ""}" data-avail="${i.id}" data-to="${i.available ? 0 : 1}" role="switch" aria-checked="${i.available}" aria-label="${i.available ? L.markOut : L.markIn}"></button></div>`).join("")}</article>`;
+  }).join("") + `</div>`;
+}
+
+function statsTab() {
+  const L = t(), by = menuById(), sum = d.orders.reduce((a, o) => a + o.total, 0), n = d.orders.length, m = new Map();
+  d.orders.forEach(o => o.items.forEach(i => m.set(i.item_id, { ...i, qty: (m.get(i.item_id)?.qty || 0) + i.qty })));
+  const best = [...m.values()].sort((a, b) => b.qty - a.qty).slice(0, 6), top = best[0]?.qty || 1;
+  return `<div class="tiles"><div class="tl"><b class="num">${sum.toLocaleString("de")}</b><span>${L.revenue}, ${L.den}</span></div>
+      <div class="tl"><b class="num">${n}</b><span>${L.ordersT}</span></div>
+      <div class="tl"><b class="num">${n ? Math.round(sum / n).toLocaleString("de") : 0}</b><span>${L.avg}, ${L.den}</span></div></div>
+    <div class="cols"><section><h2>${L.best}</h2>${best.map(i => `<div class="br">${img(by.get(i.item_id)?.photo)}
+        <div>${esc(nm(i))}<u style="width:${Math.round(i.qty / top * 100)}%"></u></div><b class="num">${i.qty}</b></div>`).join("") || `<p class="lead">${L.noOrders}</p>`}</section>
+      <section><h2>${L.monthTitle}</h2>${!month ? "" : month.rows.map(r => `<div class="mo"><span>${esc(r.name ? place(r) : L.direct)} <small>${r.orders} ${L.orders}</small></span>
+        <b class="num">${r.total.toLocaleString("de")}</b></div>`).join("") + `<div class="mo all"><span>${L.monthAll} <small>${month.totals.orders} ${L.orders}</small></span>
+        <b class="num">${month.totals.total.toLocaleString("de")} ${L.den}</b></div>`}</section></div>`;
+}
+
+function callCards() {
+  const L = t();
+  return !d.calls.length ? "" : `<div class="calls">` + d.calls.map(c => {
+    const sum = c.orders.reduce((a, o) => a + o.total, 0);
+    return `<div class="call ${c.kind}"><span class="ic">${c.kind === "bell" ? I.bell : I.bill}</span><div><b>${esc(tbl(c.table_no))}</b>
+      <span>${c.kind === "bell" ? L.wantsBell : L.wantsBill} · ${ago(c.created_at)}</span>
+      ${c.kind === "bill" ? `<small class="num">${c.orders.length ? `${L.fromPhone}: ${sum} ${L.den}` : L.noPhoneOrders}</small>` : ""}</div>
+      <button data-call-done="${c.id}">${L.going}</button></div>`;
+  }).join("") + `</div>`;
+}
+
+function svcChip() {
+  const L = t(), s = d.service;
+  return s.paused ? `<div class="svc">${L.paused}</div>`
+    : `<div class="svc${s.open ? " live" : ""}">${s.open ? L.open : L.closed} <span class="num">${esc(s.from)}–${esc(s.to)}</span></div>`;
+}
+
+function render() {
+  const L = t();
+  document.documentElement.lang = lang;
+  if (!key) {
+    $.innerHTML = `<div class="gate"><div><div class="plate"><img src="photos/px-36734922.jpg" alt=""></div>
+      <h1>${L.gate}</h1><p>${DEMO ? L.sub : L.gateSub}</p>
+      ${DEMO ? "" : `<input id="pw" type="password" autocomplete="current-password" aria-label="${L.gateSub}">`}
+      <button data-login>${L.enter}</button>${gateErr ? `<div class="warn">${L.wrong}</div>` : ""}</div></div>`;
+    document.getElementById("pw")?.focus();
+    return;
+  }
+  if (!d) { $.innerHTML = `<p class="big">…</p>`; return; }
+  const waiting = d.orders.filter(o => o.status === "new").length;
+  const active = d.orders.filter(o => o.status !== "done").length;
+  const keep = document.querySelector(".side")?.scrollLeft || 0;
+  const badge = { flow: waiting, tables: d.calls.length };
+
+  $.innerHTML = `<div class="app"><nav class="side"><div class="lid">${LID}</div>
+      ${Object.entries(L.tabs).map(([k, v]) => `<button class="nb${tab === k ? " on" : ""}" data-tab="${k}" ${tab === k ? 'aria-current="page"' : ""}>${I[k]}${v}${badge[k] ? `<i class="num">${badge[k]}</i>` : ""}</button>`).join("")}
+      <div class="sp"></div><button class="nb" data-bell aria-pressed="${bell}">${bell ? I.bell : I.off}${bell ? L.sound : L.soundOff}</button>
+      <div class="langs"><button class="${lang === "sq" ? "on" : ""}" data-lang="sq">SQ</button><button class="${lang === "mk" ? "on" : ""}" data-lang="mk">MK</button></div></nav>
+    <main class="main"><div class="mute" id="mute" ${!bell || soundOn() ? "hidden" : ""}>${L.tapSound}</div>
+      ${alertQ.length ? `<div class="alarm" role="alert">${I.bell}<div><b>${alertQ.length > 1 ? `${L.newOrds} (${alertQ.length})` : L.newOrd}</b>
+        <span>${alertQ.slice(-4).map(a => esc(a.loc_kind === "table" ? place(a) : a.person)).join(" · ")}</span></div><button data-ack>${L.ack}</button></div>` : ""}
+      ${callCards()}
+      <div class="head"><h1>${L.tabs[tab]}<small>${esc(L.brand)}</small></h1>
+        <div class="kpi"><b class="num">${active}</b><span>${L.activeNow}</span></div>
+        <div class="kpi"><b class="num">${d.orders.length}</b><span>${L.ordersT}</span></div>
+        <div class="kpi"><b class="num">${d.orders.reduce((a, o) => a + o.total, 0).toLocaleString("de")}</b><span>${L.revenue}, ${L.den}</span></div>
+        ${svcChip()}</div>
+      ${({ flow: boardTab, kitchen: cookTab, tables: tablesTab, menu: menuTab, month: statsTab, hours: hoursTab, codes: codesTab })[tab]()}
+    </main></div>`;
+  document.querySelector(".side").scrollLeft = keep;
+}
+
+async function saveSettings() {
+  const L = t();
+  flash = ""; flashBad = "";
+  const r = await api("?action=settings", { method: "POST", body: JSON.stringify({
+    open_from: form.open_from, open_to: form.open_to,
+    prep_minutes: parseInt(form.prep_minutes, 10) || 0,
+    closed_weekdays: form.closed_weekdays || [],
+    notice_sq: form.notice_sq || "", notice_mk: form.notice_mk || ""
+  })});
+  if (r.error === "bad_hours") { flashBad = L.badHours; return render(); }
+  flash = L.saved;
+  form = { ...r.settings };
+  await poll();
+  render();
+  setTimeout(() => { if (flash) { flash = ""; if (tab === "hours") render(); } }, 2600);
+}
+
+$.addEventListener("click", async e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const L = t();
+
+  if (b.hasAttribute("data-login")) {
+    key = DEMO ? "demo" : document.getElementById("pw").value;
+    if (!key) return;
+    sessionStorage.setItem("abija-key", key);
+    gateErr = false; first = true;
+    return poll();
+  }
+  if (b.dataset.lang) { lang = b.dataset.lang; localStorage.setItem("abija-lang", lang); return render(); }
+  if (b.hasAttribute("data-ack")) {
+    alertQ = [];
+    document.title = `${t().brand} — ${t().kitchen}`;
+    tab = "flow";
+    render();
+    return scrollTo({ top: 0 });
+  }
+  if (b.dataset.callDone) {
+    const id = +b.dataset.callDone;
+    d.calls = d.calls.filter(c => c.id !== id);      /* gone at once, not next poll */
+    render();
+    await api("?action=call-done", { method: "POST", body: JSON.stringify({ id }) });
+    return poll();
+  }
+  if (b.hasAttribute("data-tables")) {
+    flash = ""; flashBad = "";
+    const count = Number(tableCount);
+    if (String(tableCount).trim() === "" || !Number.isInteger(count) || count < 0 || count > 200) {
+      flashBad = L.badCount; return render();
+    }
+    await api("?action=tables-set", { method: "POST", body: JSON.stringify({ count }) });
+    flash = L.saved;
+    return poll();
+  }
+  if (b.dataset.del) {
+    const id = Number(b.dataset.del);
+    if (killing !== id) {                       /* first tap: arm it */
+      killing = id;
+      clearTimeout(killTimer);
+      killTimer = setTimeout(() => { killing = null; render(); }, 4000);
+      return render();
+    }
+    clearTimeout(killTimer);                    /* second tap: do it */
+    killing = null;
+    await api("?action=delete", { method: "POST", body: JSON.stringify({ id }) });
+    seen.delete(id);
+    return poll();
+  }
+  if (b.hasAttribute("data-bell")) { bell = !bell; if (bell) ping(true); return render(); }
+  if (b.dataset.tab) {
+    tab = b.dataset.tab; flash = ""; flashBad = ""; render(); scrollTo({ top: 0 });
+    if (tab === "month") { month = await api("?action=month", { method: "POST", body: "{}" }); render(); }
+    return;
+  }
+  if (b.dataset.tick) { const k = b.dataset.tick; ticks.has(k) ? ticks.delete(k) : ticks.add(k); return render(); }
+  if (b.dataset.cat) { cat = b.dataset.cat; return render(); }
+  if (b.hasAttribute("data-reset")) return globalThis.DEMO.reset();
+  if (b.dataset.flag) {
+    for (const id of b.dataset.ids.split(","))
+      await api("?action=item", { method: "POST", body: JSON.stringify({ id: +id, [b.dataset.flag]: b.dataset.to === "1" }) });
+    return poll();
+  }
+  if (b.dataset.status) {
+    await api("?action=status", { method: "POST", body: JSON.stringify({ id: +b.dataset.id, status: b.dataset.status }) });
+    return poll();
+  }
+  for (const [attr, field] of [["avail", "available"]]) {
+    if (b.dataset[attr]) {
+      await api("?action=item", { method: "POST",
+        body: JSON.stringify({ id: +b.dataset[attr], [field]: b.dataset.to === "1" }) });
+      return poll();
+    }
+  }
+  /* Pause is written straight through: it is the one switch that has to take
+     effect the moment it is tapped, without a save step. */
+  if (b.hasAttribute("data-pause")) {
+    form.paused = !form.paused;
+    render();
+    await api("?action=settings", { method: "POST", body: JSON.stringify({ paused: form.paused }) });
+    return poll();
+  }
+  if (b.dataset.day) {
+    const n = +b.dataset.day;
+    const days = new Set(form.closed_weekdays || []);
+    days.has(n) ? days.delete(n) : days.add(n);
+    form.closed_weekdays = [...days].sort();
+    return render();
+  }
+  if (b.hasAttribute("data-save-settings")) return saveSettings();
+
+  if (b.hasAttribute("data-add-loc")) {
+    flashBad = "";
+    if (!addForm.name.trim()) { flashBad = L.needName; return render(); }
+    const r = await api("?action=location-add", { method: "POST", body: JSON.stringify(addForm) });
+    if (r.error) { flashBad = L.needName; return render(); }
+    addForm = { name: "", street: "", phone: "" };
+    return poll();
+  }
+  if (b.dataset.locActive) {
+    await api("?action=location-active", { method: "POST",
+      body: JSON.stringify({ slug: b.dataset.locActive, active: b.dataset.to === "1" }) });
+    return poll();
+  }
+  if (b.hasAttribute("data-print")) return window.print();
+});
+
+$.addEventListener("input", e => {
+  const el = e.target;
+  if (el.id === "tc") tableCount = el.value;
+  if (el.dataset.set && form) form[el.dataset.set] = el.value;
+  if (el.dataset.add) addForm[el.dataset.add] = el.value;
+});
+
+/* A price is saved the moment the field is left. */
+$.addEventListener("change", async e => {
+  const el = e.target, price = parseInt(el.value, 10);
+  if (!el.dataset.price || !(price >= 0)) return;
+  await api("?action=item", { method: "POST", body: JSON.stringify({ id: +el.dataset.price, price }) });
+  poll();
+});
+
+$.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.dataset?.price) e.target.blur();
+  if (e.key === "Enter" && e.target.id === "pw") document.querySelector("[data-login]")?.click();
+  if (e.key === "Enter" && e.target.dataset?.set) document.querySelector("[data-save-settings]")?.click();
+});
+
+/* Every 2 seconds while things are happening (and for ten minutes after the
+   screen is opened), every 6 when it is quiet: quick when it matters without
+   burning the function quota all night. */
+let lastEvent = Date.now(), pollTimer = null;
+async function loop() {
+  clearTimeout(pollTimer);
+  await poll(false);
+  clearTimeout(pollTimer);
+  pollTimer = setTimeout(loop, Date.now() - lastEvent < 600000 ? 2000 : 6000);
+}
+render();
+loop();
+/* A backgrounded tab gets its timers throttled to about once a minute, so
+   catch up the instant the screen comes back rather than waiting it out. */
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && key) poll();
+});
+
+/* The board lives on a screen nobody touches for hours. A sleeping screen
+   plays no bell, so hold a wake lock and take it back after any sleep,
+   tab switch or lock/unlock. Unsupported browsers just carry on. */
+let wake = null;
+async function holdScreen() {
+  if (!("wakeLock" in navigator) || document.visibilityState !== "visible") return;
+  try {
+    wake = await navigator.wakeLock.request("screen");
+    wake.addEventListener("release", () => { wake = null; });
+  } catch { wake = null; }
+}
+document.addEventListener("visibilitychange", () => { if (!wake) holdScreen(); });
+holdScreen();
+globalThis.onTable = () => { if (key) poll(false); };
+</script>
+</body>
+</html>
